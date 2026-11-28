@@ -40,9 +40,9 @@ pip install -e ".[bayes-cpu,agent,dev]"
 
 ---
 
-## How It Works
+## PACE-F1 Framework
 
-### What You Can Use PACE-F1 For (Utilization Scenarios)
+### Use Scenarios
 
 1. **Ex-Ante Strategy Grading (Post-Race Audit):** Evaluate any real in-race pit call using *only* what the pit wall knew at lap $k$, separating decision quality from safety-car luck and assigning calibrated grades (`best`, `fine`, `alternative`, `mistake`, `blunder`, or `abstained`).
 2. **Live Pit-Window Advice:** Run lap-by-lap with no hindsight and no knowledge of the team's future plan to rank the next stop lap and tyre compound in ~9 s per green lap (42 s under a flag) on a laptop CPU with zero LLM cost—with an input channel (`configs/team_info.yaml`) for team-only knowledge such as punctures or practice tyre-life estimates.
