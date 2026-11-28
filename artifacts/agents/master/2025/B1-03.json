@@ -1,0 +1,78 @@
+{
+ "case": {
+  "case_id": "B1-03",
+  "year": 2025,
+  "round": 4,
+  "event": "Bahrain Grand Prix",
+  "driver": "NOR",
+  "lap": 30,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "let's check again if pit hard is better than considering pit medium on lap32 has benefit of a VSC. of course we cannot foresee a VSC but 19lap medium, and 28 lap remaining hard, is this optimal? original plan 21 lap medium and 26lap medium or hard sounds more reasonable. check why simulator suggest pit hard now.",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Norris staying out on 19-lap-old mediums on lap 30 in Bahrain was a fair, different strategy: the simulator would have brought his lap-32 stop forward two laps and taken hards, but the cost of waiting is small in the most forgiving model version.",
+   "grade": "alternative",
+   "situation": "At the start of lap 30, with 28 laps to go, Norris was P4. Leclerc was 2.1 s ahead on mediums 12 laps old, Russell 3.5 s ahead, and teammate Piastri led by 10.3 s. Hamilton, 9.6 s behind, was the nearest car behind. Norris had stopped once and was on mediums 19 laps old, by the simulator's estimate 2.26 s a lap slower than a new set. One new medium and one new hard set were left. A green-flag stop cost about 23.0 s and would have dropped him one place, rejoining only about 0.3 s ahead of Hamilton. The race was green and race control had posted no messages.",
+   "why": "The simulator prefers boxing this lap for hards. That is the team's real next stop (lap 32, mediums) moved two laps earlier, onto the harder tyre. All 18 model versions agree on that choice. The grade rests on the most forgiving version, where staying out costs about 0.72 championship points and 0.16 places. The evidence that the team lost at least a point is weak (e_robust 0.64; 1 or less means no evidence), so the call is not flagged. Staying out had real reasons. No car was close enough behind to undercut Norris, that is, stop first and get ahead on fresh tyres. Stopping now would have put him back on track only 0.3 s ahead of Hamilton. And with Leclerc 2.1 s ahead on younger tyres, an early stop to jump him was not a sure thing. Part of the hard's appeal is tyre life. From lap 31 the hard runs 27 laps, which this race's data supports. McLaren's mediums from lap 33 had to run 25 laps, against a supported limit of 22. The losses are also much larger in the versions where Norris follows a typical team's later plan rather than his own (up to 4.33 points), so the cheap verdict depends on McLaren's actual lap-32 plan.",
+   "alternatives": [
+    {
+     "action": "PIT_HARD",
+     "plan": "Box at the end of lap 30 for the new hard set and run it to the finish (27 laps). The simulator expects 18.08 points and 3.36 places on average.",
+     "note": "Simulator's preferred call in 18 of 18 model versions. The tightest risk is rejoining about 0.3 s ahead of Hamilton."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out on the mediums and box at the end of lap 32 for the new medium set, then run to the finish (the team's real plan). The simulator expects 15.95 points and 3.83 places on average.",
+     "note": "The team's call. Its loss is small in the most forgiving model version, so it is a defensible, different strategy. It asks more of the medium than this race's data supports."
+    }
+   ],
+   "context": "This card replaces the one I submitted earlier, before the rival and tyre scouts reported. All figures here are from the start of lap 30, not hindsight. Three cars stopped on laps 27-28 (Antonelli, Hülkenberg, Ocon; Doohan, Gasly, Hadjar), but none of them were near Norris. Passing at Bahrain takes about 1.1 s a lap of pace advantage for a 20% chance per lap. Safety cars here come out on about 1.25% of laps, about 0.7 per race. The circuit card gives no VSC rate, and the simulator models random VSCs only at tracks with many neutralisations or once rain has been seen. So waiting for a cheap stop under a safety car was a weak argument for staying out. I ran no post-race research because the call is not flagged.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(year=2025, round=4, driver=NOR, lap=30)",
+    "mcp__pace__simulate(year=2025, round=4, driver=NOR, lap=30)",
+    "mcp__pace__race_timeline (via rival-scout)",
+    "mcp__pace__tyre_inventory (via tyre-scout)",
+    "mcp__pace__circuit_card (via tyre-scout)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.3155451,
+  "turns": 3,
+  "seconds": 55.6
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0481244
+ },
+ "earlier": []
+}

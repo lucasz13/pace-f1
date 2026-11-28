@@ -1,0 +1,62 @@
+{
+ "case": {
+  "case_id": "B2-20",
+  "year": 2024,
+  "round": 6,
+  "event": "Miami Grand Prix",
+  "driver": "NOR",
+  "lap": 23,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "research_assisted",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "similarly as what sainz did, because undertake is not doable in the race, so extend first stint to get a better second stint tyre is doable. ",
+  "p_audit": null,
+  "field_inlap": false
+ },
+ "master": {
+  "card": {
+   "headline": "Norris staying out under the lap 23 VSC was the best call: the simulator picks the same option, because even a cheaper VSC stop would have dropped him behind Leclerc on fresh hards.",
+   "grade": "best",
+   "situation": "At the start of lap 23 in Miami, Norris was P4 on 22-lap-old mediums. He was 3.7 s behind Sainz and 12.6 s ahead of Leclerc, who was on hards only 3 laps old. His teammate Piastri was P2. He had one new soft and one new hard left, and no new mediums. A Virtual Safety Car (VSC: everyone must slow to a set speed, which makes a stop a bit cheaper) had just been declared. He could still reach the pit entry, but the flag had been out for 0 seconds.",
+   "why": "The simulator's preferred call matches the team's: stay out. Its one model version expects 30.69 points for Norris and Piastri together by staying out, against 30.12 for boxing for hards and 28.41 for softs. The loss is 0.0 and the evidence of a loss (e_robust) is 1.0, which means none. A green-flag stop costs about 19.6 s, and the simulator counts a VSC stop at 0.8 of that. That still costs more time than his 12.6 s lead over Leclerc, so boxing would have put him behind a Ferrari on fresh hards. Running the mediums longer also kept open the chance of a much cheaper stop under a full safety car. The simulator gives the car that stop if a safety car comes within 8 laps of its planned stop. Miami's safety-car rate is about 0.87 times an average track. This is a reading from one model version at the first (\"screen\") stage. A single version agreeing still counts as \"best\".",
+   "alternatives": [
+    {
+     "action": "PIT_HARD",
+     "plan": "Box at the end of lap 23 under the VSC for the new hards and run them to the end (the team's real lap 29 hard stop brought forward).",
+     "note": "Simulator: 30.12 points against 30.69 for staying out. A green stop would cost 3 places, and even at the VSC stop cost he likely rejoins behind Leclerc."
+    },
+    {
+     "action": "PIT_SOFT",
+     "plan": "Box at the end of lap 23 for the new softs and run them to the end (35 laps to go).",
+     "note": "Simulator: 28.41 points. The simulator thinks softs last about 17 laps, far short of 35, so this is the weakest option."
+    }
+   ],
+   "context": "Hindsight, not used for the grade: according to the simulator's option notes, the team's next real stop was on lap 29, for hards. No outside research was run, because the call was not flagged or contested. Note also that the race-control log from the timeline tool does not list the VSC message itself. The VSC is recorded only in the decision fact sheet.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 6, NOR, 23)",
+    "mcp__pace__simulate(2024, 6, NOR, 23)",
+    "mcp__pace__circuit_card(2024, 6)",
+    "mcp__pace__race_timeline(2024, 6, until_lap=23)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.1812428,
+  "turns": 13,
+  "seconds": 34.2
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0476684
+ },
+ "earlier": []
+}

@@ -1,0 +1,39 @@
+# API keys and local environment (NEVER commit)
+.env
+.env.*
+!.env.example
+*.env
+
+# Local raw & rebuilt timing/telemetry caches (never redistribute raw F1 feeds)
+data/raw/
+data/bronze/
+data/silver/
+data/gold/
+data/sealed/
+data/_private_sources/
+
+# Heavy local model fits & paid LLM response caches
+artifacts/pace_models/
+artifacts/agents/cache/
+artifacts/agents/sandbox*/
+artifacts/policies/
+artifacts/review/20*/arms_*.parquet
+artifacts/review/20*/points_*.parquet
+artifacts/review/20*/confirm_*.parquet
+artifacts/review/20*/curves_*.parquet
+
+# Python & tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Logs & scratch
+logs/
+*.log
+docs/related/*.pdf
+paper/build/

@@ -1,0 +1,29 @@
+{
+  "schema": "pace_published_race_tyres/1",
+  "year": 2024,
+  "round": 11,
+  "source": "https://content.presspage.com/uploads/2363/a274599e-3672-48b3-8b50-0b72edd44840/24r11spi-tyresetsavailablefortherace.pdf",
+  "columns": ["HARD_new", "HARD_used", "MEDIUM_new", "MEDIUM_used", "SOFT_new", "SOFT_used"],
+  "drivers": {
+    "VER": [2, 0, 1, 1, 0, 3],
+    "PER": [2, 0, 1, 1, 0, 3],
+    "RUS": [1, 0, 2, 1, 0, 3],
+    "HAM": [1, 0, 2, 1, 0, 3],
+    "LEC": [1, 0, 2, 1, 0, 3],
+    "SAI": [1, 0, 2, 1, 0, 3],
+    "PIA": [0, 1, 2, 1, 0, 3],
+    "NOR": [0, 1, 2, 1, 0, 3],
+    "STR": [0, 1, 1, 2, 3, 0],
+    "ALO": [0, 1, 1, 2, 1, 2],
+    "OCO": [1, 0, 2, 1, 0, 3],
+    "GAS": [1, 0, 2, 1, 0, 3],
+    "ALB": [2, 0, 2, 1, 2, 0],
+    "SAR": [2, 0, 1, 2, 2, 0],
+    "RIC": [1, 1, 2, 0, 0, 3],
+    "TSU": [1, 1, 1, 0, 0, 4],
+    "BOT": [2, 0, 1, 1, 2, 1],
+    "ZHO": [2, 0, 1, 0, 2, 2],
+    "MAG": [2, 0, 1, 1, 1, 2],
+    "HUL": [2, 0, 2, 0, 0, 3]
+  }
+}

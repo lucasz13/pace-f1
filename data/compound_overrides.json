@@ -1,0 +1,10 @@
+{
+  "schema": "pace_compound_overrides/1",
+  "note": "Sourced corrections where FastF1 and OpenF1 disagree on a whole stint (D-89). Laps are the silver stint's first and last lap.",
+  "overrides": [
+    {"year": 2024, "round": 14, "session_id": "R", "driver_id": "ALO", "laps": [14, 44], "compound": "HARD",
+     "source": "Aston Martin, The Debrief: Belgian GP 2024 (one stop, Medium to Hard); OpenF1 stints; author blind review B1c-04"},
+    {"year": 2024, "round": 14, "session_id": "R", "driver_id": "STR", "laps": [13, 44], "compound": "HARD",
+     "source": "Aston Martin, The Debrief: Belgian GP 2024 (one stop, Medium to Hard); OpenF1 stints"}
+  ]
+}

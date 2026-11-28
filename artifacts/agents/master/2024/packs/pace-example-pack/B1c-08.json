@@ -1,0 +1,84 @@
+{
+ "case": {
+  "case_id": "B1c-08",
+  "year": 2024,
+  "round": 1,
+  "event": "Bahrain Grand Prix",
+  "driver": "HAM",
+  "lap": 10,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "partly",
+  "notes": "i do not mind model call but we need to have justification of early call and estimation of degradation. ",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Hamilton staying out on old softs at lap 10 in Bahrain was a fine call. The simulator slightly prefers boxing for hards now, two laps earlier than his real stop, but the gap is tiny and the evidence for it is weak.",
+   "grade": "fine",
+   "situation": "At the start of lap 10 Hamilton was P9 at the back of a line of cars on softs of the same age. Alonso was 0.3 s ahead, Piastri 2.3 s and Norris 4.1 s. Tsunoda was 1.8 s behind on softs 3 laps fresher. Hamilton's softs were 12 laps old and about 1.48 s per lap slower than a new set. He had no new softs left, plus 1 new medium and 2 new hards. A yellow flag came out in sector 4 during the lap, before he reached the point where he had to commit to the pit lane. No safety car (SC) or virtual safety car (VSC) had been called. Boxing under green would have cost about 24.0 s and dropped him 8 places, rejoining about 7.5 s clear of the next car.",
+   "why": "The simulator's choice is to bring the real lap-12 stop for hards forward to lap 10. Even so, staying out costs only 0.03 points in the least damning model version, and the simulator scores it as gaining 0.09 places. Both figures are well under the 0.5-point and 0.25-place limits for \"fine\". The evidence that staying out lost a point is 0.94, and anything at 1 or below counts as no evidence. Only one model version was run, the quick screening one. No nearby car had stopped, so Hamilton faced no undercut threat. Stroll and Zhou had stopped on lap 9 but rejoined well behind him. Staying out also had a real upside. Bahrain has an about-average safety-car rate, and about 70% of earlier races here had a SC, VSC or red flag. A yellow had just appeared, and a stop under a safety car costs only 60% of a green stop (80% under a VSC). Waiting two laps kept that cheaper stop possible, and his planned stop was close enough that the simulator lets him take it if a safety car comes. The cost was two more laps on worn softs.",
+   "alternatives": [
+    {
+     "action": "PIT_HARD",
+     "plan": "Box at the end of lap 10 for new hards instead of lap 12, then follow the team's later plan",
+     "note": "The simulator's choice: 22.31 points for HAM+RUS, against 20.94 for staying out"
+    },
+    {
+     "action": "PIT_HARD",
+     "plan": "Box at the end of lap 10 for hards, with the later stop moved to lap 34",
+     "note": "21.38 points, the same average finishing places as staying out (11.66)"
+    }
+   ],
+   "context": "I did not ask for post-race research, because the call was not flagged and not contested. From the race data, Hamilton made his real stop for hards on lap 12, two laps after this decision. The team's later radio and comments were not reviewed.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 1, HAM, 10)",
+    "mcp__pace__simulate(2024, 1, HAM, 10)",
+    "mcp__pace__circuit_card(2024, 1)",
+    "rival-scout (mcp__pace__race_timeline)",
+    "tyre-scout (mcp__pace__tyre_inventory)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.2777537,
+  "turns": 3,
+  "seconds": 58.5
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0320719
+ },
+ "earlier": []
+}

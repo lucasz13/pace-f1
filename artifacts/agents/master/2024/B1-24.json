@@ -1,0 +1,105 @@
+{
+ "case": {
+  "case_id": "B1-24",
+  "year": 2024,
+  "round": 23,
+  "event": "Qatar Grand Prix",
+  "driver": "NOR",
+  "lap": 45,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "PIT_HARD",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "This is FIA order. need to follow it.",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Norris boxing for hards on lap 45 in Qatar, to serve a 10-second stop/go penalty, was graded fine. The simulator slightly prefers waiting until lap 49, but the gap is tiny, there is no evidence of a loss, and the rules likely did not allow waiting that long.",
+   "grade": "fine",
+   "situation": "At the start of lap 45 Norris was P2 with 13 laps left, 0.6 s behind Verstappen and 2.1 s ahead of Leclerc. The whole lead group (VER, NOR, LEC, PIA, RUS) was on hard tyres 9 to 10 laps old. He had one new hard set and one used hard (10 laps old) left. A safety car had just ended. Race control had then given Norris a 10-second stop/go penalty for failing to slow under yellow flags. A green-flag stop costs about 28.2 s, enough on its own to drop him 13 places.",
+   "why": "The simulator's best option is to stay out and stop on lap 49. That option is worth about 0.11 championship points (0.14 places) more on average than boxing on lap 45. This is in the only model version run (a snapshot fitted on this race's laps). There is no evidence the stop cost anything: e_robust is 0.98, and 1 or less means no evidence. Hard tyres showed no measurable wear in this race. So stopping now or a few laps later leaves Norris around 11th in every option. The stop was how McLaren served a penalty the stewards had just given, so getting it done straight away was a sensible reaction.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out, stop on lap 49, then run to the end on hards",
+     "note": "Simulator's pick: 0.44 points, 11.16 places on average. Likely not allowed: a stop/go must reportedly be served within three laps"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 50",
+     "note": "0.34 points, 11.22 places"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 46",
+     "note": "0.31 points, 11.25 places"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 48",
+     "note": "0.28 points, 11.38 places"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 47",
+     "note": "0.25 points, 11.41 places, the same as the team's call"
+    },
+    {
+     "action": "PIT_HARD",
+     "plan": "Team's call: box now and serve the stop/go, then run to the end on hards",
+     "note": "0.25 points, 11.41 places"
+    }
+   ],
+   "context": "Hindsight, from research. Formula1.com says the penalty was given as the safety car came in on lap 43 (another source dates it to lap 45). He served it in the pit lane and dropped to P15, last. The yellow flags were for a wing mirror that came off Albon's Williams. A fan glossary says a stop/go must be served within three laps and that no tyre change is allowed during it; this was not checked against the FIA regulations. No source says whether tyres were changed at the stop, and no radio of the stop was found. Norris: \"The team gave me a great car today, easily the quickest out there, and I f***ed it up\" (The Race), and \"I have to take it on the chin\" (Motor Sport). McLaren team boss Andrea Stella said the penalty was deserved but lacked \"proportion\". No damage or tyre problem was reported. GPBlog reports one earlier stop, under the safety car on lap 34. The outcome data instead logs stops on laps 35, 36 and 37, which looks like a data artefact. Norris finished P10 and took the fastest lap, for 2 points.",
+   "expert_note": "I sent the case to the expert. The stop was forced by a 10-second stop/go penalty, reportedly given on lap 43. A stop/go must reportedly be served within three laps, so the simulator's options of deferring it to laps 46 to 50 may not have been allowed, at least lap 49 or later. Its 28.2 s stop cost may also leave out the 10 s stationary time. Separately, the outcome data shows stops on three laps in a row (35 to 37), while press reports describe one safety-car stop on lap 34. That looks like a data artefact. The grade is unchanged.",
+   "sources": [
+    "mcp__pace__get_decision(2024, 23, NOR, 45)",
+    "mcp__pace__simulate(2024, 23, NOR, 45)",
+    "mcp__pace__circuit_card(2024, 23)",
+    "mcp__pace__tyre_inventory via tyre-scout",
+    "mcp__pace__race_timeline via rival-scout",
+    "mcp__pace__outcome(2024, 23, NOR)",
+    "https://www.formula1.com/en/latest/article/verstappen-surges-to-victory-ahead-of-leclerc-and-piastri-in-action-packed.4HUw20VKaLxIVNs3h0DJXE",
+    "https://www.formula1.com/en/latest/article/we-have-lost-any-sense-of-proportion-stellas-verdict-on-penalty-that-dropped.BdNcNicIK4Ht7pbNvCd5M",
+    "https://www.the-race.com/formula-1/i-f-ed-it-up-norris-makes-no-excuses-for-costly-qatar-f1-penalty",
+    "https://www.motorsportmagazine.com/archive/article/february-2025/71/the-qatar-gp-yellow-flag-that-cost-lando-norris-a-chance-of-f1-victory",
+    "https://www.gpblog.com/en/breaking-news/qatar-gp-2024-f1-report-verstappen-wins-norris-penalty.html",
+    "https://www.f1-fansite.com/glossary/stop-and-go-penalty/"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.6736146000000001,
+  "turns": 3,
+  "seconds": 118.1
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.044514399999999996
+ },
+ "earlier": []
+}

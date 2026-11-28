@@ -1,0 +1,39 @@
+{
+ "schema": "pace_v5_blind_review/1",
+ "batch": "pace_v5_blind_2025_b1r",
+ "exported_at": "2026-11-11T02:28:25.590Z",
+ "items": [
+  "B1r-01",
+  "B1r-02",
+  "B1r-03"
+ ],
+ "answers": {
+  "B1r-01": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "why not box during VSC, it can save more time",
+   "saved_at": "2026-11-11T02:26:57.146Z"
+  },
+  "B1r-02": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "",
+   "saved_at": "2026-11-11T02:28:05.552Z",
+   "changed_after_reveal": true,
+   "first_verdict": "defensible",
+   "first_call": "PIT_MEDIUM"
+  },
+  "B1r-03": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "",
+   "saved_at": "2026-11-11T02:28:22.077Z"
+  }
+ }
+}

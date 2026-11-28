@@ -1,0 +1,83 @@
+{
+ "case": {
+  "case_id": "B1c-09",
+  "year": 2024,
+  "round": 13,
+  "event": "Hungarian Grand Prix",
+  "driver": "SAR",
+  "lap": 62,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "high",
+  "remembered_race": "yes",
+  "notes": "no need to pit soft at that moment of the race. ",
+  "p_audit": 0.00350385423966363,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Staying out one more lap on old hards at lap 62 is graded best: the simulator would move the soft-tyre stop a lap earlier, but its scoring runs show staying out cost nothing.",
+   "grade": "best",
+   "situation": "Sargeant was P18 with 9 laps to go, including this one. He was 1.7 s behind Bottas (P17, hards 16 laps old), Ocon was 2.7 s ahead (P16, hards 31 laps old) and Zhou was 13.7 s behind. He had made 2 stops. His hards were 28 laps old and about 1.82 s a lap slower than a new set, and his only new set left was one soft. A green-flag stop cost about 20.2 s and would have dropped him one place, behind Zhou. A yellow in sector 3 had just cleared, the track was green, and nobody had pitted in the previous three laps.",
+   "why": "The simulator's choosing runs prefer boxing for softs on this lap, one lap earlier than the team's real lap-63 stop. The edge is small: an average finish of 17.91 for boxing against 18.03 for staying out, with no points either way. The separate scoring runs, which set the grade, rate staying out no worse: 0.00 points lost and -0.17 positions, so staying out comes out slightly ahead there. Nobody was within 5 s behind, so a one-lap delay carried no undercut risk. Passing is hard at the Hungaroring, so fresh softs mostly gave him a chance to attack the Bottas–Ocon group, not a defensive need. The evidence that staying out cost anything is nil (e-value 1.0 from one model version, the snapshot model).",
+   "alternatives": [
+    {
+     "action": "PIT_SOFT",
+     "plan": "Box at the end of lap 62 for the new softs, then run to the end. This is the simulator's choosing-run pick, one lap before the real stop.",
+     "note": "Average finish 17.91 against 18.03 for staying out in the option runs, 0 points either way. It costs about 20.2 s and one place to Zhou on rejoin."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out on lap 62, then box on lap 63 for the softs, which is what the team did.",
+     "note": "The team's call. Scoring runs show no loss."
+    }
+   ],
+   "context": "Hindsight, not used for the grade. The outcome tool shows Sargeant boxed on lap 63 for softs and finished P17, lapped, with no points. According to research (F1 results pages), the stop took 21.908 s and he set a 1:20.561 on lap 65, the second-fastest lap of the race. Williams' race report calls it a late switch to softs for the final laps in high track temperatures. It quotes Sargeant: \"we tried to be aggressive with stops, but it didn't really work out.\" No source mentions damage, a penalty or a forced stop. Williams had warned before the race that its car needed a lot of cooling. No source says outright why the final stop was for softs.",
+   "expert_note": "Sent to the expert. The locked grade reads \"best\", but the simulator's preferred call (soft stop now) differs from the team's (stay). The simulator's own method defines \"best\" as the two matching. With a robust loss of 0.00 points and -0.17 positions, the label looks like it should be \"fine\". The grade itself is unchanged.",
+   "sources": [
+    "mcp__pace__get_decision (2024, R13, SAR, L62)",
+    "mcp__pace__simulate (2024, R13, SAR, L62)",
+    "mcp__pace__circuit_card / tyre_inventory (via tyre-scout)",
+    "mcp__pace__race_timeline (via rival-scout)",
+    "mcp__pace__outcome (2024, R13, SAR)",
+    "mcp__pace__expert_note (2024, R13, SAR, L62)",
+    "https://www.williamsf1.com/articles/cacec27a-1285-4046-9da6-68090f3cb115/report-2024-hungarian-grand-prix",
+    "https://formula1.com/en/results/2024/races/1241/hungary/pit-stop-summary",
+    "https://www.formula1.com/en/results/2024/races/1241/hungary/fastest-laps",
+    "https://www.planetf1.com/news/williams-temperature-issues-hungarian-grand-prix"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.5328514,
+  "turns": 3,
+  "seconds": 93.3
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0417994
+ },
+ "earlier": []
+}

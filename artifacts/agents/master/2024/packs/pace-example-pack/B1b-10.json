@@ -1,0 +1,106 @@
+{
+ "case": {
+  "case_id": "B1b-10",
+  "year": 2024,
+  "round": 18,
+  "event": "Singapore Grand Prix",
+  "driver": "OCO",
+  "lap": 29,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "PIT_HARD",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "soft tyre does not make any sense in this track. check why model gives this suggestion? soft tyre cannot last 34 laps. ",
+  "p_audit": 0.00350385423966363,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "defensible",
+   "author_call": "PIT_HARD",
+   "confidence": "medium",
+   "notes": "remember to check the available tyre. i think you still have this wrong."
+  },
+  "recheck_id": "Br-01"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Ocon boxing from old mediums to hards on lap 29 in Singapore was the simulator's own choice, so it grades as best. Staying out to wait for a cheap safety-car stop scored a little lower in every version the simulator ran.",
+   "grade": "best",
+   "situation": "At the start of lap 29, with 34 laps to go, Ocon was P11 on mediums that were 28 laps old. He had not stopped yet. Tsunoda was 6.4 s ahead and Sainz was 0.7 s behind on hards 15 laps old. Alonso was 4.7 s back on hards 4 laps old. Ocon had one new hard and one new soft left, and no new mediums. Several cars had just stopped: Russell on lap 27, Pérez and Magnussen on lap 28. The race was green, and a stop under green cost about 27.4 s, enough to drop him 7 places.",
+   "why": "The simulator picked the same call as the team: box now for hards. Its only model version agrees, so the loss is 0.0 points. Ocon's mediums were about 1.68 s per lap slower than a new set, and no medium stint in this race so far had run longer than 28 laps. Waiting looked tempting at a street circuit: about 80% of earlier Singapore races had a safety car (SC), virtual safety car (VSC) or red flag, and a stop under a safety car costs much less. Even so, every \"stay out\" option scored lower, between 0.50 and 0.66 expected points against 0.72 for boxing now. The gaps in expected finishing position were small, so this was a close call, not a runaway. No car ahead was within undercut range (close enough to pass by stopping first), so this stop was about tyres, not about gaining a place through pit timing.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out on the old mediums and box on lap 32 instead.",
+     "note": "0.66 expected points vs 0.72 for boxing now; the best of the stay-out options."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 33.",
+     "note": "0.62 expected points."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 34.",
+     "note": "0.56 expected points."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out one more lap and box on lap 30.",
+     "note": "0.53 expected points."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 31.",
+     "note": "0.50 expected points."
+    }
+   ],
+   "context": "The call was not flagged and the simulator agrees with it, so no post-race research was done. One limit to keep in mind: the new hard was fitted with 34 laps to go, but no hard stint in this race so far had gone past 28 laps. The simulator judges the team's call as it was actually run, together with the team's later plan.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 18, OCO, 29)",
+    "mcp__pace__simulate(2024, 18, OCO, 29)",
+    "mcp__pace__circuit_card(2024, 18)",
+    "rival-scout (race_timeline, get_decision)",
+    "tyre-scout (tyre_inventory, circuit_card, simulate)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.23893589999999995,
+  "turns": 15,
+  "seconds": 48.8
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0300294
+ },
+ "earlier": []
+}

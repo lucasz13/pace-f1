@@ -1,0 +1,290 @@
+{
+ "key": "2025_16_OCO_33",
+ "state": {
+  "lap": 33,
+  "laps_left": 21,
+  "position": 7,
+  "gap_ahead_s": 5.3,
+  "gap_behind_s": 0.8,
+  "compound": "HARD",
+  "tyre_age": 32,
+  "stops_so_far": 0,
+  "flag": null,
+  "teammate_position": {
+   "BEA": 15
+  },
+  "reasons": [
+   "undercut"
+  ],
+  "tyre_sets": {
+   "SOFT": 1,
+   "MEDIUM": 1,
+   "HARD": 0
+  },
+  "pit_loss_s": 25.4,
+  "rejoin_green": {
+   "places_lost": 8,
+   "gap_to_next_behind_after_s": 1.0
+  },
+  "incident": null,
+  "new_sets_left": {
+   "SOFT": 1,
+   "MEDIUM": 1,
+   "HARD": 0
+  },
+  "pre_race_tyre_source": null,
+  "tyre_inventory_basis": "weekend_reconstruction",
+  "pre_race_used_sets": null,
+  "verified_used_sets_left": {}
+ },
+ "actual": "STAY",
+ "arms": [
+  {
+   "model": "snapshot",
+   "continuation": "typ",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 0.8203125,
+   "loss_points_se": 0.2731491026928686,
+   "loss_positions": 0.5546875,
+   "e": 0.8732740607973086
+  },
+  {
+   "model": "snapshot",
+   "continuation": "own",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 2.703125,
+   "loss_points_se": 0.2937503926534484,
+   "loss_positions": 3.8828125,
+   "e": 3465.560705917709
+  },
+  {
+   "model": "wear-25",
+   "continuation": "own",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 2.3046875,
+   "loss_points_se": 0.2921122239763469,
+   "loss_positions": 2.875,
+   "e": 139.64180659178615
+  },
+  {
+   "model": "wear-25",
+   "continuation": "typ",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 0.5078125,
+   "loss_points_se": 0.2759637937686946,
+   "loss_positions": 0.2578125,
+   "e": 0.9683235867446394
+  },
+  {
+   "model": "wear+25",
+   "continuation": "own",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 2.890625,
+   "loss_points_se": 0.2753474842479824,
+   "loss_positions": 4.7734375,
+   "e": 55393.55527519821
+  },
+  {
+   "model": "wear+25",
+   "continuation": "typ",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 0.828125,
+   "loss_points_se": 0.2627434601683179,
+   "loss_positions": 0.59375,
+   "e": 0.9356905591650115
+  },
+  {
+   "model": "prior-wear",
+   "continuation": "own",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 2.6640625,
+   "loss_points_se": 0.35998095417787995,
+   "loss_positions": 4.359375,
+   "e": 8566.452630894893
+  },
+  {
+   "model": "prior-wear",
+   "continuation": "typ",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 1.0546875,
+   "loss_points_se": 0.3159375097354298,
+   "loss_positions": 0.7421875,
+   "e": 0.968668355570449
+  },
+  {
+   "model": "overtake-x0.5",
+   "continuation": "own",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 2.0703125,
+   "loss_points_se": 0.2903431807652453,
+   "loss_positions": 3.15625,
+   "e": 335.8912902277071
+  },
+  {
+   "model": "overtake-x0.5",
+   "continuation": "typ",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 0.6171875,
+   "loss_points_se": 0.27821162694763213,
+   "loss_positions": 0.53125,
+   "e": 0.9892453097634281
+  },
+  {
+   "model": "overtake-x2",
+   "continuation": "own",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 3.2890625,
+   "loss_points_se": 0.29579407833874183,
+   "loss_positions": 4.421875,
+   "e": 19021.982338199956
+  },
+  {
+   "model": "overtake-x2",
+   "continuation": "typ",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 0.9375,
+   "loss_points_se": 0.272092268827884,
+   "loss_positions": 0.75,
+   "e": 0.9107175182812756
+  },
+  {
+   "model": "rivals-react-x3",
+   "continuation": "own",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 2.5546875,
+   "loss_points_se": 0.2790257837737952,
+   "loss_positions": 3.828125,
+   "e": 2916.632628252416
+  },
+  {
+   "model": "rivals-react-x3",
+   "continuation": "typ",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+   "loss_points": 0.3125,
+   "loss_points_se": 0.23233611191039114,
+   "loss_positions": 0.234375,
+   "e": 1.0
+  }
+ ],
+ "robust": {
+  "loss_points": 0.3125,
+  "loss_positions": 0.234375,
+  "e": 0.8732740607973086,
+  "n_arms": 14
+ },
+ "hindsight": {
+  "selected": "PIT_MEDIUM",
+  "note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+  "loss_points": 0.453125,
+  "loss_positions": 1.6796875
+ },
+ "c_best": {
+  "selected": "PIT_MEDIUM",
+  "note": "L33 on MEDIUM, then the DP optimum []",
+  "loss_points": -0.203125,
+  "loss_positions": -0.0546875
+ },
+ "luck": {
+  "expected_points_actual": 0.46875,
+  "expected_points_best": 3.421875,
+  "real_points": 0.0,
+  "real_position": 15,
+  "quadrant": "good call / bad luck"
+ },
+ "screens": {
+  "race-control incident within 2 laps": {
+   "fires": false,
+   "detail": "none"
+  },
+  "car later retired": {
+   "fires": false,
+   "detail": "Lapped"
+  },
+  "fastest-lap stop": {
+   "fires": false,
+   "detail": "no"
+  }
+ },
+ "grade": "alternative",
+ "flagged": false,
+ "cannot_see": [
+  "team radio and driver feedback (tyre feel, damage, a car problem)",
+  "tyre temperatures, blistering or graining beyond what lap times show",
+  "the team's own pre-race plan, wear of retained used tyre sets and pit-crew readiness",
+  "onboard and TV pictures: race-control messages lag what the pit wall sees",
+  "weather radar and track evolution beyond the lap times so far"
+ ],
+ "notes": [],
+ "sim_call": "PIT_MEDIUM",
+ "curve": null,
+ "view": {
+  "why": "PIT_MEDIUM (next real stop (L51, SOFT) brought forward to L33 on MEDIUM), preferred in 14 of 14 model variants. Loss of the team's call in the least damning variant: +0.31 points, +0.23 positions (this sets the grade)",
+  "options": [
+   {
+    "action": "PIT_MEDIUM",
+    "note": "next real stop (L51, SOFT) brought forward to L33 on MEDIUM",
+    "points": 3.42,
+    "positions": 9.16,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real call",
+    "points": 0.47,
+    "positions": 13.36,
+    "team_call": true
+   }
+  ],
+  "scored_cars": "OCO",
+  "wear_s_per_lap": {
+   "SOFT": 0.06,
+   "MEDIUM": 0.043,
+   "HARD": 0.037
+  },
+  "new_tyre_pace_s": {
+   "SOFT": 0.28,
+   "MEDIUM": 0.0,
+   "HARD": 0.67
+  },
+  "current_tyre": {
+   "compound": "HARD",
+   "age": 32,
+   "slower_than_new_s_per_lap": 1.18
+  },
+  "supported_stint_laps": {
+   "HARD": 32,
+   "MEDIUM": 32,
+   "SOFT": 17
+  },
+  "tyre_sets": {
+   "new": {
+    "SOFT": 1,
+    "MEDIUM": 1,
+    "HARD": 0
+   },
+   "used_ages": {}
+  },
+  "pit_loss_s": 25.4,
+  "rejoin_green": {
+   "places_lost": 8,
+   "gap_to_next_behind_after_s": 1.0
+  },
+  "gap_ahead_s": 5.3,
+  "gap_behind_s": 0.8,
+  "basis": "Live view at the end of L32: pace and tyre wear fitted on this race's laps so far (snapshot model). The verdict is the smallest loss over 7 model variants (overtake-x0.5, overtake-x2, prior-wear, rivals-react-x3, snapshot, wear+25, wear-25), continuing with the team's own later plan (own) and a typical team's later plan (typ)."
+ }
+}

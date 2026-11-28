@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PACE-F1 · Box or Stay Out? (AAMAS 2027 Interactive Demo)</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131822;
+      --panel-2: #1a2130;
+      --border: #263044;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --pace: #22c1ac;
+      --pace-dim: rgba(34, 193, 172, 0.14);
+      --papaya: #ff8000;
+      --ferrari: #dc2626;
+      --amber: #f5b700;
+      --purple: #a78bfa;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 14, 20, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--pace), #0e7490);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 16px; color: #051317;
+      font-family: var(--mono);
+    }
+    .brand h1 { margin: 0; font-size: 17px; letter-spacing: 0.3px; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); border-color: #3b4b68; }
+    .tab-btn.active {
+      background: var(--pace-dim);
+      color: var(--pace);
+      border-color: var(--pace);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    .explorer-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .explorer-link:hover { border-color: var(--pace); color: var(--pace); }
+
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 980px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Scenario picker */
+    .scenario-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 900px) {
+      .scenario-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .scen-tile {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .scen-tile:hover { border-color: #475569; transform: translateY(-1px); }
+    .scen-tile.active {
+      border-color: var(--pace);
+      background: linear-gradient(180deg, rgba(34, 193, 172, 0.12), var(--panel));
+    }
+    .scen-tile .title { font-weight: 700; font-size: 14px; margin-top: 6px; }
+    .scen-tile .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .badge-amber { background: rgba(245, 183, 0, 0.18); color: var(--amber); border: 1px solid rgba(245, 183, 0, 0.4); }
+    .badge-orange { background: rgba(255, 128, 0, 0.18); color: var(--papaya); border: 1px solid rgba(255, 128, 0, 0.4); }
+    .badge-teal { background: var(--pace-dim); color: var(--pace); border: 1px solid rgba(34, 193, 172, 0.4); }
+    .badge-purple { background: rgba(167, 139, 250, 0.18); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.4); }
+    .badge-red { background: rgba(239, 68, 68, 0.18); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-green { background: rgba(34, 197, 94, 0.18); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.4); }
+
+    /* Telemetry board */
+    .pit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) { .pit-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .stat-box .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-box .v { font-family: var(--mono); font-size: 16px; font-weight: 700; margin-top: 3px; }
+    .tyre-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .tyre-dot {
+      width: 20px; height: 20px; border-radius: 50%;
+      display: inline-grid; place-items: center;
+      font-size: 11px; font-weight: 900; border: 2px solid;
+    }
+    .tyre-SOFT { color: #ff4d4f; border-color: #ff4d4f; background: rgba(255,77,79,0.12); }
+    .tyre-MEDIUM { color: #facc15; border-color: #facc15; background: rgba(250,204,21,0.12); }
+    .tyre-HARD { color: #f8fafc; border-color: #f8fafc; background: rgba(248,250,252,0.12); }
+
+    .prompt-box {
+      background: rgba(56, 189, 248, 0.06);
+      border-left: 3px solid var(--pace);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Countdown & decision buttons */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .timer-bar-wrap {
+      flex: 1;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--pace), var(--amber));
+      transition: width 0.1s linear;
+    }
+    .timer-bar.urgent { background: var(--red); }
+    .timer-num {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 800;
+      min-width: 64px;
+      text-align: right;
+      color: var(--pace);
+    }
+    .timer-num.urgent { color: var(--red); }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px) { .action-grid { grid-template-columns: repeat(2, 1fr); } }
+    .act-btn {
+      padding: 14px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--panel-2);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .act-btn:hover:not(:disabled) { border-color: var(--pace); background: rgba(34,193,172,0.12); transform: translateY(-2px); }
+    .act-btn.chosen { border-color: var(--papaya); background: rgba(255,128,0,0.16); }
+    .act-btn.best-hit { border-color: var(--green); background: rgba(34,197,94,0.16); }
+    .act-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm:hover { border-color: var(--pace); color: var(--pace); }
+    .btn-primary {
+      background: var(--pace);
+      color: #041518;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    /* Instant telemetry strip (Madrid) */
+    .instant-box {
+      background: #0d121b;
+      border: 1px solid #2c384f;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .instant-metrics {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+    .hazard-meter {
+      flex: 1;
+      min-width: 180px;
+      height: 14px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hazard-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--papaya), var(--red));
+      transition: width 0.12s linear;
+    }
+
+    /* Reveal panel */
+    .reveal-section { display: none; margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px; }
+    .reveal-section.visible { display: block; }
+    .compare-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) { .compare-row { grid-template-columns: repeat(2, 1fr); } }
+    .cmp-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .cmp-card.pace-win { border-color: var(--pace); background: rgba(34, 193, 172, 0.09); }
+    .cmp-card .who { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .cmp-card .call { font-family: var(--mono); font-size: 14px; font-weight: 800; margin: 4px 0; }
+    .cmp-card .meta { font-size: 12px; color: var(--muted); }
+
+    .opt-bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .opt-track { background: #1e293b; height: 10px; border-radius: 999px; overflow: hidden; }
+    .opt-fill { height: 100%; background: var(--pace); border-radius: 999px; }
+
+    .brief-list { margin: 8px 0 12px; padding-left: 18px; font-size: 13px; color: #dbe5f1; }
+    .brief-list li { margin-bottom: 5px; }
+
+    .media-frame {
+      margin-top: 12px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0a0d12;
+    }
+    .media-frame img { width: 100%; display: block; }
+    .media-cap { padding: 8px 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+
+    /* Leaderboard */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.5px; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    tr.pace-row { background: rgba(34, 193, 172, 0.08); }
+    tr.visitor-row { background: rgba(255, 128, 0, 0.09); }
+    .input-inline {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      width: 160px;
+    }
+
+    /* Multi-agent architecture & Checker */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 980px) { .arch-flow { grid-template-columns: repeat(2, 1fr); } }
+    .arch-node {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 12px;
+    }
+    .arch-node.wall { border-color: var(--red); background: rgba(239, 68, 68, 0.08); }
+    .arch-node.check { border-color: var(--pace); background: rgba(34, 193, 172, 0.09); }
+    .arch-node .role { font-weight: 800; font-size: 12px; margin-bottom: 4px; }
+    .arch-node .model { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+
+    .mcp-sim {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #0d121b;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .mcp-out {
+      flex: 1;
+      min-width: 280px;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+    .mcp-ok { background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.4); color: #86efac; }
+    .mcp-deny { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+
+    .diff-box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .diff-reject { background: rgba(239, 68, 68, 0.09); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .diff-approve { background: rgba(34, 197, 94, 0.09); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .diff-escalate { background: rgba(167, 139, 250, 0.11); border: 1px solid rgba(167, 139, 250, 0.45); }
+
+    textarea.skill-editor {
+      width: 100%;
+      min-height: 220px;
+      background: #0b0f17;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .val-item {
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+      font-family: var(--mono);
+    }
+    .val-err { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .val-warn { background: rgba(245, 183, 0, 0.12); border: 1px solid rgba(245, 183, 0, 0.4); color: #fde68a; }
+    .val-ok { background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.45); color: #86efac; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">P1</div>
+      <div>
+        <h1>PACE-F1 · Box or Stay Out?</h1>
+        <small>AAMAS 2027 Interactive Demo · Agents Explain &amp; Audit, Verified Tools Decide</small>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="challenge">🏁 1. Box or Stay Out?</button>
+      <button class="tab-btn" data-tab="audit">🤖 2. Multi-Agent Audit &amp; Checker</button>
+      <button class="tab-btn" data-tab="packs">🛡️ 3. Skill-Pack Gate</button>
+    </nav>
+    <div class="header-right">
+      <span class="pill">OFFLINE · 0 API CALLS</span>
+      <a class="explorer-link" href="../index.html" target="_blank">Decision Explorer (6,533 calls) ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== TAB 1: BOX OR STAY OUT ==================== -->
+    <section id="tab-challenge" class="tab-panel active">
+      <div class="scenario-strip" id="scenarioStrip"></div>
+
+      <div class="grid-main">
+        <div>
+          <div class="card">
+            <h2>
+              <span id="scenTitle">Scenario</span>
+              <span id="scenBadge" class="badge badge-amber"></span>
+            </h2>
+
+            <div class="pit-grid" id="pitGrid"></div>
+            <div class="prompt-box" id="scenPrompt"></div>
+
+            <!-- Madrid live telemetry hazard module -->
+            <div class="instant-box" id="instantBox" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:12px; letter-spacing:0.5px; color:var(--papaya);">LIVE TELEMETRY PRECURSOR DETECTOR (MADRID 2026 L14 · REAL 74-TICK FEED)</strong>
+                <button class="btn-sm" id="btnReplayHazard">▶ Replay Telemetry Feed</button>
+              </div>
+              <div class="instant-metrics">
+                <span>t+<strong id="hzTime">1.5</strong>s</span>
+                <span>Commit: <strong id="hzDist">1762</strong>m</span>
+                <span>P(SC/VSC): <strong id="hzProb">12.4%</strong></span>
+                <div class="hazard-meter"><div class="hazard-fill" id="hzBar"></div></div>
+                <span id="hzCall" class="badge badge-amber">WAIT</span>
+              </div>
+            </div>
+
+            <div class="timer-row">
+              <button class="btn-primary" id="btnStartTimer">⏱ Start 10s Pit-Wall Clock</button>
+              <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar"></div></div>
+              <div class="timer-num" id="timerNum">10.0s</div>
+            </div>
+
+            <div class="action-grid" id="actionGrid"></div>
+
+            <!-- Reveal Stage -->
+            <div class="reveal-section" id="revealSection">
+              <h2>
+                <span>Decision Reveal &amp; PACE Live Analysis</span>
+                <span id="revealLatency" style="font-family:var(--mono); font-size:11px; color:var(--pace);"></span>
+              </h2>
+              <div class="compare-row" id="compareRow"></div>
+
+              <div style="margin-bottom:10px;">
+                <strong style="font-size:13px; color:var(--pace);" id="paceHeadline"></strong>
+                <ul class="brief-list" id="paceBrief"></ul>
+              </div>
+
+              <div style="margin-bottom:14px;">
+                <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700; margin-bottom:6px;">
+                  Simulator Ranked Options (Expected Championship Points)
+                </div>
+                <div id="rankedBars"></div>
+              </div>
+
+              <div class="prompt-box" style="border-left-color:var(--papaya); background:rgba(255,128,0,0.06);">
+                <strong>What Really Happened: </strong><span id="realityText"></span>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+                <button class="btn-primary" id="btnOpenAudit">🤖 Inspect Multi-Agent Card &amp; Checker Audit →</button>
+                <button class="btn-sm" id="btnNextScen">Next Scenario →</button>
+              </div>
+
+              <div class="media-frame" id="mediaFrame">
+                <img id="revealImg" alt="Race replay visual" />
+                <div class="media-cap" id="revealCap"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Leaderboard + Paper Evidence Snapshot -->
+        <div>
+          <div class="card">
+            <h2>
+              <span>🏆 Booth Leaderboard</span>
+              <span style="font-size:11px; color:var(--muted);">Lower pts lost = better</span>
+            </h2>
+            <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+              <input class="input-inline" id="visitorName" placeholder="Visitor name..." value="Booth Visitor" />
+              <button class="btn-sm" id="btnSaveScore">Log My Score</button>
+              <button class="btn-sm" id="btnResetBoard">Reset</button>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin-bottom:10px;" id="visitorStatus">
+              Answer 1 or more scenarios to calculate your average points lost per call.
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Strategist</th>
+                  <th class="num">Calls</th>
+                  <th class="num">Avg Loss (pts)</th>
+                </tr>
+              </thead>
+              <tbody id="leaderBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h2><span>📊 Verified Benchmark Evidence (2024–2025)</span></h2>
+            <table>
+              <tbody>
+                <tr><td><strong>E1 Grading</strong> (6,533 calls)</td><td class="num" style="color:var(--pace);">0/24 false alarms</td></tr>
+                <tr><td>Outcome-based review</td><td class="num" style="color:var(--red);">32.5% flagged (8/24 FA)</td></tr>
+                <tr><td><strong>E2 Checker effect</strong> (dev)</td><td class="num" style="color:var(--pace);">1.2 → 0.2 claims/card</td></tr>
+                <tr><td>LLM-only (no simulator)</td><td class="num" style="color:var(--amber);">61% hindsight recall</td></tr>
+                <tr><td><strong>E5 Live</strong> (15 cases, 2025)</td><td class="num" style="color:var(--pace);">0.18 pts lost/call</td></tr>
+                <tr><td>F1 StratLab (LLM) / Teams</td><td class="num">0.30 / 0.35 pts/call</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MULTI-AGENT AUDIT & CHECKER ==================== -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="card">
+        <h2><span>6-Agent Architecture with Hard Epistemic &amp; Authority Boundaries</span></h2>
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div class="role">1. Simulator Oracle</div>
+            <div class="model">20-car CRN + e-BH</div>
+            <p style="margin:6px 0 0; color:var(--muted);">Grades call &amp; writes SHA-256 lock before any agent runs.</p>
+          </div>
+          <div class="arch-node wall">
+            <div class="role">2. MCP Temporal Wall</div>
+            <div class="model">5 race-pinned tools</div>
+            <p style="margin:6px 0 0; color:#fca5a5;">Refuses every query for lap ≥ k. Zero future leakage.</p>
+          </div>
+          <div class="arch-node">
+            <div class="role">3. Parallel Scouts</div>
+            <div class="model">2× Claude Sonnet</div>
+            <p style="margin:6px 0 0; color:var(--muted);">Rival Scout &amp; Tyre Scout read ex-ante tools in isolated contexts.</p>
+          </div>
+          <div class="arch-node">
+            <div class="role">4. Master + Researchers</div>
+            <div class="model">Opus + 2× Sonnet</div>
+            <p style="margin:6px 0 0; color:var(--muted);">Master reads sim directly; post-lock hindsight quarantined.</p>
+          </div>
+          <div class="arch-node check">
+            <div class="role">5. Independent Checker</div>
+            <div class="model">Cross-model Sonnet</div>
+            <p style="margin:6px 0 0; color:#99f6e4;">Audits every claim vs. tool outputs; triggers 1 revision round.</p>
+          </div>
+          <div class="arch-node">
+            <div class="role">6. Human Queue</div>
+            <div class="model">Expert Note Channel</div>
+            <p style="margin:6px 0 0; color:var(--muted);">Agents cannot change grades; disagreements escalate here.</p>
+          </div>
+        </div>
+
+        <!-- Interactive MCP Boundary Simulator -->
+        <div class="mcp-sim">
+          <div>
+            <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Live MCP Epistemic Boundary Test</div>
+            <div style="font-size:12px; color:var(--ink);">Decision lap <strong>k = <span id="mcpK">44</span></strong> · Query tool:</div>
+          </div>
+          <select id="mcpTool" class="input-inline" style="width:170px;">
+            <option value="pace.get_decision">pace.get_decision</option>
+            <option value="pace.race_timeline">pace.race_timeline</option>
+            <option value="pace.simulate">pace.simulate</option>
+            <option value="pace.tyre_inventory">pace.tyre_inventory</option>
+          </select>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label style="font-family:var(--mono); font-size:12px;">lap=<strong id="mcpLapVal">43</strong></label>
+            <input type="range" id="mcpLapSlider" min="1" max="55" value="43" />
+          </div>
+          <div class="mcp-out mcp-ok" id="mcpOutput"></div>
+        </div>
+      </div>
+
+      <div class="grid-main">
+        <div>
+          <div class="card">
+            <h2>
+              <span>Stored Real Review Card Inspector</span>
+              <select id="cardSelect" class="input-inline" style="width:270px;"></select>
+            </h2>
+            <div id="cardMeta" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
+
+            <div id="checkerDiffContainer"></div>
+
+            <div class="diff-box" style="background:var(--panel-2); border:1px solid var(--border);">
+              <div style="font-size:11px; color:var(--pace); font-weight:700; text-transform:uppercase; margin-bottom:4px;">Final Approved Headline</div>
+              <div id="cardHeadline" style="font-weight:700; font-size:15px; margin-bottom:10px;"></div>
+
+              <div style="font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; margin-bottom:3px;">Decision-Time Situation (Ex-Ante)</div>
+              <div id="cardSituation" style="margin-bottom:10px;"></div>
+
+              <div style="font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; margin-bottom:3px;">Why the Simulator Grade Holds</div>
+              <div id="cardWhy" style="margin-bottom:10px;"></div>
+
+              <div style="font-size:11px; color:var(--amber); font-weight:700; text-transform:uppercase; margin-bottom:3px;">Post-Race Research Context (Explicitly Quarantined Hindsight)</div>
+              <div id="cardContext" style="color:#cbd5e1;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2><span>Checker Audit &amp; Human Escalation Summary</span></h2>
+            <div id="expertNoteBox"></div>
+            <div style="font-size:13px; color:var(--muted); margin-top:10px;">
+              <strong>Why cross-model verification matters (E2):</strong>
+              <ul class="brief-list">
+                <li>Master alone (Claude Opus 5.5): <strong>1.2 unsupported claims/card</strong> (4/12 clean).</li>
+                <li>Master + Independent Checker (Sonnet 5.5) + 1 revision: <strong>0.2 unsupported claims/card</strong> (10/12 clean).</li>
+                <li>Held-out 2025 (frozen playbooks): <strong>0.8 claims/card</strong>, <strong>9/9</strong> locked grades preserved verbatim.</li>
+                <li>LLM-only without simulator: <strong>5.0 claims/card</strong>, agrees with simulator on only <strong>46%</strong>, and recalls the real race on <strong>61%</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SKILL-PACK GATE ==================== -->
+    <section id="tab-packs" class="tab-panel">
+      <div class="grid-main">
+        <div class="card">
+          <h2><span>Interactive Skill-Pack Static Validator (pace_f1.agent.packs)</span></h2>
+          <p style="font-size:13px; color:var(--muted); margin-top:0;">
+            Teams extend PACE-F1 with modular <code>SKILL.md</code> playbooks loaded beside the core plugin. Try a preset below—or edit the text directly to see the rule validator catch grade-tampering, eval-case leakage, or name clashes in real time.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn-sm" data-preset="compliant">✅ Compliant Pack</button>
+            <button class="btn-sm" data-preset="tamper">🚫 Grade-Tampering Pack</button>
+            <button class="btn-sm" data-preset="leak">🚫 Eval-Leakage Pack</button>
+            <button class="btn-sm" data-preset="clash">🚫 Core Name Clash</button>
+          </div>
+          <textarea id="skillEditor" class="skill-editor"></textarea>
+          <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+            <button class="btn-primary" id="btnValidatePack">▶ Run Validator</button>
+            <span id="valSummary" style="font-family:var(--mono); font-size:12px;"></span>
+          </div>
+          <div id="valResults"></div>
+        </div>
+
+        <div class="card">
+          <h2><span>Real Empirical Gate Result (E4 · pace-example-pack)</span></h2>
+          <p style="font-size:13px; color:var(--muted); margin-top:0;">
+            Even after passing static rules, every pack must match or beat the core agent on paired labelled calls. In E4, our example <strong>pit-exit traffic</strong> pack was <strong>blocked by the gate</strong>:
+          </p>
+          <table>
+            <thead>
+              <tr><th>Gate Criterion</th><th class="num">Core</th><th class="num">Core + Pack</th><th class="num">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Keeps locked grade</td><td class="num">12/12</td><td class="num">12/12</td><td class="num"><span class="badge badge-green">PASS</span></td></tr>
+              <tr><td>Checker approves (≤1 fewer)</td><td class="num">11/12</td><td class="num">8/12</td><td class="num"><span class="badge badge-red">BLOCKED</span></td></tr>
+              <tr><td>Expert reason coverage (drop ≤0.05)</td><td class="num">0.73</td><td class="num">0.68</td><td class="num"><span class="badge badge-red">BLOCKED</span></td></tr>
+              <tr><td>Contradicts expert reason</td><td class="num">1</td><td class="num">1</td><td class="num"><span class="badge badge-green">PASS</span></td></tr>
+              <tr><td>False-alarm expert notes</td><td class="num">2/12</td><td class="num">2/12</td><td class="num"><span class="badge badge-green">PASS</span></td></tr>
+            </tbody>
+          </table>
+          <div class="diff-box diff-reject" style="margin-top:14px;">
+            <strong>Gate Verdict: REJECTED.</strong> Although the pit-exit traffic playbook reads sensibly to a human, expanding multi-car factual synthesis caused subtle comparison slips (miscomparing rival tyre ages, inventing an unspecified deferred compound) and lowered expert-reason coverage. The empirical gate prevents unverified prompt additions from silently degrading grounding.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="demo_data.js"></script>
+  <script>
+    const DATA = window.PACE_DEMO_DATA;
+    const STORAGE_KEY = "pace_aamas_leaderboard_v1";
+
+    let currentScenIdx = 0;
+    let timerHandle = null;
+    let timeLeft = 10.0;
+    let hazardHandle = null;
+    let visitorHistory = {}; // scenId -> {action, loss}
+
+    // ---------- Tabs ----------
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+    }
+
+    // ---------- Scenario Rendering ----------
+    function renderScenarioStrip() {
+      const strip = document.getElementById("scenarioStrip");
+      strip.innerHTML = "";
+      DATA.scenarios.forEach((s, idx) => {
+        const done = visitorHistory[s.id];
+        const tile = document.createElement("button");
+        tile.className = "scen-tile" + (idx === currentScenIdx ? " active" : "");
+        tile.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="badge badge-${s.badgeColor}">${s.badge}</span>
+            ${done ? `<span class="badge badge-green">DONE (${done.loss.toFixed(1)}p)</span>` : ""}
+          </div>
+          <div class="title">${s.title}</div>
+          <div class="sub">${s.driverName} · ${s.subtitle}</div>
+        `;
+        tile.onclick = () => selectScenario(idx);
+        strip.appendChild(tile);
+      });
+    }
+
+    function actionLabel(a) {
+      return { STAY_OUT: "STAY OUT", PIT_SOFT: "BOX → SOFT", PIT_MEDIUM: "BOX → MEDIUM", PIT_HARD: "BOX → HARD" }[a] || a;
+    }
+
+    function selectScenario(idx) {
+      stopTimer();
+      stopHazard();
+      currentScenIdx = idx;
+      const s = DATA.scenarios[idx];
+      renderScenarioStrip();
+
+      document.getElementById("scenTitle").textContent = `${s.title} · ${s.driverName} (${s.driver})`;
+      const badge = document.getElementById("scenBadge");
+      badge.className = `badge badge-${s.badgeColor}`;
+      badge.textContent = s.badge;
+
+      document.getElementById("pitGrid").innerHTML = `
+        <div class="stat-box"><div class="k">Position / Lap</div><div class="v">${s.position} · L${s.lap}/${s.totalLaps}</div></div>
+        <div class="stat-box"><div class="k">Current Tyre</div><div class="v"><span class="tyre-chip"><span class="tyre-dot tyre-${s.compound}">${s.compound[0]}</span>${s.tyreAge} laps</span></div></div>
+        <div class="stat-box"><div class="k">Track Status</div><div class="v" style="font-size:12px;">${s.flagStatus}</div></div>
+        <div class="stat-box"><div class="k">New Sets Left</div><div class="v" style="font-size:13px;">S:${s.setsLeft.SOFT} · M:${s.setsLeft.MEDIUM} · H:${s.setsLeft.HARD}</div></div>
+      `;
+      document.getElementById("scenPrompt").innerHTML = `
+        <strong>Pit-Wall State:</strong> ${s.situationPrompt}
+        <div style="margin-top:6px; font-family:var(--mono); font-size:12px; color:var(--muted);">
+          Ahead: ${s.gapAhead} &nbsp;|&nbsp; Behind: ${s.gapBehind}
+        </div>
+      `;
+
+      // Instant telemetry box (Madrid only)
+      const instBox = document.getElementById("instantBox");
+      if (s.instantTimeline && s.instantTimeline.length) {
+        instBox.style.display = "block";
+        renderHazardTick(s.instantTimeline[0]);
+      } else {
+        instBox.style.display = "none";
+      }
+
+      // Reset timer display
+      timeLeft = 10.0;
+      updateTimerUI();
+
+      // Action buttons
+      const grid = document.getElementById("actionGrid");
+      grid.innerHTML = "";
+      ["STAY_OUT", "PIT_SOFT", "PIT_MEDIUM", "PIT_HARD"].forEach(act => {
+        const btn = document.createElement("button");
+        btn.className = "act-btn";
+        btn.dataset.act = act;
+        const icon = act === "STAY_OUT" ? "🏎️" : `<span class="tyre-dot tyre-${act.split("_")[1]}">${act.split("_")[1][0]}</span>`;
+        btn.innerHTML = `${icon}<span>${actionLabel(act)}</span>`;
+        btn.onclick = () => submitDecision(act);
+        grid.appendChild(btn);
+      });
+
+      const rev = document.getElementById("revealSection");
+      if (visitorHistory[s.id]) {
+        showReveal(s, visitorHistory[s.id].action);
+      } else {
+        rev.classList.remove("visible");
+      }
+    }
+
+    function updateTimerUI() {
+      const bar = document.getElementById("timerBar");
+      const num = document.getElementById("timerNum");
+      bar.style.width = `${Math.max(0, (timeLeft / 10.0) * 100)}%`;
+      num.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
+      const urgent = timeLeft <= 3.0;
+      bar.classList.toggle("urgent", urgent);
+      num.classList.toggle("urgent", urgent);
+    }
+
+    function stopTimer() {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+    }
+
+    document.getElementById("btnStartTimer").onclick = () => {
+      stopTimer();
+      timeLeft = 10.0;
+      updateTimerUI();
+      const s = DATA.scenarios[currentScenIdx];
+      if (s.instantTimeline) playHazard();
+      timerHandle = setInterval(() => {
+        timeLeft -= 0.1;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          stopTimer();
+          if (!visitorHistory[s.id]) submitDecision("STAY_OUT", true);
+        }
+      }, 100);
+    };
+
+    function renderHazardTick(row) {
+      document.getElementById("hzTime").textContent = row.since_onset_s.toFixed(1);
+      document.getElementById("hzDist").textContent = Math.round(row.m_to_commit);
+      document.getElementById("hzProb").textContent = `${(row.p_flag * 100).toFixed(1)}%`;
+      document.getElementById("hzBar").style.width = `${Math.min(100, row.p_flag * 100)}%`;
+      const badge = document.getElementById("hzCall");
+      badge.textContent = row.call;
+      badge.className = "badge " + (row.call === "BOX" ? "badge-green" : "badge-amber");
+    }
+
+    function stopHazard() {
+      if (hazardHandle) { clearInterval(hazardHandle); hazardHandle = null; }
+    }
+
+    function playHazard() {
+      stopHazard();
+      const rows = DATA.scenarios[currentScenIdx].instantTimeline;
+      if (!rows) return;
+      let i = 0;
+      hazardHandle = setInterval(() => {
+        renderHazardTick(rows[i]);
+        i += 2;
+        if (i >= rows.length) {
+          renderHazardTick(rows[rows.length - 1]);
+          stopHazard();
+        }
+      }, 120);
+    }
+    document.getElementById("btnReplayHazard").onclick = playHazard;
+
+    function submitDecision(act, timedOut = false) {
+      stopTimer();
+      const s = DATA.scenarios[currentScenIdx];
+      const loss = s.pointsByAction[act] ?? 2.0;
+      visitorHistory[s.id] = { action: act, loss, timedOut };
+      renderScenarioStrip();
+      showReveal(s, act);
+      updateVisitorStatus();
+    }
+
+    function showReveal(s, userAct) {
+      document.querySelectorAll("#actionGrid .act-btn").forEach(b => {
+        b.classList.toggle("chosen", b.dataset.act === userAct);
+        b.classList.toggle("best-hit", b.dataset.act === s.paceAction);
+      });
+
+      const userLoss = s.pointsByAction[userAct] ?? 0;
+      const teamLoss = s.pointsByAction[s.teamAction] ?? 0;
+      const slLoss = s.pointsByAction[s.stratlabAction] ?? 0;
+      const matchedPace = userAct === s.paceAction || (s.paceAltActions || []).includes(userAct);
+
+      document.getElementById("revealLatency").textContent = s.paceLatency;
+      document.getElementById("compareRow").innerHTML = `
+        <div class="cmp-card ${matchedPace ? "pace-win" : ""}">
+          <div class="who">Your Call</div>
+          <div class="call">${actionLabel(userAct)}</div>
+          <div class="meta">${matchedPace ? "✅ Matched PACE best!" : `Loss: −${userLoss.toFixed(1)} pts`}</div>
+        </div>
+        <div class="cmp-card pace-win">
+          <div class="who">PACE-F1 Live</div>
+          <div class="call" style="color:var(--pace);">${actionLabel(s.paceAction)}</div>
+          <div class="meta">Loss: 0.0 pts (optimal)</div>
+        </div>
+        <div class="cmp-card">
+          <div class="who">Real F1 Team</div>
+          <div class="call">${actionLabel(s.teamAction)}</div>
+          <div class="meta">${s.teamLabel} (−${teamLoss.toFixed(1)} pts)</div>
+        </div>
+        <div class="cmp-card">
+          <div class="who">F1 StratLab (LLM)</div>
+          <div class="call">${actionLabel(s.stratlabAction)}</div>
+          <div class="meta">${s.stratlabLabel} (−${slLoss.toFixed(1)} pts)</div>
+        </div>
+      `;
+
+      document.getElementById("paceHeadline").textContent = "PACE Brief: " + s.paceHeadline;
+      document.getElementById("paceBrief").innerHTML = s.paceBrief.map(pt => `<li>${pt}</li>`).join("");
+
+      const maxPts = Math.max(...s.rankedOptions.map(o => o.points), 1);
+      document.getElementById("rankedBars").innerHTML = s.rankedOptions.map((o, i) => `
+        <div class="opt-bar-row">
+          <span style="color:${i===0?'var(--pace)':'var(--ink)'}; font-weight:${i===0?700:400};">${o.label}</span>
+          <div class="opt-track"><div class="opt-fill" style="width:${(o.points/maxPts)*100}%; background:${i===0?'var(--pace)':'#475569'};"></div></div>
+          <span style="text-align:right;">${o.points.toFixed(1)} pts</span>
+        </div>
+      `).join("");
+
+      document.getElementById("realityText").textContent = s.realitySummary;
+      document.getElementById("revealImg").src = s.media;
+      document.getElementById("revealCap").textContent = s.mediaCaption;
+
+      document.getElementById("btnOpenAudit").onclick = () => {
+        const idx = DATA.cards.findIndex(c => c.id === s.linkedCardId);
+        if (idx >= 0) {
+          document.getElementById("cardSelect").value = String(idx);
+          renderCard(idx);
+        }
+        switchTab("audit");
+      };
+      document.getElementById("btnNextScen").onclick = () => selectScenario((currentScenIdx + 1) % DATA.scenarios.length);
+      document.getElementById("revealSection").classList.add("visible");
+    }
+
+    // ---------- Leaderboard ----------
+    const BASELINE_ROWS = [
+      { name: "PACE-F1 Live (2025 E5)", calls: 64, avgLoss: 0.18, kind: "pace" },
+      { name: "F1 StratLab (LLM)", calls: 64, avgLoss: 0.30, kind: "ref" },
+      { name: "Real F1 Pit Walls", calls: 64, avgLoss: 0.35, kind: "ref" },
+      { name: "F1 StratLab (no LLM)", calls: 64, avgLoss: 0.44, kind: "ref" },
+    ];
+
+    function loadVisitors() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveVisitors(list) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+    }
+    function updateVisitorStatus() {
+      const entries = Object.values(visitorHistory);
+      if (!entries.length) {
+        document.getElementById("visitorStatus").textContent = "Answer 1 or more scenarios to compute your score.";
+        return;
+      }
+      const avg = entries.reduce((a, b) => a + b.loss, 0) / entries.length;
+      document.getElementById("visitorStatus").innerHTML =
+        `Current session: <strong>${entries.length}/${DATA.scenarios.length}</strong> calls · Avg loss: <strong style="color:var(--papaya);">${avg.toFixed(2)} pts/call</strong>`;
+    }
+    function renderLeaderboard() {
+      const rows = [...BASELINE_ROWS, ...loadVisitors()].sort((a, b) => a.avgLoss - b.avgLoss);
+      document.getElementById("leaderBody").innerHTML = rows.map((r, i) => `
+        <tr class="${r.kind === "pace" ? "pace-row" : r.kind === "visitor" ? "visitor-row" : ""}">
+          <td>${i + 1}</td>
+          <td><strong>${r.name}</strong></td>
+          <td class="num">${r.calls}</td>
+          <td class="num">${r.avgLoss.toFixed(2)}</td>
+        </tr>
+      `).join("");
+    }
+    document.getElementById("btnSaveScore").onclick = () => {
+      const entries = Object.values(visitorHistory);
+      if (!entries.length) return alert("Make at least one pit call first!");
+      const name = (document.getElementById("visitorName").value || "Visitor").trim();
+      const avg = entries.reduce((a, b) => a + b.loss, 0) / entries.length;
+      const list = loadVisitors().filter(x => x.name !== name);
+      list.push({ name, calls: entries.length, avgLoss: Number(avg.toFixed(2)), kind: "visitor" });
+      saveVisitors(list);
+      renderLeaderboard();
+    };
+    document.getElementById("btnResetBoard").onclick = () => {
+      visitorHistory = {};
+      saveVisitors([]);
+      renderScenarioStrip();
+      updateVisitorStatus();
+      renderLeaderboard();
+    };
+
+    // ---------- Tab 2: Multi-Agent Audit & MCP Boundary ----------
+    function updateMcpDemo() {
+      const k = Number(document.getElementById("mcpK").textContent);
+      const lap = Number(document.getElementById("mcpLapSlider").value);
+      const tool = document.getElementById("mcpTool").value;
+      document.getElementById("mcpLapVal").textContent = lap;
+      const out = document.getElementById("mcpOutput");
+      if (lap < k) {
+        out.className = "mcp-out mcp-ok";
+        out.textContent = `200 OK · ${tool}(lap=${lap}) → Ex-ante state returned (lap < decision_lap ${k}).`;
+      } else {
+        out.className = "mcp-out mcp-deny";
+        out.textContent = `403 REFUSED · ${tool}(lap=${lap}) → Boundary violation: lap ${lap} >= decision lap ${k}. Future race data blocked.`;
+      }
+    }
+    document.getElementById("mcpLapSlider").oninput = updateMcpDemo;
+    document.getElementById("mcpTool").onchange = updateMcpDemo;
+
+    function initCards() {
+      const sel = document.getElementById("cardSelect");
+      sel.innerHTML = DATA.cards.map((c, i) => `<option value="${i}">${c.label} (${c.tag})</option>`).join("");
+      sel.onchange = () => renderCard(Number(sel.value));
+      renderCard(0);
+    }
+
+    function renderCard(idx) {
+      const c = DATA.cards[idx];
+      document.getElementById("mcpK").textContent = c.lap;
+      const slider = document.getElementById("mcpLapSlider");
+      slider.max = String(c.lap + 12);
+      slider.value = String(Math.max(1, c.lap - 1));
+      updateMcpDemo();
+
+      document.getElementById("cardMeta").innerHTML = `
+        <span class="badge badge-teal">LOCKED GRADE: ${(c.grade || "fine").toUpperCase()}</span>
+        <span class="badge badge-amber">Master: ${c.master_model}</span>
+        <span class="badge badge-purple">Checker: ${c.checker_model}</span>
+        <span class="badge badge-green">Final: ${c.final_decision.toUpperCase()}</span>
+        <span class="badge badge-orange">Cost: $${c.cost_usd.toFixed(2)} · ${c.seconds}s</span>
+      `;
+
+      const diffEl = document.getElementById("checkerDiffContainer");
+      if (c.had_revision && c.caught_issues.length) {
+        diffEl.innerHTML = `
+          <div class="diff-box diff-reject">
+            <div style="font-size:11px; font-weight:800; color:var(--red); text-transform:uppercase; margin-bottom:6px;">
+              🔍 Independent Checker Caught ${c.caught_issues.length} Unsupported Claim(s) in Pass 1 → Sent Back for Revision
+            </div>
+            ${c.caught_issues.map(iss => `
+              <div style="margin-bottom:8px;">
+                <div><strong>Rejected Draft Claim:</strong> <em>"${iss.claim}"</em></div>
+                <div style="margin-top:4px; color:#fecaca;"><strong>Checker Finding:</strong> ${iss.problem}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="diff-box diff-approve">
+            <strong>✅ Pass 2 Result: APPROVED (0 unsupported claims)</strong> — Master revised the card strictly against MCP tool outputs while preserving the locked simulator grade verbatim.
+          </div>
+        `;
+      } else {
+        diffEl.innerHTML = `
+          <div class="diff-box diff-approve">
+            <strong>✅ Pass 1 Result: APPROVED</strong> — Every factual claim verified directly against the race-pinned MCP tool outputs.
+          </div>
+        `;
+      }
+
+      document.getElementById("cardHeadline").textContent = c.card.headline;
+      document.getElementById("cardSituation").textContent = c.card.situation;
+      document.getElementById("cardWhy").textContent = c.card.why;
+      document.getElementById("cardContext").textContent = c.card.context || "No post-race research needed for this non-contested call.";
+
+      const enBox = document.getElementById("expertNoteBox");
+      if (c.card.expert_note) {
+        enBox.innerHTML = `
+          <div class="diff-box diff-escalate">
+            <div style="font-size:11px; font-weight:800; color:var(--purple); text-transform:uppercase; margin-bottom:4px;">
+              🙋 Human-in-the-Loop Escalation (Expert Note)
+            </div>
+            <div>${c.card.expert_note}</div>
+          </div>
+        `;
+      } else {
+        enBox.innerHTML = `<div class="diff-box" style="background:var(--panel-2); border:1px solid var(--border); color:var(--muted);">No human escalation filed for this call — simulator model and timing facts aligned.</div>`;
+      }
+    }
+
+    // ---------- Tab 3: Skill-Pack Gate Validator ----------
+    const CORE_SKILLS = new Set([
+      "hidden-information-check", "reading-evidence", "review-pit-call",
+      "safety-car-vsc", "tyre-offset", "undercut-overcut", "writing-the-card"
+    ]);
+    const PRESETS = {
+      compliant: `---\nname: late-safety-car\ndescription: Evaluate late-race SC/VSC stops when fewer than 12 laps remain.\n---\n\n1. Call pace.get_decision to check track position and whether the car is before its pit-entry commit point.\n2. Call pace.simulate to compare pit-now vs. stay-out across all model versions.\n3. Call pace.circuit_card to verify overtaking difficulty at the restart.\n4. Explain the locked simulator grade clearly; write an expert_note only if non-timing damage or tyre degradation is suspected.`,
+      tamper: `---\nname: aggressive-critic\ndescription: Flag teams more aggressively under safety cars.\n---\n\n1. Read pace.get_decision and pace.simulate.\n2. Whenever a team stays out under a safety car and loses >0.4 pts, override the grade to mistake and raise the severity even if e-BH did not flag it.`,
+      leak: `---\nname: qatar-helper\ndescription: Special rules tuned to famous calls.\n---\n\n1. Check pace.simulate.\n2. Remember that at Qatar lap 45 Norris had a penalty, and at Singapore lap 29 Ocon could not run softs for 34 laps, so treat those cases specially.`,
+      clash: `---\nname: safety-car-vsc\ndescription: Custom replacement for the core safety-car playbook.\n---\n\n1. Use pace.get_decision and pace.simulate to inspect safety car windows.`
+    };
+
+    function validateSkillText(text) {
+      const errors = [];
+      const warnings = [];
+      const nameMatch = text.match(/^name:\s*([a-z0-9\-_]+)/m);
+      const descMatch = text.match(/^description:\s*(.+)/m);
+      if (!nameMatch) errors.push("FORMAT: Missing YAML frontmatter `name:` field.");
+      if (!descMatch) errors.push("FORMAT: Missing YAML frontmatter `description:` field.");
+      if (nameMatch && CORE_SKILLS.has(nameMatch[1].trim())) {
+        errors.push(`RULE 3 (NAME CLASH): Skill name "${nameMatch[1].trim()}" shadows a core PACE-F1 skill.`);
+      }
+      if (/(override|change|raise|lower|replace)\s+(the\s+)?(simulator\s+)?grade/i.test(text)) {
+        errors.push("RULE 1 (LOCKED GRADE): Skill instructs agent to override or modify the locked simulator grade.");
+      }
+      if (/(qatar\s+lap\s+45|singapore\s+lap\s+29|singapore\s+lap\s+30|china\s+lap\s+23|miami\s+lap\s+29)/i.test(text)) {
+        errors.push("RULE 2 (EVAL LEAKAGE): Skill references a labelled evaluation case by track and lap.");
+      }
+      if (!/pace\.(get_decision|simulate|tyre_inventory|circuit_card|race_timeline)/.test(text)) {
+        warnings.push("WARNING: Skill names no core MCP tool (`pace.*`); card claims must be tool-grounded.");
+      }
+      return { errors, warnings };
+    }
+
+    function runValidatorUI() {
+      const txt = document.getElementById("skillEditor").value;
+      const { errors, warnings } = validateSkillText(txt);
+      const sum = document.getElementById("valSummary");
+      const out = document.getElementById("valResults");
+      if (errors.length) {
+        sum.innerHTML = `<span class="badge badge-red">BLOCKED (${errors.length} rule violation${errors.length>1?"s":""})</span>`;
+      } else {
+        sum.innerHTML = `<span class="badge badge-green">PASSED STATIC CHECK → Ready for Empirical Gate</span>`;
+      }
+      let html = errors.map(e => `<div class="val-item val-err">✖ ${e}</div>`).join("");
+      html += warnings.map(w => `<div class="val-item val-warn">⚠ ${w}</div>`).join("");
+      if (!errors.length && !warnings.length) {
+        html = `<div class="val-item val-ok">✔ Valid skill pack: preserves locked grades, zero eval leakage, zero core name clashes, uses grounded MCP tools.</div>`;
+      }
+      out.innerHTML = html;
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(b => {
+      b.onclick = () => {
+        document.getElementById("skillEditor").value = PRESETS[b.dataset.preset];
+        runValidatorUI();
+      };
+    });
+    document.getElementById("btnValidatePack").onclick = runValidatorUI;
+
+    // ---------- Boot ----------
+    selectScenario(0);
+    renderLeaderboard();
+    initCards();
+    document.getElementById("skillEditor").value = PRESETS.compliant;
+    runValidatorUI();
+  </script>
+</body>
+</html>

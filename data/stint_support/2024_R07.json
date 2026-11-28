@@ -1,0 +1,10 @@
+{
+  "schema": "pace_published_stint_support/1",
+  "year": 2024,
+  "round": 7,
+  "source": "https://pbs.twimg.com/media/GN7WJlaXMAAti9Q?format=jpg&name=4096x4096",
+  "published_before_race": true,
+  "medium_to_hard_earliest_pit_lap": 21,
+  "race_laps": 63,
+  "interpretation": "Pirelli's earliest medium-to-hard one-stop window supports 42 laps on a fresh hard. Compare a used hard's total age, including prior completed laps, to 42. This is an evidence-support bound, not a physical tyre limit."
+}

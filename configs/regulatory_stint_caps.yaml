@@ -1,0 +1,12 @@
+# Mandated maximum race laps per tyre set, per event (v5 known case A1; D-72).
+# Ex-ante: announced before the race, so the reviewer may use it. Applied by
+# pace_f1.sim.inputs.tyre_support on top of the observed-support caps (D-63),
+# including over the unobserved-compound floor.
+# Each value is checked against the race's real stints (max stint == cap).
+events:
+  "2023_17":   # Qatar 2023: kerb-induced sidewall damage; 18-lap limit per set
+    max_laps_per_set: 18
+  "2025_23":   # Qatar 2025: Pirelli/FIA 25-lap limit per set
+    max_laps_per_set: 25
+  "2025_8":    # Monaco 2025: at least two stops (three sets) mandated for every driver
+    min_stops: 2

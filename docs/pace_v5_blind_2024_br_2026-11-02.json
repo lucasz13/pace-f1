@@ -1,0 +1,81 @@
+{
+ "schema": "pace_v5_blind_review/1",
+ "batch": "pace_v5_blind_2024_br",
+ "exported_at": "2026-11-02T04:02:27.189Z",
+ "items": [
+  "Br-01",
+  "Br-02",
+  "Br-03",
+  "Br-04",
+  "Br-05",
+  "Br-06",
+  "Br-07",
+  "Br-08"
+ ],
+ "answers": {
+  "Br-01": {
+   "verdict": "defensible",
+   "call": "PIT_HARD",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "soft tyre does not make any sense in this track. check why model gives this suggestion? soft tyre cannot last 34 laps. ",
+   "saved_at": "2026-11-02T03:43:39.726Z"
+  },
+  "Br-03": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "if we pit now we are behind ham, rus, and have no chance to pass them. still this is the case for AI to learn when to correctly extend a stint.",
+   "saved_at": "2026-11-02T03:46:15.878Z"
+  },
+  "Br-07": {
+   "verdict": "defensible",
+   "call": "PIT_HARD",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "",
+   "saved_at": "2026-11-02T03:48:30.998Z"
+  },
+  "Br-02": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "yes if we going one stop lap12 for hard might be early.",
+   "saved_at": "2026-11-02T03:49:27.497Z"
+  },
+  "Br-04": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "yeah the model call might not be wrong. but model can provide several option to box.",
+   "saved_at": "2026-11-02T03:51:19.959Z"
+  },
+  "Br-05": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "i would say model might be correct in this case because you cannot foresee the crash on lap 28. so this one i prefer model. ",
+   "saved_at": "2026-11-02T03:52:59.386Z"
+  },
+  "Br-06": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "yeah with 48 laps left, if box now for any tyre, it is hard to survive 48 laps. stay out is only choice. ",
+   "saved_at": "2026-11-02T03:55:17.381Z"
+  },
+  "Br-08": {
+   "verdict": "defensible",
+   "call": "PIT_SOFT",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "so model suggests stay and pit at lap27. the issue is that if alonso did not pit now the team wont know that it takes 4-5 laps to remove the SC.so simulator are the most optimal results. at that circumstance, pit early to box for soft is more reasonable. how would you think?",
+   "saved_at": "2026-11-02T03:57:34.477Z"
+  }
+ }
+}

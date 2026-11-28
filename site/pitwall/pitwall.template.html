@@ -1,0 +1,439 @@
+<title>PACE Pit Wall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a repo front page (README) framing a live pit-wall replay; timing-screen grid, dark carbon first. */
+:root {
+  /* dark first: carbon pit-wall screen */
+  --bg: #0f1013; --panel: #17191e; --panel-2: #1d2026; --line: #2a2e36; --fg: #eeeef0; --muted: #9a9ea8;
+  --papaya: #ff8a1a; --papaya-ink: #ff9a3a; --red: #f0343a; --sc: #ffc400; --sc-band: rgba(255,196,0,.16);
+  --blue: #5b93e0; --violet: #a68bea; --team: #a0a0a0; --ok: #3ccf8e; --chip: #23262d;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r: 6px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #f3f4f6; --panel: #ffffff; --panel-2: #f7f8fa; --line: #dde0e5; --fg: #15171c; --muted: #5d616b;
+  --papaya: #ff8000; --papaya-ink: #c25e00; --red: #dc0000; --sc: #a87a00; --sc-band: rgba(255,196,0,.28);
+  --blue: #1f5fa8; --violet: #8e5bd8; --team: #8a8a8a; --ok: #12895a; --chip: #eef0f3; color-scheme: light } }
+:root[data-theme="light"] {
+  --bg: #f3f4f6; --panel: #ffffff; --panel-2: #f7f8fa; --line: #dde0e5; --fg: #15171c; --muted: #5d616b;
+  --papaya: #ff8000; --papaya-ink: #c25e00; --red: #dc0000; --sc: #a87a00; --sc-band: rgba(255,196,0,.28);
+  --blue: #1f5fa8; --violet: #8e5bd8; --team: #8a8a8a; --ok: #12895a; --chip: #eef0f3; color-scheme: light }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: .01em; text-wrap: balance; margin: 0; }
+h2 { font-size: 26px; text-transform: uppercase; letter-spacing: .04em; }
+h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+p { margin: 0; }
+a { color: var(--papaya-ink); text-underline-offset: 3px; }
+code, .mono { font-family: var(--font-mono); font-size: .9em; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+
+/* README frame */
+.readme { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+.readme-tab { display: flex; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.readme-body { padding: 32px 24px 28px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.mark { display: flex; align-items: baseline; gap: 2px; font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -.01em; }
+.mark .dash { color: var(--papaya); }
+.mark .f1 { color: var(--red); }
+.tagline { font-family: var(--font-display); font-size: 22px; font-weight: 500; font-style: italic; color: var(--muted); }
+.radio { display: grid; gap: 4px; justify-items: center; font-family: var(--font-mono); font-size: 15px; }
+.radio p { display: flex; gap: 10px; align-items: baseline; }
+.radio .who { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; }
+.radio .in { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: .06em; color: var(--papaya); }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.badge { display: inline-flex; font-family: var(--font-mono); font-size: 11px; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); }
+.badge b { font-weight: 500; padding: 2px 6px; background: var(--chip); color: var(--muted); }
+.badge i { font-style: normal; padding: 2px 6px; color: #fff; }
+.b-p { background: var(--papaya); } .b-r { background: var(--red); } .b-g { background: #4a4f59; }
+.pitch { max-width: 70ch; color: var(--fg); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; font-size: 14px; }
+.links span { color: var(--line); }
+
+/* pit wall */
+.pw { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); display: grid; overflow: hidden; }
+.pw-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.race { font-family: var(--font-display); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.race small { color: var(--muted); font-weight: 600; }
+.spacer { flex: 1; }
+.pill { font-family: var(--font-display); font-weight: 700; letter-spacing: .08em; font-size: 14px; padding: 2px 10px; border-radius: 3px; text-transform: uppercase; }
+.pill.sc { background: var(--sc); color: #111; }
+.pill.green { background: transparent; color: var(--ok); border: 1px solid var(--ok); }
+.lapno { font-family: var(--font-mono); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.lapno span { color: var(--muted); font-size: 15px; }
+.tyrechip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 14px; }
+.tyre { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--muted); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 12px; color: var(--fg); }
+.tyre.SOFT { border-color: #e10600; } .tyre.MEDIUM { border-color: #f5c400; } .tyre.HARD { border-color: #e8e8e8; }
+:root[data-theme="light"] .tyre.HARD { border-color: #9a9a9a; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .tyre.HARD { border-color: #9a9a9a; } }
+
+.strip { padding: 14px 16px 6px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.strip svg { width: 100%; height: auto; display: block; overflow: visible; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--muted); }
+.legend svg { width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; }
+.controls { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.btn { font-family: var(--font-display); font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; background: var(--chip); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r); padding: 5px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--papaya); }
+.btn:focus-visible, input[type=range]:focus-visible, .lapcell:focus-visible { outline: 2px solid var(--papaya); outline-offset: 2px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--papaya); }
+.jump { font-size: 13px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; }
+.jump button { font: inherit; color: var(--papaya-ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 3.4fr); }
+.tower { display: grid; gap: 2px; font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.trow { display: grid; grid-template-columns: 26px 38px minmax(0, 1fr) 46px; gap: 6px; align-items: center; padding: 2px 6px; border-radius: 3px; }
+.trow .p { color: var(--muted); text-align: right; }
+.trow .g { text-align: right; color: var(--muted); }
+.trow.me { background: color-mix(in srgb, var(--papaya) 22%, transparent); }
+.trow.me .d, .trow.me .g { color: var(--fg); font-weight: 600; }
+.trow.ghost { border: 1.5px dashed var(--papaya); color: var(--papaya-ink); }
+.trow.ghost .g, .trow.ghost .p { color: var(--papaya-ink); }
+.mini { display: inline-flex; align-items: center; gap: 4px; justify-content: flex-end; }
+.mini .tyre { width: 15px; height: 15px; border-width: 2px; font-size: 9px; }
+.tag { font-size: 10px; padding: 0 4px; border-radius: 2px; background: var(--chip); color: var(--muted); border: 1px solid var(--line); }
+.exp { width: 100%; font-size: 13.5px; }
+.exp td, .exp th { padding: 5px 6px; }
+.exp tr.best td { color: var(--papaya-ink); font-weight: 600; }
+.exp tr.real td { color: var(--muted); }
+.cell { padding: 18px 16px; border-bottom: 1px solid var(--line); min-width: 0; display: grid; gap: 12px; align-content: start; }
+.cell + .cell { border-left: 1px solid var(--line); }
+.call { font-family: var(--font-display); font-weight: 700; font-size: 58px; line-height: .95; text-transform: uppercase; letter-spacing: .01em; }
+.call.pit { color: var(--papaya); }
+.call.stay { color: var(--fg); }
+.call sub { display: block; font-size: 22px; letter-spacing: .08em; color: var(--muted); margin-top: 6px; vertical-align: baseline; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.fact { font-family: var(--font-mono); font-size: 12.5px; background: var(--chip); border: 1px solid var(--line); border-radius: 3px; padding: 2px 8px; }
+.fact.alert { border-color: var(--red); color: var(--red); }
+.decision { font-size: 16px; font-weight: 600; }
+.brief { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: k; }
+.brief li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.brief li::before { counter-increment: k; content: counter(k); font-family: var(--font-mono); font-size: 12px; color: var(--papaya-ink); border: 1px solid var(--line); border-radius: 3px; text-align: center; }
+.note { font-size: 12.5px; color: var(--muted); }
+.callers { display: grid; gap: 10px; }
+.caller { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 10px; align-items: baseline; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.caller:last-child { border-bottom: 0; padding-bottom: 0; }
+.who { font-family: var(--font-display); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.act { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: .04em; text-transform: uppercase; }
+.why { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.chart svg { width: 100%; height: auto; display: block; }
+
+/* below the pit wall */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.box { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: var(--muted); font-weight: 600; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+th.num { text-align: right; }
+tr.us td:first-child { font-weight: 600; }
+.bar { height: 8px; border-radius: 2px; background: var(--line); position: relative; min-width: 60px; }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+figure { margin: 0; display: grid; gap: 6px; }
+figure img { background: #fff; border-radius: 6px; border: 1px solid var(--line); padding: 8px; width: 100%; }
+figcaption { font-size: 13px; color: var(--muted); }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.sw { display: grid; gap: 4px; font-size: 12px; }
+.sw i { width: 64px; height: 40px; border-radius: 4px; border: 1px solid var(--line); display: block; }
+footer { font-size: 12.5px; color: var(--muted); text-align: center; }
+
+@media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .grid .tcell { grid-column: 1 / -1; border-left: 0; } }
+@media (max-width: 760px) {
+  .grid, .two, .gallery { grid-template-columns: minmax(0, 1fr); }
+  .cell + .cell { border-left: 0; }
+  .call { font-size: 44px; }
+  .mark { font-size: 46px; }
+  .caller { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+
+  <!-- README front page -->
+  <section class="readme" aria-label="Repository front page preview">
+    <div class="readme-tab"><span class="eyebrow">README.md</span><span class="spacer"></span><span class="eyebrow">github.com/lucasz13/pace-f1</span></div>
+    <div class="readme-body">
+      <div class="mark" aria-label="PACE-F1">PACE<span class="dash">·</span><span class="f1">F1</span></div>
+      <div class="radio" aria-label="Team radio: Box, box. No, stay out, stay out. IN IN IN IN IN!"><span class="eyebrow">Team radio</span><p>“Box, box.”</p><p>“No, stay out, stay out…”</p><p class="in">“IN IN IN IN IN!”</p></div><p class="tagline">Every call, checked.</p>
+      <div class="badges">
+        <span class="badge"><b>license</b><i class="b-g">MIT</i></span>
+        <span class="badge"><b>python</b><i class="b-g">3.12</i></span>
+        <span class="badge"><b>arXiv</b><i class="b-r">preprint</i></span>
+        <span class="badge"><b>Hugging Face</b><i class="b-p">2024–25 calls</i></span>
+        <span class="badge"><b>Claude Code</b><i class="b-p">plugin</i></span>
+        <span class="badge"><b>data</b><i class="b-g">CC BY-NC-SA 4.0</i></span>
+      </div>
+      <p class="pitch">PACE-F1 reviews real Formula 1 strategy calls from what the pit wall knew at the time, and advises the next stop lap by lap. A race simulator sets the grade and ranks the options; a team of agents explains them in three or four sentences you can check.</p>
+      <div class="links"><a href="#pitwall">Pit Wall demo</a><span>·</span><a href="#record">Track record</a><span>·</span><a href="#figures">Figures</a><span>·</span><a href="#theme">Theme</a></div>
+    </div>
+  </section>
+
+  <!-- Pit wall -->
+  <section class="pw" id="pitwall" aria-label="Pit Wall replay">
+    <div class="pw-top">
+      <div class="race">Lusail <small>2025 · Norris · McLaren</small></div>
+      <span class="spacer"></span>
+      <span id="flag" class="pill green">Green</span>
+      <span class="lapno" id="lapno">L07 <span>/ 57</span></span>
+      <span class="mono" id="pos">P2</span>
+      <span class="tyrechip" id="tyre"></span>
+    </div>
+    <div class="strip">
+      <svg id="strip" viewBox="0 0 1000 96" role="img" aria-label="Race strip: safety car, team stops and each caller's stop calls by lap"></svg>
+      <div class="legend">
+        <span><svg viewBox="0 0 12 12"><rect width="12" height="12" fill="var(--sc-band)"/></svg>Safety car</span>
+        <span><svg viewBox="0 0 12 12"><path d="M6 1 11 6 6 11 1 6Z" fill="var(--team)"/></svg>Team stop</span>
+        <span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="var(--papaya)"/></svg>PACE live: stop now</span>
+        <span><svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="var(--blue)"/></svg>StratLab LLM: pit</span>
+        <span><svg viewBox="0 0 12 12"><path d="M6 1 11 11 1 11Z" fill="var(--violet)"/></svg>StratLab no LLM: pit</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="prev" aria-label="Previous lap">◀</button>
+      <button class="btn" id="play" aria-label="Play">Play</button>
+      <button class="btn" id="next" aria-label="Next lap">▶</button>
+      <input type="range" id="lap" min="2" max="56" value="7" aria-label="Lap">
+    </div>
+    <div class="controls jump">Jump to:
+      <button data-lap="7">L7 safety car</button><button data-lap="8">L8 still out</button><button data-lap="25">L25 team stop</button><button data-lap="44">L44 team stop</button>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>PACE live call</h3>
+        <div id="call" class="call stay">Stay out</div>
+        <div class="facts" id="facts"></div>
+        <div><h3 style="margin-bottom:4px">Expected finish</h3><table class="exp"><thead><tr><th>Option</th><th class="num">Place</th><th class="num">Points</th></tr></thead><tbody id="exp"></tbody></table><p class="note">Simulated means. Compare the options with each other: the absolute place carries the simulator's bias.</p></div>
+        <div class="chart"><h3 style="margin-bottom:6px">Points lost by stop lap</h3><svg id="win" viewBox="0 0 420 190" role="img" aria-label="Points lost against the best option, by stop lap"></svg></div>
+      </div>
+      <div class="cell">
+        <h3>Why</h3>
+        <p class="decision" id="decision"></p>
+        <ol class="brief" id="brief"></ol>
+        <p class="note" id="basis">Fast mode: one model version, 128 simulated races per option (256 under a flag). Every number comes from the simulator; the agents may reword, never change it.</p>
+        <h3 style="margin-top:6px">Same lap, other callers</h3>
+        <div class="callers" id="callers"></div>
+      </div>
+      <div class="cell tcell">
+        <h3>Running order</h3>
+        <div class="tower" id="tower"></div>
+        <p class="note" id="towernote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- track record + use -->
+  <div class="two" id="record">
+    <section class="box">
+      <h2>Track record</h2>
+      <p class="note">Points lost per call against the best option, on 65 free calls in 15 race–car cases of 2025. Scored by our simulator, so it favours PACE.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Caller</th><th class="num">Points lost</th><th></th><th class="num">Best call</th></tr></thead>
+        <tbody id="rec"></tbody>
+      </table></div>
+      <p class="note">Under a safety car, PACE live called the stop on the flag lap wherever the team stopped; StratLab with its LLM called it 1–3 laps later.</p>
+    </section>
+    <section class="box">
+      <h2>Three ways to use it</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Surface</th><th>Command</th><th>For</th></tr></thead>
+        <tbody>
+          <tr><td>Pit Wall</td><td><code>pace pitwall 2025 23 NOR</code></td><td>Replay a race lap by lap with the call and its reasons</td></tr>
+          <tr><td>CLI</td><td><code>pace live 2025 23:NOR</code></td><td>Advice for every lap in the terminal, saved as JSON lines</td></tr>
+          <tr><td>Claude Code</td><td><code>/pace review 2025 23 NOR 7</code></td><td>The agent team grades a call and writes the card</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Commands are proposals for the release; today the same steps run as <code>scripts/live_replay.py</code> and the review scripts.</p>
+    </section>
+  </div>
+
+  <section class="box" id="figures">
+    <h2>Figures</h2>
+    <div class="gallery">
+      <figure><img alt="Points lost per call for five callers with 95% intervals" src="__IMG_compare__"><figcaption>Points lost per call, 95% intervals.</figcaption></figure>
+      <figure><img alt="First lap each caller calls a stop under each safety car" src="__IMG_sc_timing__"><figcaption>When each caller first calls a stop under a safety car or VSC.</figcaption></figure>
+      <figure><img alt="Points lost by stop lap at Qatar lap 7 and Bahrain lap 30" src="__IMG_window__"><figcaption>The pit window at two decisions (full review mode).</figcaption></figure>
+      <figure><img alt="Planned stop lap by lap at Qatar for PACE live and StratLab" src="__IMG_live_qatar__"><figcaption>Qatar 2025, Norris: the planned stop, lap by lap.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="box" id="theme">
+    <h2>Theme</h2>
+    <p class="note">Papaya orange marks PACE and the call to act; Ferrari red marks alerts and the full review; the safety car keeps F1's yellow. StratLab is drawn in cool hues and the team in neutral grey, so the two warm colours always mean PACE.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#FF8000"></i>Papaya<br><span class="mono">#FF8000</span></div>
+      <div class="sw"><i style="background:#DC0000"></i>Ferrari red<br><span class="mono">#DC0000</span></div>
+      <div class="sw"><i style="background:#FFC400"></i>Safety car<br><span class="mono">#FFC400</span></div>
+      <div class="sw"><i style="background:#1F5FA8"></i>StratLab LLM<br><span class="mono">#1F5FA8</span></div>
+      <div class="sw"><i style="background:#8E5BD8"></i>StratLab no LLM<br><span class="mono">#8E5BD8</span></div>
+      <div class="sw"><i style="background:#0F1013"></i>Carbon<br><span class="mono">#0F1013</span></div>
+    </div>
+  </section>
+
+  <footer>Prototype for review. Qatar data from the final live replay (D-115); StratLab v2.7.5 run by us on the same laps. Not affiliated with Formula 1, McLaren or Ferrari.</footer>
+</div>
+
+<script>
+const D = __DATA__;
+const T = __TOWER__;
+const REC = [
+  {who: "PACE review", v: 0.07, best: .89, c: "var(--red)", us: true},
+  {who: "PACE live", v: 0.17, best: .69, c: "var(--papaya)", us: true},
+  {who: "StratLab, LLM", v: 0.29, best: .63, c: "var(--blue)"},
+  {who: "Team (real call)", v: 0.35, best: .65, c: "var(--team)"},
+  {who: "StratLab, no LLM", v: 0.43, best: .57, c: "var(--violet)"}];
+const byLap = Object.fromEntries(D.rows.map(r => [r.lap, r]));
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (n, a = {}, parent) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+const tyreLetter = t => ({SOFT: "S", MEDIUM: "M", HARD: "H"}[t] || "?");
+const isPit = a => a === "PIT_NOW" || a === "UNDERCUT";
+
+function drawStrip() {
+  const s = $("strip"); s.textContent = "";
+  const x0 = 30, x1 = 990, n = D.laps, w = (x1 - x0) / n, X = l => x0 + (l - 0.5) * w;
+  const rows = [["Team", 14], ["PACE", 36], ["SL LLM", 58], ["SL", 80]];
+  D.rows.forEach(r => { if (r.flag) el("rect", {x: x0 + (r.lap - 1) * w, y: 2, width: w, height: 90, fill: "var(--sc-band)"}, s); });
+  rows.forEach(([t, y]) => { el("line", {x1: x0, x2: x1, y1: y, y2: y, stroke: "var(--line)", "stroke-width": 1}, s);
+    const tx = el("text", {x: 0, y: y + 4, fill: "var(--muted)", "font-size": 10, "font-family": "IBM Plex Mono, monospace"}, s); tx.textContent = t; });
+  for (let l = 10; l <= n; l += 10) { const t = el("text", {x: X(l), y: 96, fill: "var(--muted)", "font-size": 10, "text-anchor": "middle", "font-family": "IBM Plex Mono, monospace"}, s); t.textContent = l; }
+  D.rows.forEach(r => {
+    const x = X(r.lap);
+    if (r.teamStop) el("path", {d: `M${x} 8 L${x + 6} 14 L${x} 20 L${x - 6} 14Z`, fill: "var(--team)"}, s);
+    if (r.pace && r.pace.call && r.pace.call.startsWith("PIT_")) el("circle", {cx: x, cy: 36, r: 5.5, fill: "var(--papaya)"}, s);
+    if (r.llm && isPit(r.llm.action)) el("rect", {x: x - 5, y: 53, width: 10, height: 10, fill: "var(--blue)"}, s);
+    if (r.nollm && isPit(r.nollm.action)) el("path", {d: `M${x} 74 L${x + 5.5} 85 L${x - 5.5} 85Z`, fill: "var(--violet)"}, s);
+    const hit = el("rect", {x: x - w / 2, y: 0, width: w, height: 92, fill: "transparent", class: "lapcell", tabindex: -1, style: "cursor:pointer"}, s);
+    hit.addEventListener("click", () => setLap(r.lap));
+  });
+  el("rect", {id: "cursor", x: 0, y: 0, width: w, height: 92, fill: "none", stroke: "var(--fg)", "stroke-width": 1.5, rx: 2}, s);
+}
+
+function drawWindow(r) {
+  const s = $("win"); s.textContent = "";
+  const p = r.pace;
+  if (!p || !p.ranked || !p.ranked.length) { const t = el("text", {x: 210, y: 95, "text-anchor": "middle", fill: "var(--muted)", "font-size": 13}, s); t.textContent = p && p.forced ? "Nothing to compare on this lap" : "No advice on this lap"; return; }
+  const items = p.ranked.map(o => {
+    const stay = o.o === "NO_STOP_IN_WINDOW"; const m = stay ? null : o.o.match(/^L(\d+)_(\w+)$/);
+    return {lab: stay ? "stay" : `L${m[1]} ${tyreLetter(m[2])}`, lap: stay ? 999 : +m[1], loss: Math.max(0, o.loss), se: o.se, best: o.loss <= 0.001,
+            inWin: stay ? p.window.length === 0 || o.loss <= Math.max(.25, 2 * o.se) : p.window.includes(+m[1]) && o.loss <= Math.max(.25, 2 * o.se)};
+  }).sort((a, b) => a.lap - b.lap || a.lab.localeCompare(b.lab));
+  const L = 34, R = 410, T = 12, B = 160, max = Math.max(1, ...items.map(i => i.loss + 2 * i.se));
+  const nice = max > 6 ? 2 : max > 3 ? 1 : 0.5, top = Math.ceil(max / nice) * nice, Y = v => T + (B - T) * (v / top);
+  for (let v = 0; v <= top + 1e-9; v += nice) { el("line", {x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: "var(--line)"}, s);
+    const t = el("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 10, "font-family": "IBM Plex Mono, monospace"}, s); t.textContent = v.toFixed(nice < 1 ? 1 : 0); }
+  const bw = (R - L) / items.length;
+  items.forEach((it, i) => {
+    const x = L + i * bw + bw * 0.18, h = Math.max(2, Y(it.loss) - T);
+    el("rect", {x, y: T, width: bw * 0.64, height: h, rx: 2, fill: it.best ? "var(--papaya)" : it.inWin ? "var(--papaya)" : "var(--team)", opacity: it.best ? 1 : it.inWin ? .55 : .55}, s);
+    if (it.se > 0) el("line", {x1: x + bw * .32, x2: x + bw * .32, y1: Y(Math.max(0, it.loss - 2 * it.se)), y2: Y(it.loss + 2 * it.se), stroke: "var(--fg)", "stroke-width": 1, opacity: .6}, s);
+    const t = el("text", {x: x + bw * .32, y: B + 14, "text-anchor": "middle", fill: it.best ? "var(--papaya-ink)" : "var(--muted)", "font-size": 10, "font-weight": it.best ? 700 : 400, "font-family": "IBM Plex Mono, monospace"}, s); t.textContent = it.lab;
+    if (!it.best) { const v = el("text", {x: x + bw * .32, y: Math.min(B - 2, T + h + 11), "text-anchor": "middle", fill: "var(--fg)", "font-size": 9.5, "font-family": "IBM Plex Mono, monospace"}, s); v.textContent = "−" + it.loss.toFixed(1); }
+  });
+  const t = el("text", {x: L, y: 186, fill: "var(--muted)", "font-size": 10}, s); t.textContent = "bars hang down from the best option (0); whiskers ±2 SE";
+}
+
+function caller(name, color, act, sub) {
+  return `<div class="caller"><div class="who"><span class="dot" style="background:${color}"></span>${name}</div><div><div class="act">${act}</div>${sub ? `<div class="why">${sub}</div>` : ""}</div></div>`;
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function setLap(l) {
+  l = Math.max(2, Math.min(56, l)); $("lap").value = l;
+  const r = byLap[l]; if (!r) return;
+  $("lapno").innerHTML = `L${String(l).padStart(2, "0")} <span>/ ${D.laps}</span>`;
+  const f = $("flag"); f.className = "pill " + (r.flag ? "sc" : "green"); f.textContent = r.flag === "SC" ? "Safety car" : r.flag === "VSC" ? "Virtual SC" : "Green";
+  $("pos").textContent = r.pos ? "P" + r.pos : "";
+  $("tyre").innerHTML = r.tyre ? `<span class="tyre ${r.tyre}">${tyreLetter(r.tyre)}</span>${r.age ?? ""} laps` : "";
+  const p = r.pace || {}; const c = $("call");
+  if (p.call && p.call.startsWith("PIT_")) { c.className = "call pit"; c.innerHTML = `Pit now<sub>${p.call.slice(4)}s</sub>`; }
+  else if (p.call === "STAY") { c.className = "call stay"; c.innerHTML = `Stay out<sub>${p.best ? "planned stop L" + p.best : "no stop in 8 laps"}</sub>`; }
+  else { c.className = "call stay"; c.innerHTML = `No call<sub>no advice this lap</sub>`; }
+  const facts = [];
+  if (p.window && p.window.length) facts.push(`<span class="fact">window L${p.window[0]}${p.window.length > 1 ? "–" + p.window[p.window.length - 1] : ""}</span>`);
+  if (r.flag) facts.push(`<span class="fact alert">${r.flag === "SC" ? "SC" : "VSC"}: cheap stop</span>`);
+  if (p.forced) facts.push(`<span class="fact">forced</span>`);
+  const teamCall = r.teamStop ? "PIT" : "STAY";
+  const paceCall = p.call ? (p.call.startsWith("PIT") ? "PIT" : "STAY") : null;
+  if (paceCall && paceCall !== teamCall) facts.push(`<span class="fact alert">differs from team</span>`);
+  $("facts").innerHTML = facts.join("");
+  $("decision").textContent = p.decision || "";
+  $("brief").innerHTML = (p.points || []).map(x => `<li>${esc(x)}</li>`).join("");
+  const sl = (rec, nm, col) => !rec ? caller(nm, col, "—", "") :
+    caller(nm, col, isPit(rec.action) ? `Pit now${rec.tyre ? " · " + rec.tyre.toLowerCase() + "s" : ""}` : rec.action === "STAY_OUT" ? `Stay out${rec.target ? " · target L" + rec.target : ""}` : esc(rec.action), rec.why ? esc(rec.why) : "");
+  $("callers").innerHTML =
+    caller("Team (real)", "var(--team)", r.teamStop ? `Stopped${byLap[l + 1] && byLap[l + 1].tyre ? " · " + byLap[l + 1].tyre.toLowerCase() + "s" : ""}` : "Stayed out", l === 7 || l === 8 ? "McLaren kept both cars out under the safety car; most of the field stopped." : "") +
+    sl(r.llm, "StratLab LLM", "var(--blue)") + sl(r.nollm, "StratLab", "var(--violet)");
+  drawWindow(r);
+  drawExp(r);
+  drawTower(l, r);
+  const w = (990 - 30) / D.laps; const cur = $("cursor"); if (cur) cur.setAttribute("x", 30 + (l - 1) * w);
+}
+
+function optName(o, l) {
+  if (o === "NO_STOP_IN_WINDOW") return "Stay out (no stop in 8 laps)";
+  const m = o.match(/^L(\d+)_(\w+)$/); if (!m) return o;
+  return (+m[1] === l ? "Pit now · " : "Pit L" + m[1] + " · ") + m[2].toLowerCase() + "s";
+}
+function drawExp(r) {
+  const p = r.pace || {}, rk = (p.ranked || []).filter(o => o.places != null);
+  const fin = T.finish[D.driver];
+  const real = fin ? `<tr class="real"><td>Real result (team's calls)</td><td class="num">P${fin}</td><td class="num">–</td></tr>` : "";
+  if (!rk.length) { $("exp").innerHTML = `<tr><td colspan="3" class="note">${p.ranked && p.ranked.length ? "Finish places arrive with the rerun" : "No options this lap"}</td></tr>` + real; return; }
+  const best = rk.reduce((a, b) => (b.points > a.points ? b : a));
+  const stay = rk.find(o => o.option === "NO_STOP_IN_WINDOW");
+  const next = rk.filter(o => o !== best && o !== stay).sort((a, b) => b.points - a.points)[0];
+  const rows = [best, stay, next].filter((o, i, a) => o && a.indexOf(o) === i);
+  $("exp").innerHTML = rows.map(o => `<tr class="${o === best ? "best" : ""}"><td>${optName(o.option, r.lap)}</td><td class="num">P${o.places.toFixed(1)}</td><td class="num">${o.points.toFixed(1)}</td></tr>`).join("") + real;
+}
+function drawTower(l, r) {
+  const rows = T.tower[l] || [], me = rows.find(x => x.d === D.driver); const p = r.pace || {}, tr = p.traffic || {};
+  let ghost = null;
+  if (me) {
+    const loss = r.flag ? (tr.pit_loss_under_flag_s ?? null) : (tr.pit_loss_s ?? null);
+    if (loss != null) {
+      const g = me.gap + loss;
+      const simPlace = r.flag ? tr.rejoin_place_under_flag : tr.rejoin_place_if_stop_now;
+      const place = simPlace != null ? Math.round(simPlace) : (1 + rows.filter(x => x.d !== D.driver && x.gap < g).length);
+      ghost = {place, gap: g, loss};
+    }
+  }
+  const ghostRow = () => `<div class="trow ghost"><span class="p">P${ghost.place}</span><span class="d">${D.driver}</span><span>if it stops now</span><span class="g">+${ghost.gap.toFixed(1)}</span></div>`;
+  const html = []; let shown = false, n = 0;
+  rows.forEach((x, i) => {
+    if (x.d !== D.driver) n += 1;
+    if (ghost && !shown && x.d !== D.driver && n >= ghost.place) { html.push(ghostRow()); shown = true; }
+    html.push(`<div class="trow ${x.d === D.driver ? "me" : ""}"><span class="p">${i + 1}</span><span class="d">${x.d}</span><span class="mini">${x.pit ? '<span class="tag">PIT</span>' : ""}<span class="tyre ${x.tyre}">${tyreLetter(x.tyre)}</span>${x.age ?? ""}</span><span class="g">${i === 0 ? "LEAD" : "+" + x.gap.toFixed(1)}</span></div>`);
+  });
+  if (ghost && !shown) html.push(ghostRow());
+  $("tower").innerHTML = html.join("") || '<p class="note">No timing for this lap.</p>';
+  $("towernote").textContent = ghost
+    ? `Gaps at the end of lap ${l - 1}. A stop costs about ${ghost.loss.toFixed(0)} s${r.flag ? " under the " + (r.flag === "SC" ? "safety car" : "VSC") : ""}; the dashed row is where that puts ${D.driver}${r.flag && tr.rejoin_place_under_flag != null ? ` (the simulator's rejoin place, P${tr.rejoin_place_under_flag} on average, with about ${Math.round(tr.rivals_stopping_this_lap)} rivals stopping on the same lap)` : tr.rejoin_place_if_stop_now ? " (the simulator's rejoin place)" : " (a rough estimate from the gaps)"}.`
+    : `Gaps at the end of lap ${l - 1}. PIT = stopped on that lap.`;
+}
+
+let timer = null;
+$("play").addEventListener("click", () => {
+  if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; return; }
+  $("play").textContent = "Pause";
+  timer = setInterval(() => { const l = +$("lap").value; if (l >= 56) { clearInterval(timer); timer = null; $("play").textContent = "Play"; return; } setLap(l + 1); }, 900);
+});
+$("prev").addEventListener("click", () => setLap(+$("lap").value - 1));
+$("next").addEventListener("click", () => setLap(+$("lap").value + 1));
+$("lap").addEventListener("input", e => setLap(+e.target.value));
+document.querySelectorAll(".jump button").forEach(b => b.addEventListener("click", () => setLap(+b.dataset.lap)));
+document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT") return; if (e.key === "ArrowLeft") setLap(+$("lap").value - 1); if (e.key === "ArrowRight") setLap(+$("lap").value + 1); });
+
+$("rec").innerHTML = REC.map(r => `<tr class="${r.us ? "us" : ""}"><td><span class="dot" style="background:${r.c};margin-right:6px"></span>${r.who}</td><td class="num">${r.v.toFixed(2)}</td><td style="width:38%"><div class="bar"><i style="width:${(r.v / 0.5 * 100).toFixed(0)}%;background:${r.c}"></i></div></td><td class="num">${Math.round(r.best * 100)}%</td></tr>`).join("");
+drawStrip(); setLap(7);
+</script>

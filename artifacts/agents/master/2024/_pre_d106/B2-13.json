@@ -1,0 +1,76 @@
+{
+ "case": {
+  "case_id": "B2-13",
+  "year": 2024,
+  "round": 14,
+  "event": "Belgian Grand Prix",
+  "driver": "LEC",
+  "lap": 25,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "research_assisted",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "PIT_HARD",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "the model might not be wrong. remember this is a race so there can have multiple options. the reason team box this lap is to attach mercedes hamilton to try a undercut but failed. so if LEC did not try it this lap and did it in lap 27 or 28 is also fine but remember we need simulation of what piastri who might also attempt to undercut, we need to know his pace, and he might undercut LEC. for LEC this is pos2 or pos3 result debate in the end. ",
+  "p_audit": null,
+  "field_inlap": false
+ },
+ "master": {
+  "card": {
+   "headline": "Leclerc boxing from P2 for a second set of hards on lap 25 at Spa was a fair alternative. The simulator prefers about three more laps on the old set, but the gain is small and the evidence for it is weak.",
+   "grade": "alternative",
+   "situation": "At the start of lap 25, with 20 laps to go, Leclerc was P2 on 12-lap-old hards after one stop. Hamilton (P1) was 2.4 s ahead and Piastri (P3) was 2.4 s behind. Both were on hards one lap older than Leclerc's. Russell and Verstappen followed on 14-lap-old hards. A green-flag stop cost about 19.0 s. It would drop him five places for now, rejoining about 5.7 s clear of the next car. He had one new hard, one new medium and five new softs left. It was green flag with nothing from race control.",
+   "why": "The simulator prefers staying out and stopping around lap 28. All 16 model versions agree. But the team's call loses only 0.84 points and 0.19 positions in the version least critical of it, and the evidence is weak (e_robust 0.79; 1 or less counts as no evidence). The case for waiting is that his hards were only about 0.94 s per lap slower than new, and the model says hards can last 27 laps. That is enough to stretch the stint and still reach the finish. The case for boxing is the undercut: Hamilton and Piastri were both 2.4 s away on older hards. Stopping first could pressure Hamilton and stop Piastri undercutting him. The simulator says it only partly weighs a rival deliberately covering a stop like this. Hards were the right tyre to fit: switching to mediums (11.77 points) or softs (8.41) scores well below the hards (14.50).",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out on the 12-lap-old hards and box around lap 28 for the last stint (simulator's top option, 15.98 points)",
+     "note": "Preferred in all model versions, but the margin over the team's call is small"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out one more lap and box on lap 26 (15.36 points)",
+     "note": "Same plan, one lap later; keeps track position a little longer"
+    },
+    {
+     "action": "PIT_HARD",
+     "plan": "Box now for new hards and run to the end (team's call, 14.50 points)",
+     "note": "Gets in first against Hamilton and Piastri, who were both 2.4 s away"
+    },
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box now for the new medium and run to the end (11.77 points)",
+     "note": "The model says mediums last about 20 laps, which is right at the limit"
+    },
+    {
+     "action": "PIT_SOFT",
+     "plan": "Box now for new softs and run to the end (8.41 points)",
+     "note": "The model says softs last about 17 laps, short of the 20 laps left"
+    }
+   ],
+   "context": "I did not run post-race research. The call is not flagged, so the hidden-information check does not apply. This review uses only what the pit wall knew at the start of lap 25.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 14, LEC, 25)",
+    "mcp__pace__simulate(2024, 14, LEC, 25)",
+    "mcp__pace__circuit_card(2024, 14)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.1334464,
+  "turns": 12,
+  "seconds": 32.4
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0574684
+ },
+ "earlier": []
+}

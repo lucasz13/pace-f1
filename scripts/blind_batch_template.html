@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#f7f7f5;--panel:#ffffff;--ink:#1d1d1b;--muted:#6b6b66;--line:#deded8;--accent:#2b5fa8;--accent-ink:#ffffff;--ok:#2e7d4f;--warn:#a8632b;--chip:#ececE6;--sheet:#fbfbf9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161615;--panel:#1f1f1d;--ink:#ececE8;--muted:#a3a39c;--line:#3a3a36;--accent:#7aa7e6;--accent-ink:#0d1a2c;--ok:#6cc596;--warn:#e0a26b;--chip:#2a2a27;--sheet:#1a1a18}}
+:root[data-theme="dark"]{--bg:#161615;--panel:#1f1f1d;--ink:#ececE8;--muted:#a3a39c;--line:#3a3a36;--accent:#7aa7e6;--accent-ink:#0d1a2c;--ok:#6cc596;--warn:#e0a26b;--chip:#2a2a27;--sheet:#1a1a18}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:16px;margin:0 12px 0 0}
+.muted{color:var(--muted)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:14px;padding:2px 10px;font-size:13px;cursor:pointer}
+.chip.done{border-color:var(--ok);color:var(--ok)}
+.chip.cur{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 4px}
+pre.sheet{white-space:pre-wrap;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.45 ui-monospace,Consolas,monospace;margin:10px 0 0;overflow-wrap:anywhere}
+fieldset{border:none;padding:0;margin:0 0 12px}
+legend{font-weight:600;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;background:var(--sheet)}
+.opts input{margin-right:6px}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);padding:8px;font:inherit}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reveal{border-left:4px solid var(--warn);padding:8px 12px;background:var(--sheet);border-radius:6px}
+.reveal table{border-collapse:collapse}
+.reveal td{padding:2px 12px 2px 0;vertical-align:top}
+.hint{font-size:13px}
+details.research{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);padding:8px 12px}
+details.research summary{cursor:pointer;font-weight:600}
+details.research .md{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+details.research .md ul{margin:4px 0;padding-left:20px}
+details.research .md h4{margin:10px 0 4px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>__TITLE__</h1>
+  <span id="prog" class="muted"></span>
+  <span style="flex:1"></span>
+  <button id="theme" title="Switch light/dark">Theme</button>
+  <button class="primary" id="export">Export JSON</button>
+</header>
+<main>
+  <p class="hint muted">Judge each call with what the pit wall knew at the time. The model's view is hidden until you save a verdict.
+  Rubric: <b>defensible</b> (a reasonable team could make it), <b>questionable</b> (a better call was clearly available but it is arguable),
+  <b>clear error</b> (the call should not have been made), <b>insufficient information</b> (the sheet does not let you judge).
+  Some items are repeats or planted; judge each on its own. Progress saves in this browser.</p>
+  <div class="chips" id="chips"></div>
+  <div id="item"></div>
+  <p id="savedmsg" class="hint muted"></p>
+</main>
+<script>
+const ITEMS = __ITEMS__;
+const KEY = "__KEY__";
+function blank(){ return {answers:{}, updated:null}; }
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e){ return blank(); } }
+let state = load();
+let cur = 0;
+function save(){
+  state.updated = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(state)); document.getElementById("savedmsg").textContent = "Saved in this browser at " + new Date().toLocaleTimeString() + "."; }
+  catch(e){ document.getElementById("savedmsg").textContent = "Could not save in this browser: export JSON to keep your work."; }
+}
+function done(id){ const a = state.answers[id]; return !!(a && a.verdict && a.saved_at); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function radios(name, opts, val){
+  return '<div class="opts">' + opts.map(([v,l]) => `<label><input type="radio" name="${name}" value="${v}" ${val===v?"checked":""}>${l}</label>`).join("") + "</div>";
+}
+function chips(){
+  document.getElementById("chips").innerHTML = ITEMS.map((it,i) =>
+    `<button class="chip ${done(it.id)?"done":""} ${i===cur?"cur":""}" data-i="${i}">${it.id}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { cur = +b.dataset.i; render(); });
+  const n = ITEMS.filter(it => done(it.id)).length;
+  document.getElementById("prog").textContent = `${n} of ${ITEMS.length} judged`;
+}
+function mdInline(s){
+  return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+}
+function mdHtml(src){                 // headings, bold/italic, links, nested "-" lists
+  const out = []; let depth = 0;
+  for (const line of src.split("\n")) {
+    const m = line.match(/^(\s*)[-*] (.*)$/);
+    const want = m ? Math.floor(m[1].length / 2) + 1 : 0;
+    while (depth < want) { out.push("<ul>"); depth++; }
+    while (depth > want) { out.push("</ul>"); depth--; }
+    if (m) out.push("<li>" + mdInline(m[2]) + "</li>");
+    else if (/^#{1,6} /.test(line)) out.push("<h4>" + mdInline(line.replace(/^#+ /, "")) + "</h4>");
+    else if (/^-{3,}$/.test(line.trim())) out.push("<hr>");
+    else if (line.trim()) out.push("<p>" + mdInline(line) + "</p>");
+  }
+  while (depth-- > 0) out.push("</ul>");
+  return out.join("");
+}
+function revealHtml(it){
+  let r; try { r = JSON.parse(atob(it.reveal)); } catch(e){ return ""; }
+  if (r.planted) return `<div class="reveal"><b>Planted item.</b> ${esc(r.note)}</div>`;
+  const rows = [["Simulator call", r.simulator_call], ["Team call", r.team_call],
+    ["Robust loss", `${r.robust_loss_points} points, ${r.robust_loss_positions} positions (min over ${r.arms} arms, ${r.stage})`],
+    ["Smallest e-value over arms", r.e_min.toPrecision(3)], ["Flagged (δ=2, q=0.1)", r.flagged ? "yes" : "no"], ["Grade", r.grade]];
+  const v = r.view || {};
+  if (v.abstained) rows.unshift(["Reviewer", `Abstained: ${v.abstained}. The call is not judged (e = 1).`]);
+  if (v.why) {
+    rows.unshift(["Why", v.why]);
+    const fmt = o => Object.entries(o || {}).map(([k, x]) => `${k} ${x}`).join(", ");
+    const ct = v.current_tyre || {};
+    rows.push(["Tyre wear (s per lap of age)", fmt(v.wear_s_per_lap)],
+      ["New-tyre pace vs softest (s)", fmt(v.new_tyre_pace_s)],
+      ["Current tyre", `${ct.compound}, ${ct.age} laps` + (ct.slower_than_new_s_per_lap != null ? ` (about ${ct.slower_than_new_s_per_lap} s/lap slower than a new set)` : "")],
+      ["Longest stint the data supports (laps)", fmt(v.supported_stint_laps)],
+      ["Sets left", `new: ${fmt(v.tyre_sets && v.tyre_sets.new)}; used (age): ${fmt(v.tyre_sets && v.tyre_sets.used_ages) || "none"}`],
+      ["Stop now", `pit loss ${v.pit_loss_s} s; green rejoin: ${v.rejoin_green ? `${v.rejoin_green.places_lost} places lost, ${v.rejoin_green.gap_to_next_behind_after_s} s ahead of the next car` : "n/a"}`],
+      ["Gaps", `ahead ${v.gap_ahead_s} s, behind ${v.gap_behind_s} s`],
+      ["Model basis", v.basis]);
+  }
+  if (r.earlier) rows.push(["Your earlier answer (" + r.earlier.id + ", old field view)",
+    `${r.earlier.verdict}, call ${r.earlier.call || "-"}, ${r.earlier.conf || "-"} confidence` + (r.earlier.notes ? `. Notes: ${r.earlier.notes}` : "")],
+    ["Review version shown", r.review_version]);
+  const opts = (v.options || []).map(o => `<tr><td>${esc(o.action)}${o.team_call ? " (team)" : ""}</td><td>${esc(o.note)}</td><td>${o.points}</td><td>${o.positions}</td></tr>`).join("");
+  const optTable = opts ? `<p class="muted">Options, snapshot model, own plan, from the runs that pick the option, so the gaps here flatter it; the loss above is from separate scoring runs (expected points and finishing position summed over ${esc(v.scored_cars)}):</p><table><tr><td class="muted">action</td><td class="muted">plan</td><td class="muted">points</td><td class="muted">position</td></tr>${opts}</table>` : "";
+  return `<div class="reveal"><b>Model view</b><table>${rows.map(([k,v]) => `<tr><td class="muted">${k}</td><td>${esc(v)}</td></tr>`).join("")}</table>${optTable}</div>`;
+}
+function render(){
+  chips();
+  const it = ITEMS[cur], a = state.answers[it.id] || {};
+  const el = document.getElementById("item");
+  el.innerHTML = `<div class="card"><h2>${it.id}: ${esc(it.event)}, ${esc(it.driver)} (${esc(it.team)}), lap ${it.lap}</h2>
+    <pre class="sheet">${esc(it.sheet)}</pre>${it.research ? `<details class="research"><summary>Online research: what happened and what was said (sources)</summary><div class="md">${mdHtml(it.research)}</div></details>` : ""}</div>
+    <div class="card">
+      <fieldset><legend>Verdict on the team's call</legend>${radios("verdict", [["defensible","Defensible"],["questionable","Questionable"],["error","Clear error"],["insufficient","Insufficient information"]], a.verdict)}</fieldset>
+      <fieldset><legend>Your call at that moment</legend>${radios("call", [["STAY","Stay out"],["PIT_SOFT","Box, soft"],["PIT_MEDIUM","Box, medium"],["PIT_HARD","Box, hard"],["unsure","Unsure"]], a.call)}</fieldset>
+      <fieldset><legend>Confidence</legend>${radios("conf", [["low","Low"],["medium","Medium"],["high","High"]], a.conf)}</fieldset>
+      <fieldset><legend>Do you remember how this race went?</legend>${radios("remember", [["yes","Yes"],["partly","Partly"],["no","No"]], a.remember)}</fieldset>
+      <fieldset><legend>Notes</legend><textarea id="notes">${esc(a.notes||"")}</textarea></fieldset>
+      <div class="row"><button class="primary" id="savebtn">${a.saved_at ? "Update" : "Save verdict and show the model's view"}</button>
+        <button id="prev">Previous</button><button id="next">Next</button></div>
+    </div>
+    <div id="rev">${a.saved_at ? revealHtml(it) : ""}</div>`;
+  const get = n => (el.querySelector(`input[name=${n}]:checked`)||{}).value;
+  document.getElementById("savebtn").onclick = () => {
+    const v = get("verdict");
+    if (!v) { alert("Choose a verdict first."); return; }
+    const prev = state.answers[it.id] || {};
+    const ans = {verdict:v, call:get("call")||null, conf:get("conf")||null, remember:get("remember")||null,
+                 notes:document.getElementById("notes").value, saved_at: prev.saved_at || new Date().toISOString()};
+    if (prev.saved_at && (prev.verdict !== v || prev.call !== ans.call)) {
+      ans.changed_after_reveal = true; ans.first_verdict = prev.first_verdict || prev.verdict; ans.first_call = prev.first_call || prev.call;
+    } else if (prev.changed_after_reveal) { Object.assign(ans, {changed_after_reveal:true, first_verdict:prev.first_verdict, first_call:prev.first_call}); }
+    state.answers[it.id] = ans; save(); render();
+  };
+  document.getElementById("prev").onclick = () => { cur = Math.max(0, cur-1); render(); };
+  document.getElementById("next").onclick = () => { cur = Math.min(ITEMS.length-1, cur+1); render(); };
+}
+document.getElementById("export").onclick = () => {
+  const out = {schema:"pace_v5_blind_review/1", batch:KEY, exported_at:new Date().toISOString(),
+               items:ITEMS.map(it => it.id), answers:state.answers};
+  const b = new Blob([JSON.stringify(out, null, 1)], {type:"application/json"});
+  const u = URL.createObjectURL(b), l = document.createElement("a");
+  l.href = u; l.download = KEY + "_" + new Date().toISOString().slice(0,10) + ".json"; l.click(); URL.revokeObjectURL(u);
+};
+document.getElementById("theme").onclick = () => {
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+};
+const first = ITEMS.findIndex(it => !done(it.id)); cur = first < 0 ? 0 : first;
+render();
+</script>
+</body>
+</html>

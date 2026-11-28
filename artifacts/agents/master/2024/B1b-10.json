@@ -1,0 +1,163 @@
+{
+ "case": {
+  "case_id": "B1b-10",
+  "year": 2024,
+  "round": 18,
+  "event": "Singapore Grand Prix",
+  "driver": "OCO",
+  "lap": 29,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "PIT_HARD",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "soft tyre does not make any sense in this track. check why model gives this suggestion? soft tyre cannot last 34 laps. ",
+  "p_audit": 0.00350385423966363,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "defensible",
+   "author_call": "PIT_HARD",
+   "confidence": "medium",
+   "notes": "remember to check the available tyre. i think you still have this wrong."
+  },
+  "recheck_id": "Br-01"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Boxing Ocon for hards at the end of lap 29 in Singapore matches the simulator's own choice, so the grade is best: his 28-lap-old mediums had reached the longest stint the race data supported.",
+   "grade": "best",
+   "situation": "Ocon was P11 on 28-lap-old mediums with no stops made and 34 laps to go, counting this one. He was 6.4 s behind Tsunoda (P9, also on 28-lap-old mediums) and 0.7 s ahead of Sainz (P12, on 15-lap-old hards). Pirelli's pre-race sheet left him one new soft and one new hard, and no new mediums. The flag was green with no incident showing. A green-flag stop cost about 27.4 s and would drop him 7 places.",
+   "why": "The team's call (box for hards) is the same as the simulator's call. In its only model version the robust loss is 0 points and 0 positions, which is what \"best\" means. The simulator gives the stop about 0.72 expected points. Staying out and stopping one to five laps later scores between 0.50 and 0.66 points. By the simulator's estimate the mediums were 1.68 s a lap slower than a new set. At 28 laps they had reached the longest medium stint this race's data supported, so staying out meant running a worn set further. The 7 places lost in the stop are the normal cost of a first stop here, not a reason against it; Ocon rejoins behind Sainz.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out on the mediums and box on lap 32 (the team's later plan otherwise unchanged)",
+     "note": "About 0.66 expected points vs 0.72 for boxing on lap 29"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 33",
+     "note": "About 0.62 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 34",
+     "note": "About 0.56 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 30",
+     "note": "About 0.53 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 31",
+     "note": "About 0.50 expected points"
+    }
+   ],
+   "context": "Singapore is a street circuit. In earlier seasons about 80% of races here had a safety car, VSC or red flag, about 2 per race. That is why staying out to catch a cheaper stop is a natural idea here. In the simulator, a safety car stop costs about 60% of a green stop and a VSC stop about 80%. Even with that included, the simulator still scored the stop on lap 29 highest. This call was not flagged, so no hindsight research was used.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(year=2024, round=18, driver=OCO, lap=29)",
+    "mcp__pace__simulate(year=2024, round=18, driver=OCO, lap=29)",
+    "mcp__pace__race_timeline (via rival-scout)",
+    "mcp__pace__tyre_inventory, mcp__pace__circuit_card (via tyre-scout)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.26770649999999996,
+  "turns": 3,
+  "seconds": 49.7
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0285294
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Boxing Ocon from P11 for hards at the end of lap 29 matched the simulator's preferred call, on mediums that were 28 laps old.",
+     "grade": "best",
+     "situation": "At the start of lap 29 in Singapore, Ocon ran P11 on mediums that were 28 laps old. He had not stopped yet and had 34 laps to go, counting this one. Tsunoda was 6.4 s ahead on mediums of the same age. Sainz was 0.7 s behind on hards 15 laps old, and Alonso was 4.7 s behind on hards 4 laps old. Several nearby cars had just stopped: Stroll on lap 26, Russell on lap 27, and Magnussen and Pérez on lap 28. Ocon had one new soft and one new hard left and no new mediums. A stop under green cost about 27.4 s, which would drop him 7 places and put him about 6.4 s clear of the next car behind. The track was green with no incidents.",
+     "why": "The team's call (box for hards) is the simulator's call, so there is no loss and the grade is \"best\". Its one model version agrees. The simulator rates his mediums at 1.68 s a lap slower than a new set, and 28 laps is the longest medium stint this race's data supports. Staying out to stop on any of the next five laps scored slightly lower: 0.50 to 0.66 expected points against 0.72 for stopping now. The hard was the natural pick. It is the slowest-wearing compound in the fit (0.048 s a lap against 0.060 for the medium), and medium then hard is the most common strategy here in earlier seasons. Sainz, right behind, was already on fresher tyres, so stopping first could not gain him a place. Singapore often has a safety car (about 1.7 times the average track), which can make a later stop cheaper. Even with random VSCs included in the runs, the simulator did not find waiting for one worth it on tyres this old.",
+     "alternatives": [
+      {
+       "action": "STAY",
+       "plan": "Stay out and box for hards at the end of lap 32",
+       "note": "0.66 expected points against 0.72 for the team's call"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and box for hards at the end of lap 33",
+       "note": "0.62 expected points"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and box for hards at the end of lap 34",
+       "note": "0.56 expected points"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and box for hards at the end of lap 30",
+       "note": "0.53 expected points"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and box for hards at the end of lap 31",
+       "note": "0.50 expected points"
+      }
+     ],
+     "context": "I did not commission post-race research or pull the result. The call is graded \"best\" and is not flagged or contested. One caveat: a hard stint from lap 30 to the end is longer than the 28 laps the data supports for that compound. The simulator always judges the team's call as it was run, so this does not change the grade.",
+     "expert_note": null,
+     "sources": [
+      "mcp__pace__get_decision(2024, 18, OCO, 29)",
+      "mcp__pace__simulate(2024, 18, OCO, 29)",
+      "mcp__pace__circuit_card(2024, 18)",
+      "tyre-scout (mcp__pace__tyre_inventory, simulate)",
+      "rival-scout (mcp__pace__race_timeline, get_decision)"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.28357989999999994,
+    "turns": 3,
+    "seconds": 65.0
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "Sainz, right behind, was already on fresher tyres, so stopping first could not gain him a place.",
+       "problem": "The tool results don't support this reasoning. Sainz is on 15-lap-old hards and Ocon is on 28-lap-old mediums. Under green, a stop drops Ocon 7 places (S6), so he ends up behind Sainz. The simulator output says nothing about an undercut on Sainz or about what stopping first does for him. The card gives this as a reason for the grade, but the facts don't show it."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.0327319
+   }
+  }
+ ]
+}

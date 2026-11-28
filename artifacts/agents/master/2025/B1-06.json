@@ -1,0 +1,83 @@
+{
+ "case": {
+  "case_id": "B1-06",
+  "year": 2025,
+  "round": 11,
+  "event": "Austrian Grand Prix",
+  "driver": "HAM",
+  "lap": 24,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "STAY",
+  "author_verdict": "questionable",
+  "author_call": "PIT_HARD",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "this is more like a team issue. LEC and HAM is hard to distinguish who is number1 driver, so it is hard to pit HAM early.",
+  "p_audit": 0.001563721657544957,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Hamilton staying out on lap 24 in Austria was graded best. The simulator's runs give a tiny edge to boxing for hards, but its separate scoring runs rate the team's call no worse, so the two options are effectively level.",
+   "grade": "best",
+   "situation": "At the start of lap 24, Hamilton was P3 on mediums that were 23 laps old. He had not stopped yet, and 47 laps were left. His teammate Leclerc was 3.5 s ahead on mediums of the same age, with Piastri 10.2 s ahead in P1. Norris was 7.1 s behind in P4, on hards fitted at his lap-20 stop. Lawson (+14.2 s) and Alonso (+15.0 s) had not stopped yet and were on old mediums. Hamilton had one new medium set and one new hard set left. Under green flag a stop cost about 20.4 s and would have dropped him 3 places, to about 5.9 s ahead of the next car behind.",
+   "why": "The simulator's preferred option was to box on this lap for hards, which moves the team's real lap-26 stop for hards two laps earlier. It scored 25.34 points against 25.22 for staying out, with the same expected finishing position. Separate scoring runs put the team's call slightly ahead: a robust loss of -0.03 points and 0.00 positions. The evidence of any loss is e_robust 0.93, and anything at or below 1 means no evidence. The current mediums were 1.56 s per lap slower than a new set, but 23 laps matches the longest medium stint the race data supported. Two more laps cost little. No car close behind made the stop urgent: Norris had already stopped, and the gap to Lawson was more than 14 s. Leclerc, on the same tyre age, was the only car ahead within reach of an undercut (stopping first to pass on fresher tyres).",
+   "alternatives": [
+    {
+     "action": "PIT_HARD",
+     "plan": "Box on lap 24 for new hards, keeping the team's later plan",
+     "note": "The simulator's pick: 25.34 points, against 25.22 for staying out. Same expected position."
+    },
+    {
+     "action": "PIT_HARD",
+     "plan": "Box on lap 24 for hards, then move the later stop to lap 47",
+     "note": "25.12 points, slightly below staying out."
+    },
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box on lap 24 for the new mediums, then move the later stop to lap 47",
+     "note": "25.09 points, the lowest of the options scored."
+    }
+   ],
+   "context": "Hindsight: the simulator's notes show Hamilton's next real stop came on lap 26, for hards, so staying out here only delayed the stop by two laps. No post-race research was run because the call was not flagged or contested.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2025, 11, HAM, 24)",
+    "mcp__pace__simulate(2025, 11, HAM, 24)",
+    "mcp__pace__circuit_card(2025, 11)",
+    "rival-scout (race_timeline, get_decision)",
+    "tyre-scout (tyre_inventory, circuit_card, simulate)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.21591559999999999,
+  "turns": 13,
+  "seconds": 40.9
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0336494
+ },
+ "earlier": []
+}

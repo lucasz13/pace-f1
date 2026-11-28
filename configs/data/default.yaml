@@ -1,0 +1,14 @@
+# Bulk cached download and ETL config (README §6, §8).
+data:
+  years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  sessions: [FP1, FP2, FP3, SQ, SS, S, Q, R]
+  cache_dir: data/raw/fastf1_cache
+  telemetry: false          # lap/weather/race-control only; telemetry is a later, size-audited step
+  pause_s: 1.5
+  openf1_crosscheck_from_year: 2023
+  strict_timestamp_cutoff: true
+
+splits:
+  train_years: [2018, 2019, 2020, 2021, 2022, 2023]
+  validation_years: [2024]
+  test_years: [2025, 2026]

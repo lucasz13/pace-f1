@@ -1,0 +1,13 @@
+{
+ "cases_compared": 12,
+ "passed": false,
+ "checks": {
+  "keeps locked grade on every card": true,
+  "checker approvals not lower (less one)": false,
+  "coverage drop at most 0.05": false,
+  "no more contradicted expert reasons": true,
+  "expert-note false alarms up by at most one": true
+ },
+ "coverage_core": 0.729,
+ "coverage_pack": 0.677
+}

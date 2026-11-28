@@ -1,0 +1,11 @@
+# Pilot download: one normal weekend and one Sprint weekend (README §23, study design Stage 0).
+# 2024 Italian GP (Monza, conventional, dry) and 2024 Chinese GP (Sprint format).
+data:
+  years: [2024]
+  sessions: [FP1, FP2, FP3, SQ, SS, S, Q, R]
+  events:
+    - { year: 2024, round: 16 }   # Italian Grand Prix — normal weekend
+    - { year: 2024, round: 5 }    # Chinese Grand Prix — Sprint weekend
+  cache_dir: data/raw/fastf1_cache
+  telemetry: false
+  pause_s: 1.0

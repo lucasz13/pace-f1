@@ -1,0 +1,73 @@
+{
+ "schema": "pace_v5_blind_review/1",
+ "batch": "pace_v5_blind_2024_b2",
+ "exported_at": "2026-10-31T03:05:04.630Z",
+ "items": [
+  "B2-01",
+  "B2-02",
+  "B2-03",
+  "B2-04",
+  "B2-05",
+  "B2-06",
+  "B2-07",
+  "B2-08",
+  "B2-09",
+  "B2-10",
+  "B2-11",
+  "B2-12",
+  "B2-13",
+  "B2-14",
+  "B2-15",
+  "B2-16",
+  "B2-17",
+  "B2-18",
+  "B2-19",
+  "B2-20",
+  "B2-21",
+  "B2-22",
+  "B2-23",
+  "B2-24"
+ ],
+ "answers": {
+  "B2-01": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "",
+   "saved_at": "2026-10-31T01:56:34.206Z"
+  },
+  "B2-20": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "similarly as what sainz did, because undertake is not doable in the race, so extend first stint to get a better second stint tyre is doable. ",
+   "saved_at": "2026-10-31T02:00:39.966Z"
+  },
+  "B2-06": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "the model might not be wrong. it is about assessing whether the yellow could turn into a vsc. if not, they pit now is not a problem. ",
+   "saved_at": "2026-10-31T02:54:31.787Z"
+  },
+  "B2-08": {
+   "verdict": "questionable",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "the issue is that it is hard to pass other car on singapore, similar as the b2-01, the tyre differentiation is a common strategy in F1. the model need to understand this. on a track such as singapore if you follow pace as car ahead, you can never pass it. tyre differentiation can generate advantage and pass the car later. also fresh air can give car some potential.",
+   "saved_at": "2026-10-31T02:58:25.471Z"
+  },
+  "B2-13": {
+   "verdict": "defensible",
+   "call": "PIT_HARD",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "the model might not be wrong. remember this is a race so there can have multiple options. the reason team box this lap is to attach mercedes hamilton to try a undercut but failed. so if LEC did not try it this lap and did it in lap 27 or 28 is also fine but remember we need simulation of what piastri who might also attempt to undercut, we need to know his pace, and he might undercut LEC. for LEC this is pos2 or pos3 result debate in the end. ",
+   "saved_at": "2026-10-31T03:02:41.199Z"
+  }
+ }
+}

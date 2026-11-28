@@ -1,0 +1,136 @@
+{
+ "case": {
+  "case_id": "B1c-09",
+  "year": 2024,
+  "round": 13,
+  "event": "Hungarian Grand Prix",
+  "driver": "SAR",
+  "lap": 62,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "high",
+  "remembered_race": "yes",
+  "notes": "no need to pit soft at that moment of the race. ",
+  "p_audit": 0.00350385423966363,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Staying out on old hards at the start of lap 62 is graded best. The simulator's own option picker slightly preferred an immediate stop for the new softs, but its separate scoring runs found no loss from staying, in points or in places.",
+   "grade": "best",
+   "situation": "Sargeant was P18 with 9 laps to go, including this one. BOT was 1.7 s ahead and OCO 2.7 s ahead; ZHO was 13.7 s behind. He was on hard tyres 28 laps old, after 2 stops. The simulator rated that set 1.82 s a lap slower than a new one. His only new set left was one soft. The track was green: a sector 3 yellow had been cleared and DRS was enabled again in both zones.",
+   "why": "A green-flag stop cost about 20.2 s. From the gaps at the start of the lap, it would have dropped him 1 place, behind ZHO. The simulator's option picker chose to box now for the new softs, bringing forward the stop the team actually made one lap later. In that option table, pitting averages P17.91 and staying P18.03, so pitting is slightly better on places, and both options score 0 points. The grade rests on the robust loss instead. It comes from separate scoring runs, independent of the runs that pick the option, in the single model version used (snapshot). Those runs give the team's call a loss of 0.00 points and -0.17 positions, so staying was no worse. With so little between the options, and no points in reach from P18, staying out for one more lap was a sound choice.",
+   "alternatives": [
+    {
+     "action": "PIT_SOFT",
+     "plan": "Box at the end of lap 62 for the one new soft set and run to the end (the simulator supports up to 17 laps on softs).",
+     "note": "The simulator's preferred option: P17.91 average in the option table against P18.03 for staying, 0 points either way. It means rejoining 1 place lower after a 20.2 s stop."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out on the 28-lap-old hards this lap. The team's own plan then pitted for softs on lap 63.",
+     "note": "The team's call, graded best: robust loss 0.00 points and -0.17 positions."
+    }
+   ],
+   "context": "Hindsight, not used for the grade: Sargeant pitted for softs on lap 63 and finished P17, lapped, with 0 points. One Williams fan article puts the lap 63 stop down to high tyre wear; no debrief or radio confirms it. Paddock Magazine says the final soft stop came \"when there was no longer anything to lose.\" Research found no damage, penalty or forced call.",
+   "expert_note": "Sent to the expert. The locked grade is 'best', but simulate() names PIT_SOFT as the simulator's call, and the method defines 'best' as the team's call being the simulator's call. The option table has pitting slightly ahead on places (P17.91 vs P18.03), while the scoring runs give staying -0.17 positions. The grade is unchanged.",
+   "sources": [
+    "get_decision(2024, 13, SAR, 62)",
+    "simulate(2024, 13, SAR, 62)",
+    "circuit_card / tyre_inventory (via tyre-scout)",
+    "race_timeline (via rival-scout)",
+    "outcome(2024, 13, SAR)",
+    "expert_note(2024, 13, SAR, 62)",
+    "https://www.formula1.com/en/results/2024/races/1240/hungary/race-result",
+    "https://www.williamsf1.com/articles/e27a31ab-b98b-4b8a-92a6-39d8b3930fe6/pwp-how-did-you-handle-hungary",
+    "https://thepaddockmagazine.com/2024-formula-1-hungarian-grand-prix-highlights/9"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.5196313,
+  "turns": 3,
+  "seconds": 81.8
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0386994
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Staying out on lap 62 is graded best: the simulator would bring the soft-tyre stop forward one lap, but its separate scoring runs find no loss in points from waiting.",
+     "grade": "best",
+     "situation": "Sargeant was P18 with 9 laps to go, counting this one. BOT was 1.7 s ahead and OCO 2.7 s ahead, close enough to use DRS (the overtaking flap). ZHO was 13.7 s behind. He was on hard tyres 28 laps old, running about 1.82 s a lap slower than a new set. He had made 2 stops and had one new soft set left. The track was green; a sector 3 yellow had just cleared.",
+     "why": "The simulator's preferred call was to box now for softs. In practice that means moving the team's real stop (lap 63, softs) one lap earlier. Its separate scoring runs rate staying out as no worse: 0.00 championship points lost and -0.17 positions, so staying very slightly ahead on places. The evidence value is 1.0, which means no evidence of a loss. Either way the soft-tyre stop costs a place: a green-flag stop takes about 20.2 s and would drop him 1 place, to behind ZHO. He has no undercut threat behind him, and no car around him had just stopped, so one more lap on the old hards changes little. With only one model version run, the call is close to a coin-flip between two laps for the same stop.",
+     "alternatives": [
+      {
+       "action": "PIT_SOFT",
+       "plan": "Box at the end of lap 62 for the new softs and run to the end, which is 8 laps.",
+       "note": "This is the simulator's pick. It averages P17.91 against P18.03 for staying out in the option table, with 0.00 points either way. A stop under green drops him 1 place."
+      }
+     ],
+     "context": "Hindsight, taken from the simulator's notes rather than research: the team boxed for softs one lap later, on lap 63. This is not a flagged call, so no post-race research was ordered.",
+     "expert_note": "I sent this case to the expert. The simulator's own rules define 'best' as the team's call being the simulator's call, but here the simulator picked PIT_SOFT and the team stayed out. On the numbers (0.00 points, -0.17 positions) the label looks closer to 'fine'. The option table and the robust position loss also point in opposite directions. The grade stays locked as 'best'.",
+     "sources": [
+      "mcp__pace__get_decision(2024, 13, SAR, 62)",
+      "mcp__pace__simulate(2024, 13, SAR, 62)",
+      "mcp__pace__race_timeline (via rival-scout)",
+      "mcp__pace__tyre_inventory and mcp__pace__circuit_card (via tyre-scout)",
+      "mcp__pace__expert_note"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.23489179999999998,
+    "turns": 13,
+    "seconds": 43.4
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "BOT was 1.7 s ahead and OCO 2.7 s ahead, close enough to use DRS (the overtaking flap).",
+       "problem": "The tool results give no DRS-range information. The gaps are 1.7 s and 2.7 s, and nothing in the facts says either car was within DRS range. The race control messages only show DRS enabled in zones 1 and 2. The claim is unsupported."
+      },
+      {
+       "claim": "-0.17 positions, so staying very slightly ahead on places.",
+       "problem": "The option table gives PIT_SOFT an average of P17.91 and STAY P18.03. That makes pitting slightly better on places, not staying. The card's own expert note says the two measures point in opposite directions, so this sentence is not supported as written."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.045106900000000005
+   }
+  }
+ ]
+}

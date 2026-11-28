@@ -1,0 +1,145 @@
+{
+ "case": {
+  "case_id": "B1-28",
+  "year": 2024,
+  "round": 5,
+  "event": "Chinese Grand Prix",
+  "driver": "ALO",
+  "lap": 23,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "PIT_SOFT",
+  "author_verdict": "defensible",
+  "author_call": "PIT_SOFT",
+  "confidence": "medium",
+  "remembered_race": "partly",
+  "notes": "so model suggests stay and pit at lap27. the issue is that if alonso did not pit now the team wont know that it takes 4-5 laps to remove the SC.so simulator are the most optimal results. at that circumstance, pit early to box for soft is more reasonable. how would you think?",
+  "p_audit": null,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "defensible",
+   "author_call": "PIT_MEDIUM",
+   "confidence": "medium",
+   "notes": "The reason is ALO only has 1 soft and 2 mediums for the main race. unlike other competitors who has hard tyre so they can have better strategy. ALO has to pit more. "
+  },
+  "recheck_id": "Br-08"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Boxing Alonso for softs under the lap-23 neutralisation was a fine call: the simulator's best options differ by only 0.20 points in its least damning version, and the evidence against the team's choice is nil.",
+   "grade": "fine",
+   "situation": "At the start of lap 23 of 57, Alonso was P4, 17.9 s behind Pérez and 0.6 s ahead of Leclerc, who was on hards only 1 lap old. Alonso's hards were 11 laps old with one stop made, and he had one new soft and one new medium left (no new hards). There were 34 laps to go, counting this one. The fact sheet says a safety car was out. Race control's last message in the window was a virtual safety car (VSC: everyone must slow to a set speed), so a cheap stop was on offer. Norris had just pitted for hards.",
+   "why": "The simulator's two model versions disagree on the best call. With a typical team's later plan, it prefers boxing now for mediums instead of softs. With Aston Martin's own later plan, it prefers staying out and stopping a few laps later (best on lap 27). In the least damning version, boxing for softs costs only 0.20 points and 0.16 places, below the 0.5-point and 0.25-place limits for a \"fine\" grade. The evidence value is 1.0, which means no evidence of a loss. Taking the stop now made sense: a stop under a safety car costs 60% of a green-flag stop in the simulator (22.9 s here). Neither new set could reach the flag from here, though. After this lap 33 laps remain, and the data supports about 17 laps on softs and 22 on mediums, so any stop now meant a second stop later.",
+   "alternatives": [
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box now under the neutralisation for the new mediums, then make a second stop later. The data supports only about 22 laps on mediums and 33 remain after this lap, so mediums cannot reach the finish.",
+     "note": "The simulator's call in one of its two model versions, which assumes a typical team's later plan. It caps the medium stint at the 22 laps the data supports."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out on the 11-lap-old hards (the data supports up to 27 laps on hards) and make the planned stop a few laps later under green. The simulator tried stops from lap 24 to lap 28 and liked lap 27 best.",
+     "note": "Preferred in the version that follows the team's own later plan. It gives up the cheap stop under the neutralisation."
+    }
+   ],
+   "context": "Hindsight, not used for the grade: Alonso ran the softs until lap 43, then switched to mediums and finished 7th. That soft stint was 20 laps, longer than the 17 the data supported at the time. The simulator judges the team's call as it was actually run.",
+   "expert_note": null,
+   "sources": [
+    "get_decision(2024, 5, ALO, 23)",
+    "simulate(2024, 5, ALO, 23)",
+    "circuit_card(2024, 5)",
+    "race_timeline(2024, 5, until_lap=23) via rival-scout",
+    "tyre_inventory(2024, 5, ALO, 23) via tyre-scout",
+    "outcome(2024, 5, ALO) - hindsight only"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.2591807,
+  "turns": 16,
+  "seconds": 49.1
+ },
+ "checker": {
+  "check": {
+   "decision": "revise",
+   "issues": [
+    {
+     "claim": "Race control's last message in the window was a virtual safety car",
+     "problem": "The last race control message was R4, DOUBLE YELLOW IN TRACK SECTOR 13. The VSC DEPLOYED message (R3) came before it. The card gets the order wrong."
+    }
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.0352294
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Alonso's stop for softs under the lap-23 safety car in China was fine: the simulator leans slightly towards mediums or a few more laps on the hards, but the gap is small, about 0.2 points, and there is no evidence it was a worse call.",
+     "grade": "fine",
+     "situation": "At the start of lap 23 Alonso was P4. Pérez was 17.9 s ahead and Leclerc 0.6 s behind. Leclerc had pitted on lap 21 and was on 1-lap-old hards, against Alonso's 11-lap-old hards. Russell was 3.3 s back on 11-lap-old mediums. Race control had just deployed a VSC, and the fact sheet says a safety car is now out. Alonso had made one stop and had one new soft and one new medium left, no new hards, and 34 laps to go.",
+     "why": "A safety car makes a stop cheap: the simulator charges 60% of the normal 22.9 s green-flag stop cost. That is why boxing here makes sense. Every option the simulator rated comes out within about a point of the others. In the model version least critical of the team, the simulator's choice was to stay out a few more laps (stopping around lap 27), and the team's soft stop gives up only about 0.20 points and 0.16 places on average. The other version prefers mediums on the same lap. Those two versions disagree, and the evidence score (e_robust) is 1.0, which counts as no evidence. The simulator rates the softs as worth 0.6 s a lap when new, against 0.19 s for the mediums. That pace helps against Leclerc on fresher hards, while the mediums can run longer (22 laps supported against 17 for softs).",
+     "alternatives": [
+      {
+       "action": "PIT_MEDIUM",
+       "plan": "Box now under the safety car for the new mediums and aim to run to the end (the data supports about 22 laps on mediums).",
+       "note": "The simulator's headline pick, preferred in 1 of 2 model versions."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out on the 11-lap-old hards and make the stop a few laps later, around laps 24 to 28. The simulator's best version had it on lap 27.",
+       "note": "Best option in the least critical model version. It gives up the cheap safety-car stop, so it depends on how long the neutralisation lasts."
+      },
+      {
+       "action": "PIT_SOFT",
+       "plan": "The team's call: box now for the new softs, using the cheap stop and the extra pace of the softest tyre.",
+       "note": "About 0.20 points behind the preferred option in the least critical version. No evidence it was worse."
+      }
+     ],
+     "context": "Not flagged and not contested, so no post-race research was ordered. One data note: the last race-control message in the window is \"VIRTUAL SAFETY CAR DEPLOYED\", but the decision state marks a full safety car as out. The simulator judged the call as a safety-car stop.",
+     "expert_note": null,
+     "sources": [
+      "get_decision(2024, 5, ALO, 23)",
+      "simulate(2024, 5, ALO, 23)",
+      "circuit_card(2024, 5)",
+      "race_timeline(2024, 5, until_lap=23) via rival-scout",
+      "tyre_inventory(2024, 5, ALO, 23) via tyre-scout"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.20471150000000002,
+    "turns": 18,
+    "seconds": 51.2
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "PIT_MEDIUM plan: \"Box now under the safety car for the new mediums and aim to run to the end (the data supports about 22 laps on mediums).\"",
+       "problem": "There are 34 laps to go, and the data supports only 22 laps on mediums. Running mediums to the end is not supported, so a single stop on mediums would not reach the finish. The simulator's PIT_MEDIUM option would need a later second stop. The stated plan contradicts the supported stint length."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.0378569
+   }
+  }
+ ]
+}

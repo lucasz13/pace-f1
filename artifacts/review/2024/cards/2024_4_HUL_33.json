@@ -1,0 +1,205 @@
+{
+ "key": "2024_4_HUL_33",
+ "state": {
+  "lap": 33,
+  "laps_left": 21,
+  "position": 10,
+  "gap_ahead_s": 17.6,
+  "gap_behind_s": 0.4,
+  "compound": "HARD",
+  "tyre_age": 27,
+  "stops_so_far": 2,
+  "flag": null,
+  "teammate_position": {
+   "MAG": 13
+  },
+  "reasons": [
+   "stop"
+  ],
+  "tyre_sets": {
+   "SOFT": 1,
+   "MEDIUM": 1,
+   "HARD": 1
+  },
+  "pit_loss_s": 22.6,
+  "rejoin_green": {
+   "places_lost": 6,
+   "gap_to_next_behind_after_s": 22.2
+  },
+  "incident": null,
+  "new_sets_left": {
+   "SOFT": 1,
+   "MEDIUM": 1,
+   "HARD": 1
+  },
+  "pre_race_tyre_source": null,
+  "tyre_inventory_basis": "weekend_reconstruction",
+  "pre_race_used_sets": null,
+  "verified_used_sets_left": {}
+ },
+ "actual": "PIT_HARD",
+ "arms": [
+  {
+   "model": "snapshot",
+   "continuation": "typ",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "same lap, MEDIUM instead of HARD",
+   "loss_points": 0.5390625,
+   "loss_points_se": 0.11628176887367912,
+   "loss_positions": 0.6796875,
+   "e": 0.9109831190765292
+  },
+  {
+   "model": "snapshot",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L38",
+   "loss_points": 0.421875,
+   "loss_points_se": 0.14988897424886846,
+   "loss_positions": 0.1875,
+   "e": 0.9428372334377588
+  }
+ ],
+ "robust": {
+  "loss_points": 0.421875,
+  "loss_positions": 0.1875,
+  "e": 0.9109831190765292,
+  "n_arms": 2
+ },
+ "hindsight": {
+  "selected": "PIT_MEDIUM",
+  "note": "same lap, MEDIUM instead of HARD",
+  "loss_points": 0.1484375,
+  "loss_positions": 0.234375
+ },
+ "c_best": {
+  "selected": "PIT_SOFT",
+  "note": "L33 on SOFT, then the DP optimum [(43, 'MEDIUM')]",
+  "loss_points": 0.7421875,
+  "loss_positions": 0.1015625
+ },
+ "luck": {
+  "expected_points_actual": 0.5,
+  "expected_points_best": 1.46875,
+  "real_points": 0.0,
+  "real_position": 11,
+  "quadrant": "good call / bad luck"
+ },
+ "screens": {
+  "race-control incident within 2 laps": {
+   "fires": false,
+   "detail": "none"
+  },
+  "car later retired": {
+   "fires": false,
+   "detail": "Lapped"
+  },
+  "fastest-lap stop": {
+   "fires": false,
+   "detail": "no"
+  }
+ },
+ "grade": "fine",
+ "flagged": false,
+ "cannot_see": [
+  "team radio and driver feedback (tyre feel, damage, a car problem)",
+  "tyre temperatures, blistering or graining beyond what lap times show",
+  "the team's own pre-race plan, wear of retained used tyre sets and pit-crew readiness",
+  "onboard and TV pictures: race-control messages lag what the pit wall sees",
+  "weather radar and track evolution beyond the lap times so far"
+ ],
+ "notes": [],
+ "sim_call": "PIT_MEDIUM",
+ "curve": null,
+ "view": {
+  "why": "PIT_MEDIUM (same lap, MEDIUM instead of HARD), preferred in 1 of 2 model variants. Loss of the team's call in the least damning variant: +0.42 points, +0.19 positions (this sets the grade)",
+  "options": [
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L38",
+    "points": 1.47,
+    "positions": 11.03,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L37",
+    "points": 1.25,
+    "positions": 11.0,
+    "team_call": false
+   },
+   {
+    "action": "PIT_MEDIUM",
+    "note": "same lap, MEDIUM instead of HARD",
+    "points": 1.2,
+    "positions": 10.73,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L35",
+    "points": 1.2,
+    "positions": 10.92,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L36",
+    "points": 0.98,
+    "positions": 11.16,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L34",
+    "points": 0.7,
+    "positions": 11.56,
+    "team_call": false
+   },
+   {
+    "action": "PIT_HARD",
+    "note": "real call",
+    "points": 0.5,
+    "positions": 11.77,
+    "team_call": true
+   }
+  ],
+  "scored_cars": "HUL",
+  "wear_s_per_lap": {
+   "SOFT": 0.14,
+   "MEDIUM": 0.138,
+   "HARD": 0.126
+  },
+  "new_tyre_pace_s": {
+   "SOFT": 0.1,
+   "MEDIUM": 0.0,
+   "HARD": 0.31
+  },
+  "current_tyre": {
+   "compound": "HARD",
+   "age": 27,
+   "slower_than_new_s_per_lap": 3.4
+  },
+  "supported_stint_laps": {
+   "SOFT": 17,
+   "MEDIUM": 25,
+   "HARD": 27
+  },
+  "tyre_sets": {
+   "new": {
+    "SOFT": 1,
+    "MEDIUM": 1,
+    "HARD": 1
+   },
+   "used_ages": {}
+  },
+  "pit_loss_s": 22.6,
+  "rejoin_green": {
+   "places_lost": 6,
+   "gap_to_next_behind_after_s": 22.2
+  },
+  "gap_ahead_s": 17.6,
+  "gap_behind_s": 0.4,
+  "basis": "Live view at the end of L32: pace and tyre wear fitted on this race's laps so far (snapshot model). The verdict is the smallest loss over 1 model variant (snapshot), continuing with the team's own later plan (own) and a typical team's later plan (typ)."
+ }
+}

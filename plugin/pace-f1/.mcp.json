@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pace": {
+      "command": "python",
+      "args": ["-m", "pace_f1.agent.mcp_server"]
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "2025_22_HAM_27",
+ "state": {
+  "lap": 27,
+  "laps_left": 24,
+  "position": 5,
+  "gap_ahead_s": 1.2,
+  "gap_behind_s": 2.4,
+  "compound": "HARD",
+  "tyre_age": 26,
+  "stops_so_far": 0,
+  "flag": null,
+  "teammate_position": {
+   "LEC": 9
+  },
+  "reasons": [
+   "window"
+  ],
+  "tyre_sets": {
+   "SOFT": 4,
+   "MEDIUM": 1,
+   "HARD": 1
+  },
+  "pit_loss_s": 20.9,
+  "rejoin_green": {
+   "places_lost": 6,
+   "gap_to_next_behind_after_s": 2.2
+  },
+  "incident": null,
+  "new_sets_left": {
+   "SOFT": 4,
+   "MEDIUM": 1,
+   "HARD": 1
+  },
+  "pre_race_tyre_source": null,
+  "tyre_inventory_basis": "weekend_reconstruction",
+  "pre_race_used_sets": null,
+  "verified_used_sets_left": {}
+ },
+ "actual": "STAY",
+ "arms": [
+  {
+   "model": "snapshot",
+   "continuation": "typ",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L29, MEDIUM) brought forward to L27 on MEDIUM",
+   "loss_points": 2.9453125,
+   "loss_points_se": 0.46919219218506936,
+   "loss_positions": 1.6015625,
+   "e": 3.702458896947258
+  },
+  {
+   "model": "snapshot",
+   "continuation": "own",
+   "selected": "PIT_MEDIUM",
+   "selected_note": "next real stop (L29, MEDIUM) brought forward to L27 on MEDIUM",
+   "loss_points": 0.4921875,
+   "loss_points_se": 0.24174259045137195,
+   "loss_positions": 0.1953125,
+   "e": 1.0
+  }
+ ],
+ "robust": {
+  "loss_points": 0.4921875,
+  "loss_positions": 0.1953125,
+  "e": 1.0,
+  "n_arms": 2
+ },
+ "hindsight": {
+  "selected": "PIT_MEDIUM",
+  "note": "next real stop (L29, MEDIUM) brought forward to L27 on MEDIUM",
+  "loss_points": 0.40625,
+  "loss_positions": 0.4140625
+ },
+ "c_best": {
+  "selected": "PIT_MEDIUM",
+  "note": "L27 on MEDIUM, then the DP optimum []",
+  "loss_points": 0.2421875,
+  "loss_positions": 0.109375
+ },
+ "luck": {
+  "expected_points_actual": 10.453125,
+  "expected_points_best": 10.5,
+  "real_points": 4.0,
+  "real_position": 8,
+  "quadrant": "good call / bad luck"
+ },
+ "screens": {
+  "race-control incident within 2 laps": {
+   "fires": false,
+   "detail": "none"
+  },
+  "car later retired": {
+   "fires": false,
+   "detail": "Finished"
+  },
+  "fastest-lap stop": {
+   "fires": false,
+   "detail": "no"
+  }
+ },
+ "grade": "fine",
+ "flagged": false,
+ "cannot_see": [
+  "team radio and driver feedback (tyre feel, damage, a car problem)",
+  "tyre temperatures, blistering or graining beyond what lap times show",
+  "the team's own pre-race plan, wear of retained used tyre sets and pit-crew readiness",
+  "onboard and TV pictures: race-control messages lag what the pit wall sees",
+  "weather radar and track evolution beyond the lap times so far"
+ ],
+ "notes": [],
+ "sim_call": "PIT_MEDIUM",
+ "curve": null,
+ "view": {
+  "why": "PIT_MEDIUM (next real stop (L29, MEDIUM) brought forward to L27 on MEDIUM), preferred in 2 of 2 model variants. Loss of the team's call in the least damning variant: +0.49 points, +0.20 positions (this sets the grade)",
+  "options": [
+   {
+    "action": "PIT_MEDIUM",
+    "note": "next real stop (L29, MEDIUM) brought forward to L27 on MEDIUM",
+    "points": 10.5,
+    "positions": 5.91,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real call",
+    "points": 10.45,
+    "positions": 6.02,
+    "team_call": true
+   }
+  ],
+  "scored_cars": "HAM",
+  "wear_s_per_lap": {
+   "SOFT": 0.085,
+   "MEDIUM": 0.061,
+   "HARD": 0.044
+  },
+  "new_tyre_pace_s": {
+   "SOFT": 0.14,
+   "MEDIUM": 0.0,
+   "HARD": 0.86
+  },
+  "current_tyre": {
+   "compound": "HARD",
+   "age": 26,
+   "slower_than_new_s_per_lap": 1.14
+  },
+  "supported_stint_laps": {
+   "HARD": 27,
+   "MEDIUM": 26,
+   "SOFT": 17
+  },
+  "tyre_sets": {
+   "new": {
+    "SOFT": 4,
+    "MEDIUM": 1,
+    "HARD": 1
+   },
+   "used_ages": {}
+  },
+  "pit_loss_s": 20.9,
+  "rejoin_green": {
+   "places_lost": 6,
+   "gap_to_next_behind_after_s": 2.2
+  },
+  "gap_ahead_s": 1.2,
+  "gap_behind_s": 2.4,
+  "basis": "Live view at the end of L26: pace and tyre wear fitted on this race's laps so far (snapshot model). The verdict is the smallest loss over 1 model variant (snapshot), continuing with the team's own later plan (own) and a typical team's later plan (typ)."
+ }
+}

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PACE-F1 Decision Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a race's tyre-stint chart on top (one row per driver, laps across, a mark at each reviewed call);
+   the selected call opens below on narrow screens and beside the chart's foot on wide ones. Tyre colours
+   follow Pirelli's convention; grades use their own scale so a mark never reads as a tyre. */
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --sunk: #e9edf1; --ink: #13171c; --muted: #56606b; --line: #d4dae0;
+  --accent: #1b5ea6; --accent-tint: #e2ecf8;
+  --t-soft: #d8323f; --t-medium: #e2b007; --t-hard: #c9ced3; --t-inter: #2f9e4f; --t-wet: #2b6fd6; --t-unk: #9aa3ab;
+  --g-best: #3d6f99; --g-fine: #74a4cc; --g-alt: #8a5cc2; --g-mistake: #e07a1f; --g-blunder: #b3122e; --g-abst: #9aa3ab;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101317; --surface: #191d22; --sunk: #22272d; --ink: #e8ecf0; --muted: #a2acb6; --line: #313840;
+    --accent: #7db0ee; --accent-tint: #1c2a3b; --t-hard: #8f979e; --t-unk: #59616a;
+    --g-best: #6d9cc6; --g-fine: #a3c6e4; --g-alt: #b28be6; --g-mistake: #f0953f; --g-blunder: #f0526b; --g-abst: #6b747d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101317; --surface: #191d22; --sunk: #22272d; --ink: #e8ecf0; --muted: #a2acb6; --line: #313840;
+  --accent: #7db0ee; --accent-tint: #1c2a3b; --t-hard: #8f979e; --t-unk: #59616a;
+  --g-best: #6d9cc6; --g-fine: #a3c6e4; --g-alt: #b28be6; --g-mistake: #f0953f; --g-blunder: #f0526b; --g-abst: #6b747d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+header { padding-block: 28px 4px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+.eyebrow { font: 500 .75rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label.ctl { display: grid; gap: 3px; font: 500 .72rem/1 var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+select, button { font: 500 .95rem/1.2 var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: .92rem; color: var(--muted); }
+.summary b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+.chart-scroll { overflow-x: auto; }
+#chart { display: block; min-width: 860px; width: 100%; height: auto; }
+#chart text { font-family: var(--f-mono); font-size: 11px; fill: var(--muted); }
+#chart .drv { font-size: 12px; fill: var(--ink); font-weight: 500; }
+#chart .mark { cursor: pointer; }
+#chart .mark:hover { stroke: var(--ink); stroke-width: 1.5; }
+#chart .sel { stroke: var(--ink); stroke-width: 2.2; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+.legend i.dot { border-radius: 50%; }
+.detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.detail .panel { display: grid; gap: 10px; align-content: start; }
+.head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
+.chip { font: 600 .78rem/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; padding: 5px 8px; border-radius: 4px; color: #fff; }
+.chip.light { color: #13171c; }
+.muted { color: var(--muted); }
+.small { font-size: .86rem; }
+dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: .93rem; }
+dl.kv dt { color: var(--muted); }
+dl.kv dd { margin: 0; font-variant-numeric: tabular-nums; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 .72rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+td.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.team td:first-child { font-weight: 600; }
+.bar { height: 6px; border-radius: 3px; background: var(--accent); opacity: .7; }
+.tablewrap { overflow-x: auto; }
+.note { border-left: 3px solid var(--g-mistake); padding: 8px 12px; background: var(--sunk); border-radius: 0 6px 6px 0; }
+.card p { margin: 0 0 .6rem; } .card p:last-child { margin: 0; }
+.empty { color: var(--muted); padding: 18px; text-align: center; }
+footer { font-size: .84rem; color: var(--muted); display: grid; gap: 4px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">PACE-F1 · post-race review of in-race calls</div>
+      <h1>Decision Explorer</h1>
+    </div>
+    <div class="controls">
+      <label class="ctl" for="year">Season<select id="year"></select></label>
+      <label class="ctl" for="race">Race<select id="race"></select></label>
+      <label class="ctl">Show
+        <span style="display:flex;gap:6px">
+          <button id="f-all" type="button" aria-pressed="true">All calls</button>
+          <button id="f-notable" type="button" aria-pressed="false">Not "best"</button>
+        </span>
+      </label>
+    </div>
+  </header>
+
+  <div class="summary" id="summary">Loading the review…</div>
+
+  <div class="panel">
+    <div class="chart-scroll"><svg id="chart" role="img" aria-label="Tyre stints per driver with a mark at each reviewed call"></svg></div>
+    <div class="legend" id="legend" style="margin-top:10px"></div>
+  </div>
+
+  <div class="detail" id="detail"><div class="panel empty">Select a mark on the chart to see that call.</div></div>
+
+  <footer>
+    <div>Grades come from a race simulator that sees only what was known at the call, and are locked before any research. "Fine" means the loss is under half a point; "alternative" is a different fair strategy, not an error; only a flagged call can be a mistake.</div>
+    <div id="version"></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var GRADES = {
+    best: {label: "best", color: "var(--g-best)", text: "The team made the call the simulator would make."},
+    fine: {label: "fine", color: "var(--g-fine)", text: "Another option is slightly better on paper, by less than half a point.", light: true},
+    alternative: {label: "alternative", color: "var(--g-alt)", text: "The simulator prefers another option, without clear evidence the team's call was worse: a different fair strategy."},
+    mistake: {label: "mistake", color: "var(--g-mistake)", text: "Flagged: clearly worse across all model versions."},
+    blunder: {label: "blunder", color: "var(--g-blunder)", text: "Flagged: clearly worse by 2 or more championship points."},
+    abstained: {label: "not judged", color: "var(--g-abst)", text: "The reviewer did not judge this call."}
+  };
+  var TYRE = {S: "var(--t-soft)", M: "var(--t-medium)", H: "var(--t-hard)", I: "var(--t-inter)", W: "var(--t-wet)"};
+  var TYRE_NAME = {S: "Soft", M: "Medium", H: "Hard", I: "Intermediate", W: "Wet"};
+  var CALL = function (c) { return !c ? "–" : c === "STAY" ? "stay out" : "box for " + c.replace("PIT_", "").toLowerCase(); };
+  var NS = "http://www.w3.org/2000/svg";
+  var $ = function (id) { return document.getElementById(id); };
+  var state = {year: null, round: null, race: null, filter: "all", sel: null};
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function getJSON(p) { return fetch(p).then(function (r) { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }); }
+  function el(tag, a, parent, text) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; parent.appendChild(e); return e; }
+
+  function parseHash() {
+    var m = /^#y(\d{4})-r(\d+)(?:-([A-Z]{3})-(\d+))?$/.exec(location.hash || "");
+    return m ? {year: +m[1], round: +m[2], driver: m[3], lap: m[4] ? +m[4] : null} : {};
+  }
+  function setHash() {
+    var h = "#y" + state.year + "-r" + state.round + (state.sel ? "-" + state.sel.driver + "-" + state.sel.lap : "");
+    if (location.hash !== h) history.replaceState(null, "", h);
+  }
+
+  function legend() {
+    var g = Object.keys(GRADES).map(function (k) { return '<span><i class="dot" style="background:' + GRADES[k].color + '"></i>' + GRADES[k].label + "</span>"; }).join("");
+    var t = "SMHIW".split("").map(function (k) { return '<span><i style="background:' + TYRE[k] + '"></i>' + TYRE_NAME[k] + "</span>"; }).join("");
+    $("legend").innerHTML = "<span><b>Calls:</b></span>" + g + "<span style='margin-left:8px'><b>Tyres:</b></span>" + t + "<span>▏ pit stop</span>";
+  }
+
+  function drawChart() {
+    var race = state.race, svg = $("chart");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var rowH = 26, top = 26, left = 54, right = 16, W = 1120;
+    var n = race.drivers.length, H = top + n * rowH + 22;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var pw = W - left - right, L = race.total_laps;
+    var x = function (lap) { return left + (lap - 1) / L * pw; }, cw = pw / L;
+    for (var t = 0; t <= L; t += 10) {
+      var tx = x(Math.max(t, 1));
+      el("line", {x1: tx, x2: tx, y1: top - 6, y2: H - 18, stroke: "var(--line)", "stroke-width": 1}, svg);
+      el("text", {x: tx, y: top - 10, "text-anchor": "middle"}, svg, t === 0 ? "lap 1" : t);
+    }
+    var byDrv = {};
+    race.points.forEach(function (p) { (byDrv[p.driver] = byDrv[p.driver] || []).push(p); });
+    race.drivers.forEach(function (d, i) {
+      var y = top + i * rowH;
+      el("text", {x: 0, y: y + 15, "class": "drv"}, svg, d.id);
+      var run = null;
+      for (var j = 0; j <= d.laps.length; j++) {
+        var c = j < d.laps.length ? d.compound[j] : null;
+        if (run && (c !== run.c || j === d.laps.length || d.laps[j] !== d.laps[j - 1] + 1)) {
+          el("rect", {x: x(run.from), y: y + 8, width: Math.max(1, (run.to - run.from + 1) * cw - 1), height: 9, rx: 2,
+                      fill: TYRE[run.c] || "var(--t-unk)"}, svg);
+          run = null;
+        }
+        if (j < d.laps.length && !run) run = {c: c, from: d.laps[j], to: d.laps[j]};
+        else if (run) run.to = d.laps[j];
+      }
+      d.pits.forEach(function (p) { el("rect", {x: x(p) + cw - 1.5, y: y + 4, width: 2, height: 17, fill: "var(--ink)"}, svg); });
+      (byDrv[d.id] || []).forEach(function (p) {
+        if (state.filter === "notable" && (p.grade === "best" || p.grade === "abstained")) return;
+        var g = GRADES[p.grade] || GRADES.abstained, big = p.grade !== "best" && p.grade !== "abstained";
+        var cx = x(p.lap) + cw / 2, cy = y + 12.5;
+        var m = el("circle", {cx: cx, cy: cy, r: big ? 5.5 : 3.6, fill: g.color, stroke: "var(--surface)", "stroke-width": 1.2,
+                              "class": "mark", tabindex: 0, role: "button",
+                              "aria-label": d.id + " lap " + p.lap + ": " + g.label}, svg);
+        el("title", {}, m, d.id + ", lap " + p.lap + ": " + CALL(p.team_call) + " (" + g.label + ")");
+        if (state.sel && state.sel.driver === p.driver && state.sel.lap === p.lap) m.setAttribute("class", "mark sel");
+        m.addEventListener("click", function () { select(p); });
+        m.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(p); } });
+      });
+    });
+  }
+
+  function select(p) { state.sel = p; setHash(); drawChart(); detail(p); }
+
+  function kv(rows) { return '<dl class="kv">' + rows.filter(function (r) { return r[1] != null && r[1] !== ""; }).map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("") + "</dl>"; }
+
+  function detail(p) {
+    var g = GRADES[p.grade] || GRADES.abstained, s = p.state || {}, race = state.race;
+    var chip = '<span class="chip' + (g.light ? " light" : "") + '" style="background:' + g.color + '">' + g.label + "</span>";
+    var sets = s.new_sets_left ? Object.keys(s.new_sets_left).map(function (k) { return k.toLowerCase() + " " + s.new_sets_left[k]; }).join(", ") : null;
+    var call = '<div class="panel"><div class="head"><h2>' + esc(p.driver) + ", lap " + p.lap + "</h2>" + chip + "</div>" +
+      '<div class="small muted">' + esc(race.event) + " " + race.year + " · " + (race.total_laps - p.lap + 1) + " laps to go · decision " + esc(p.episode) + "</div>" +
+      "<p style='margin:0'>" + g.text + "</p>" +
+      kv([["Team's call", esc(CALL(p.team_call))], ["Simulator's call", esc(CALL(p.simulator_call))],
+          ["Position", s.position != null ? "P" + s.position + (s.in_pit_lane ? " (in the pit lane)" : "") : null],
+          ["Gaps", s.gap_ahead_s != null || s.gap_behind_s != null ? (s.gap_ahead_s != null ? s.gap_ahead_s + " s to the car ahead" : "leading") + (s.gap_behind_s != null ? ", " + s.gap_behind_s + " s to the car behind" : "") : null],
+          ["Tyre", s.compound ? esc(String(s.compound).toLowerCase()) + (s.tyre_age != null ? ", " + s.tyre_age + " laps old" : "") : null],
+          ["New sets left", sets], ["Stop cost", s.pit_loss_s != null ? s.pit_loss_s + " s under green" : null],
+          ["A stop now", s.rejoin_green ? "drops " + s.rejoin_green.places_lost + " places" : null],
+          ["Why reviewed", esc(p.reasons)]]) +
+      (p.exact_state ? "" : '<div class="small muted">State read from the timing data at the start of the lap; gaps use this race\'s typical stop cost.</div>') + "</div>";
+    var best = Math.max.apply(null, (p.options || []).map(function (o) { return o.points || 0; }).concat([0.01]));
+    var opts = (p.options || []).slice().sort(function (a, b) { return (b.points || 0) - (a.points || 0); }).map(function (o) {
+      return '<tr class="' + (o.team ? "team" : "") + '"><td>' + esc(CALL(o.action)) + (o.team ? " <span class='muted'>(team)</span>" : "") +
+        '<div class="small muted">' + esc(o.plan || "") + "</div></td>" +
+        '<td class="num">' + (o.points != null ? o.points.toFixed(2) : "–") + '<div class="bar" style="width:' + Math.max(4, (o.points || 0) / best * 100) + '%"></div></td>' +
+        '<td class="num">' + (o.position != null ? "P" + o.position.toFixed(1) : "–") + "</td></tr>";
+    }).join("");
+    var ev = '<div class="panel"><h3>Options and evidence</h3>' +
+      (opts ? '<div class="tablewrap"><table><thead><tr><th>Option</th><th class="num">Exp. points</th><th class="num">Exp. finish</th></tr></thead><tbody>' + opts + "</tbody></table></div>" +
+        '<div class="small muted">' + esc(p.options_basis || "") + ". These are averages over simulated races from the runs that chose the option; the grade uses separate scoring runs.</div>" : '<div class="muted">No options were scored for this call.</div>') +
+      kv([["Loss of the team's call", p.loss_points != null ? p.loss_points + " points, " + p.loss_positions + " places (smallest over the model versions)" : null],
+          ["Evidence it lost ≥ 2 points", p.e != null ? p.e + (p.e <= 1 ? " (1 or less: no evidence)" : "") : null],
+          ["Flagged", p.flagged ? "yes" : "no"], ["Not judged because", esc(p.abstain_reason)],
+          ["Review depth", p.stage === "full" ? "full review, " + p.model_versions + " runs" : "screen only"]]) +
+      (p.why ? '<div class="small">' + esc(p.why) + "</div>" : "") + "</div>";
+    var a = p.agent, card = "";
+    if (a) {
+      var alts = (a.alternatives || []).map(function (o) { return "<li><b>" + esc(CALL(o.action) === "–" ? o.action : CALL(o.action)) + "</b>: " + esc(o.plan) + (o.note ? ' <span class="muted">' + esc(o.note) + "</span>" : "") + "</li>"; }).join("");
+      card = '<div class="panel card"><h3>The agent\'s card</h3><p><b>' + esc(a.headline) + "</b></p><p>" + esc(a.situation) + "</p><p>" + esc(a.why) + "</p>" +
+        (alts ? '<div><div class="small muted">Other options</div><ul style="margin:4px 0 0;padding-left:18px">' + alts + "</ul></div>" : "") +
+        (a.context ? '<p class="small"><span class="muted">Context (hindsight, not used for the grade):</span> ' + esc(a.context) + "</p>" : "") +
+        (a.expert_note ? '<div class="note small"><b>Sent to an expert:</b> ' + esc(a.expert_note) + "</div>" : "") +
+        '<div class="small muted">Checker: ' + esc(a.checker || "–") + (a.agent_version ? " · agent version " + esc(a.agent_version) : "") + "</div></div>";
+    }
+    $("detail").innerHTML = call + ev + card;
+  }
+
+  function summary() {
+    var r = state.race, c = {};
+    r.points.forEach(function (p) { c[p.grade] = (c[p.grade] || 0) + 1; });
+    var agents = r.points.filter(function (p) { return p.agent; }).length;
+    $("summary").innerHTML = "<span><b>" + esc(r.event) + "</b> " + r.year + ", " + r.total_laps + " laps</span><span><b>" + r.points.length + "</b> calls reviewed</span>" +
+      Object.keys(GRADES).filter(function (k) { return c[k]; }).map(function (k) { return '<span class="key"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + GRADES[k].color + '"></i><b>' + c[k] + "</b> " + GRADES[k].label + "</span>"; }).join("") +
+      (agents ? "<span><b>" + agents + "</b> with an agent card</span>" : "");
+  }
+
+  function loadRace(round, pick) {
+    state.round = round; state.sel = null;
+    var rr = ("0" + round).slice(-2);
+    return getJSON("data/" + state.year + "/r" + rr + ".json").then(function (race) {
+      state.race = race; summary();
+      var p = null;
+      if (pick && pick.driver) p = race.points.filter(function (q) { return q.driver === pick.driver && q.lap === pick.lap; })[0];
+      if (!p) p = race.points.filter(function (q) { return q.agent; })[0] || race.points.filter(function (q) { return q.grade !== "best" && q.grade !== "abstained"; })[0];
+      if (p) select(p); else { setHash(); drawChart(); }
+    });
+  }
+
+  function loadYear(year, pick) {
+    state.year = year;
+    return getJSON("data/" + year + "/season.json").then(function (s) {
+      $("race").innerHTML = s.races.map(function (r) {
+        var n = r.grades.alternative + r.grades.mistake + r.grades.blunder;
+        return '<option value="' + r.round + '">R' + r.round + " " + esc(r.event.replace(" Grand Prix", "")) + (r.agent_cards ? " · " + r.agent_cards + " cards" : "") + (n ? " · " + n + " alt." : "") + "</option>";
+      }).join("");
+      $("version").textContent = "Review version " + s.review_version + ".";
+      var round = pick && pick.round && s.races.some(function (r) { return r.round === pick.round; }) ? pick.round :
+        (s.races.filter(function (r) { return r.agent_cards; })[0] || s.races[0]).round;
+      $("race").value = round;
+      return loadRace(round, pick);
+    });
+  }
+
+  $("race").addEventListener("change", function () { loadRace(+this.value); });
+  $("year").addEventListener("change", function () { loadYear(+this.value); });
+  ["all", "notable"].forEach(function (f) {
+    $("f-" + f).addEventListener("click", function () {
+      state.filter = f; $("f-all").setAttribute("aria-pressed", f === "all"); $("f-notable").setAttribute("aria-pressed", f === "notable"); drawChart();
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    var h = parseHash(); if (!h.year) return;
+    if (h.year !== state.year) loadYear(h.year, h); else if (h.round !== state.round) { $("race").value = h.round; loadRace(h.round, h); }
+    else if (h.driver && state.race) { var p = state.race.points.filter(function (q) { return q.driver === h.driver && q.lap === h.lap; })[0]; if (p && p !== state.sel) select(p); }
+  });
+
+  legend();
+  getJSON("data/index.json").then(function (ix) {
+    $("year").innerHTML = ix.years.map(function (y) { return '<option value="' + y + '">' + y + "</option>"; }).join("");
+    var h = parseHash(), y = h.year && ix.years.indexOf(h.year) >= 0 ? h.year : ix.years[ix.years.length - 1];
+    $("year").value = y;
+    return loadYear(y, h);
+  }).catch(function (e) {
+    $("summary").textContent = "Could not load the review data (" + e.message + "). Build it with scripts/build_explorer.py and serve this folder over HTTP.";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Sessions with no usable FastF1 lap timing data, verified 2026-08-11.
+# The ETL must treat these as documented gaps, not silent misses (study design §3.6).
+sessions:
+  - key: 2018_14_R
+    event: Italian Grand Prix 2018
+    reason: source timing feed corrupt; FastF1 "Failed to load timing data". Results can be backfilled from Ergast/Jolpica.
+  - key: 2019_17_FP3
+    event: Japanese Grand Prix 2019
+    reason: session cancelled (Typhoon Hagibis); never ran.
+  - key: 2020_02_FP3
+    event: Styrian Grand Prix 2020
+    reason: session cancelled (rain); never ran.
+  - key: 2020_11_FP1
+    event: Eifel Grand Prix 2020
+    reason: session cancelled (fog); never ran.
+  - key: 2020_11_FP2
+    event: Eifel Grand Prix 2020
+    reason: session cancelled (fog); never ran.
+  - key: 2021_15_FP3
+    event: Russian Grand Prix 2021
+    reason: session cancelled (rain); never ran.

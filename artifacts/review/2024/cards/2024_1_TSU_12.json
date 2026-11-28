@@ -1,0 +1,300 @@
+{
+ "key": "2024_1_TSU_12",
+ "state": {
+  "lap": 12,
+  "laps_left": 46,
+  "position": 10,
+  "gap_ahead_s": 2.0,
+  "gap_behind_s": 2.1,
+  "compound": "SOFT",
+  "tyre_age": 11,
+  "stops_so_far": 0,
+  "flag": null,
+  "teammate_position": {
+   "RIC": 13
+  },
+  "reasons": [
+   "window"
+  ],
+  "tyre_sets": {
+   "SOFT": 0,
+   "MEDIUM": 1,
+   "HARD": 2
+  },
+  "pit_loss_s": 24.0,
+  "rejoin_green": {
+   "places_lost": 6,
+   "gap_to_next_behind_after_s": 2.0
+  },
+  "incident": null,
+  "new_sets_left": {
+   "SOFT": 0,
+   "MEDIUM": 1,
+   "HARD": 2
+  },
+  "pre_race_tyre_source": null,
+  "tyre_inventory_basis": "weekend_reconstruction",
+  "pre_race_used_sets": null,
+  "verified_used_sets_left": {}
+ },
+ "actual": "STAY",
+ "arms": [
+  {
+   "model": "snapshot",
+   "continuation": "typ",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 1.125,
+   "loss_points_se": 0.36248812090229326,
+   "loss_positions": 0.84375,
+   "e": 0.9163960366539681
+  },
+  {
+   "model": "snapshot",
+   "continuation": "own",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 0.765625,
+   "loss_points_se": 0.2628312437139924,
+   "loss_positions": 0.296875,
+   "e": 1.0
+  },
+  {
+   "model": "wear-25",
+   "continuation": "own",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 0.9609375,
+   "loss_points_se": 0.3186698686814657,
+   "loss_positions": 0.75,
+   "e": 0.8455525245263905
+  },
+  {
+   "model": "wear-25",
+   "continuation": "typ",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 1.2265625,
+   "loss_points_se": 0.33610912801322285,
+   "loss_positions": 1.03125,
+   "e": 0.7753146699713165
+  },
+  {
+   "model": "wear+25",
+   "continuation": "own",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 1.203125,
+   "loss_points_se": 0.32929464386077356,
+   "loss_positions": 0.6015625,
+   "e": 1.0
+  },
+  {
+   "model": "wear+25",
+   "continuation": "typ",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 1.1640625,
+   "loss_points_se": 0.36834270241981854,
+   "loss_positions": 1.09375,
+   "e": 0.8466379586383763
+  },
+  {
+   "model": "prior-wear",
+   "continuation": "own",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 0.453125,
+   "loss_points_se": 0.28210649877062743,
+   "loss_positions": 0.3046875,
+   "e": 1.0
+  },
+  {
+   "model": "prior-wear",
+   "continuation": "typ",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 0.78125,
+   "loss_points_se": 0.3834252838908405,
+   "loss_positions": 0.578125,
+   "e": 0.9180987551488283
+  },
+  {
+   "model": "overtake-x0.5",
+   "continuation": "own",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 1.0859375,
+   "loss_points_se": 0.29701337818292933,
+   "loss_positions": 0.6875,
+   "e": 0.9789929705834977
+  },
+  {
+   "model": "overtake-x0.5",
+   "continuation": "typ",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 1.3671875,
+   "loss_points_se": 0.38357503798155224,
+   "loss_positions": 1.1640625,
+   "e": 0.8878196885102809
+  },
+  {
+   "model": "overtake-x2",
+   "continuation": "own",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 1.1328125,
+   "loss_points_se": 0.2751545498405983,
+   "loss_positions": 0.515625,
+   "e": 0.9642642642642643
+  },
+  {
+   "model": "overtake-x2",
+   "continuation": "typ",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 1.2421875,
+   "loss_points_se": 0.35524509355490425,
+   "loss_positions": 0.8828125,
+   "e": 0.9426423327079962
+  },
+  {
+   "model": "rivals-react-x3",
+   "continuation": "own",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 0.6328125,
+   "loss_points_se": 0.3491537670849848,
+   "loss_positions": 0.453125,
+   "e": 0.9932432432432432
+  },
+  {
+   "model": "rivals-react-x3",
+   "continuation": "typ",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 1.3203125,
+   "loss_points_se": 0.3386106676855046,
+   "loss_positions": 1.15625,
+   "e": 0.9275307292358416
+  },
+  {
+   "model": "pitloss-2",
+   "continuation": "own",
+   "selected": "PIT_HARD",
+   "selected_note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+   "loss_points": 0.453125,
+   "loss_points_se": 0.280575936559394,
+   "loss_positions": 0.140625,
+   "e": 0.963063063063063
+  }
+ ],
+ "robust": {
+  "loss_points": 0.453125,
+  "loss_positions": 0.140625,
+  "e": 0.7753146699713165,
+  "n_arms": 15
+ },
+ "hindsight": {
+  "selected": "PIT_HARD",
+  "note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+  "loss_points": 0.1796875,
+  "loss_positions": 0.234375
+ },
+ "c_best": {
+  "selected": "PIT_HARD",
+  "note": "L12 on HARD, then the DP optimum [(34, 'HARD')]",
+  "loss_points": 0.1015625,
+  "loss_positions": 0.0234375
+ },
+ "luck": {
+  "expected_points_actual": 4.25,
+  "expected_points_best": 5.484375,
+  "real_points": 0.0,
+  "real_position": "13+14",
+  "quadrant": "good call / bad luck"
+ },
+ "screens": {
+  "race-control incident within 2 laps": {
+   "fires": false,
+   "detail": "none"
+  },
+  "car later retired": {
+   "fires": false,
+   "detail": "Lapped"
+  },
+  "fastest-lap stop": {
+   "fires": false,
+   "detail": "no"
+  }
+ },
+ "grade": "alternative",
+ "flagged": false,
+ "cannot_see": [
+  "team radio and driver feedback (tyre feel, damage, a car problem)",
+  "tyre temperatures, blistering or graining beyond what lap times show",
+  "the team's own pre-race plan, wear of retained used tyre sets and pit-crew readiness",
+  "onboard and TV pictures: race-control messages lag what the pit wall sees",
+  "weather radar and track evolution beyond the lap times so far"
+ ],
+ "notes": [],
+ "sim_call": "PIT_HARD",
+ "curve": null,
+ "view": {
+  "why": "PIT_HARD (next real stop (L14, HARD) brought forward to L12 on HARD), preferred in 15 of 15 model variants. Loss of the team's call in the least damning variant: +0.45 points, +0.14 positions (this sets the grade)",
+  "options": [
+   {
+    "action": "PIT_HARD",
+    "note": "next real stop (L14, HARD) brought forward to L12 on HARD",
+    "points": 5.48,
+    "positions": 23.05,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real call",
+    "points": 4.25,
+    "positions": 24.02,
+    "team_call": true
+   }
+  ],
+  "scored_cars": "RIC+TSU",
+  "wear_s_per_lap": {
+   "SOFT": 0.121,
+   "MEDIUM": 0.078,
+   "HARD": 0.066
+  },
+  "new_tyre_pace_s": {
+   "SOFT": 0.89,
+   "MEDIUM": 0.58,
+   "HARD": 0.0
+  },
+  "current_tyre": {
+   "compound": "SOFT",
+   "age": 11,
+   "slower_than_new_s_per_lap": 1.33
+  },
+  "supported_stint_laps": {
+   "SOFT": 17,
+   "HARD": 27,
+   "MEDIUM": 20
+  },
+  "tyre_sets": {
+   "new": {
+    "SOFT": 0,
+    "MEDIUM": 1,
+    "HARD": 2
+   },
+   "used_ages": {}
+  },
+  "pit_loss_s": 24.0,
+  "rejoin_green": {
+   "places_lost": 6,
+   "gap_to_next_behind_after_s": 2.0
+  },
+  "gap_ahead_s": 2.0,
+  "gap_behind_s": 2.1,
+  "basis": "Live view at the end of L11: pace and tyre wear fitted on this race's laps so far (snapshot model). The verdict is the smallest loss over 8 model variants (overtake-x0.5, overtake-x2, pitloss-2, prior-wear, rivals-react-x3, snapshot, wear+25, wear-25), continuing with the team's own later plan (own) and a typical team's later plan (typ)."
+ }
+}

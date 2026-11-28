@@ -1,0 +1,145 @@
+{
+ "case": {
+  "case_id": "B2-08",
+  "year": 2024,
+  "round": 18,
+  "event": "Singapore Grand Prix",
+  "driver": "LEC",
+  "lap": 30,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "research_assisted",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "if we pit now we are behind ham, rus, and have no chance to pass them. still this is the case for AI to learn when to correctly extend a stint.",
+  "p_audit": null,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "questionable",
+   "author_call": "STAY",
+   "confidence": "medium",
+   "notes": "the issue is that it is hard to pass other car on singapore, similar as the b2-01, the tyre differentiation is a common strategy in F1. the model need to understand this. on a track such as singapore if you follow pace as car ahead, you can never pass it. tyre differentiation can generate advantage and pass the car later. also fresh air can give car some potential."
+  },
+  "recheck_id": "Br-03"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Leclerc staying out on 29-lap-old mediums on lap 30 could not be graded: the simulator abstained because, with only one new set left (a hard) and a limit on how long it trusts a stint to run, it had no other option it could test.",
+   "grade": "abstained",
+   "situation": "At the start of lap 30 of the Singapore Grand Prix, Leclerc is P4 on mediums that are 29 laps old. He has not stopped yet and there are 33 laps to go, this one included. Verstappen was running ahead of him. Verstappen stopped on lap 29 and is in the pit lane fitting new hards, so he comes back out in P2, 2.1 s ahead of Leclerc. Behind, Russell is 7.0 s back on hards that are 2 laps old, having stopped on lap 27. Hamilton is 12.0 s back on 12-lap-old hards. According to Pirelli's pre-race list, Leclerc has one new set left (a hard) and no new softs or mediums. Four used softs were kept before the race, but whether they can still be used is not known. The flag is green with no incident.",
+   "why": "The simulator did not grade this call. Its reason: there was \"no alternative the car could run under its own plan (tyre sets left, supported stint length)\". Leclerc's only new set was a hard, and boxing now would have meant running a long final stint on it. The simulator does not test a stint longer than the data at that point supports, unless the team's own plan runs that compound at least as long. An abstention means the call cannot be judged. It does not mean the call was right or wrong. On track, Verstappen's stop did not threaten Leclerc's place through pit timing. Verstappen was already ahead, and an undercut is made by a car behind that stops first. The nearest car behind was Russell, 7.0 s back on fresh hards, against a stop that costs about 27.4 s under green. Boxing now would have dropped Leclerc 5 places, rejoining about 2.3 s ahead of the next car. Singapore is a street circuit where about 80% of earlier races had a safety car, VSC or red flag. That makes staying out to wait for a cheaper stop a reasonable idea, but the simulator did not put a value on it here.",
+   "alternatives": [
+    {
+     "action": "Stay out (team's call)",
+     "plan": "Keep going on the 29-lap-old mediums and stop later for the new hard set, possibly under a safety car or VSC.",
+     "note": "The simulator abstained, so this call has no grade."
+    },
+    {
+     "action": "Box now for hard",
+     "plan": "Fit the one new hard set and run it for the last 33 laps.",
+     "note": "The simulator did not test this option, because the data at decision time did not support a hard stint this long. It would have cost 5 places at the stop."
+    },
+    {
+     "action": "Box now for soft",
+     "plan": "Fit a used soft from the pre-race list.",
+     "note": "No new softs were left, and whether the used softs could still be run is not known."
+    },
+    {
+     "action": "Box now for medium",
+     "plan": "Not possible.",
+     "note": "No medium sets were left."
+    }
+   ],
+   "context": null,
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 18, LEC, 30)",
+    "mcp__pace__simulate(2024, 18, LEC, 30)",
+    "mcp__pace__circuit_card(2024, 18)",
+    "mcp__pace__race_timeline(2024, 18, until_lap=30)",
+    "mcp__pace__tyre_inventory(2024, 18, LEC, 30) via tyre-scout",
+    "Pirelli pre-race tyre sheet: https://i.imgur.com/xrECnLx.jpeg"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.259023,
+  "turns": 15,
+  "seconds": 56.1
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0282169
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Leclerc stays out on lap 30 in Singapore: the simulator abstained, so there is no grade",
+     "grade": "abstained",
+     "situation": "Lap 30 at the 2024 Singapore Grand Prix, with 33 laps to go counting this one. Leclerc is P4 on Mediums that are 29 laps old and he has not stopped yet. Verstappen, 2.1 s ahead, is in the pit lane fitting new Hards. Russell is 7.0 s behind on Hards 2 laps old. Piastri (P3, 19.0 s ahead) and Norris (P1, 51.3 s ahead) are also still on 29-lap Mediums. A green-flag stop costs about 27.4 s. Boxing now would drop Leclerc 5 places, rejoining about 2.3 s ahead of the next car. His only new set is one Hard. The flag is green and race control has posted no messages. The team stayed out.",
+     "why": "The simulator gave no grade here. Its reason: \"no alternative the car could run under its own plan (tyre sets left, supported stint length)\". The only stop option was one new Hard for the remaining 33 laps. The simulator never runs a set longer than the longest stint the race data supports at that point. With nothing it could compare against, it shows no loss and no evidence either way (e-value 1.0). This is not a verdict that staying out was right or wrong. The context still makes staying out look reasonable. Stopping would have cost 5 places at a track where passing is very hard: about 1.4 s a lap of pace is needed for a 20% chance per lap of passing. Piastri and Norris ahead were also staying out on equally old Mediums. No car within 5 s behind could undercut him. Singapore also has a high chance of neutralisation: about 80% of earlier races had a safety car, VSC or red flag, around 2 per race. Under the simulator's settings a stop under a safety car costs 60% of a green stop. The trade-off is that Verstappen had just boxed for fresh Hards 2.1 s ahead, so staying out gave him a chance to undercut Leclerc.",
+     "alternatives": [
+      {
+       "action": "Box for HARD this lap",
+       "plan": "Respond to Verstappen's stop on the only new set, then run the Hard 33 laps to the flag",
+       "note": "The simulator would not model this: 33 laps is past the supported stint length. It would also cost about 5 places under green."
+      }
+     ],
+     "expert_note": "None sent. The call was not flagged, and the abstention follows the simulator's stated stint-length and tyre-set rules. The pre-race sheet lists 4 used Soft sets with unknown wear. These were not modelled as options.",
+     "sources": [
+      "get_decision(2024, 18, LEC, 30)",
+      "simulate(2024, 18, LEC, 30)",
+      "circuit_card(2024, 18)",
+      "tyre_inventory via tyre-scout",
+      "race_timeline via rival-scout"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.25935379999999997,
+    "turns": 3,
+    "seconds": 58.7
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "Verstappen had just boxed for fresh Hards 2.1 s ahead, so staying out gave him a chance to undercut Leclerc.",
+       "problem": "Verstappen is ahead of Leclerc and has already stopped, so he is not undercutting Leclerc. The fact sheet places him 2.1 s ahead, rejoining in P2. An undercut is made by a car behind that stops first. The tool results do not support this claim."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.029799400000000004
+   }
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "schema": "pace_v5_blind_review/1",
+ "batch": "pace_v5_blind_2025_b1",
+ "exported_at": "2026-11-11T01:38:35.669Z",
+ "items": [
+  "B1-01",
+  "B1-02",
+  "B1-03",
+  "B1-04",
+  "B1-05",
+  "B1-06",
+  "B1-07",
+  "B1-08",
+  "B1-09",
+  "B1-10",
+  "B1-11"
+ ],
+ "answers": {
+  "B1-01": {
+   "verdict": "questionable",
+   "call": "PIT_MEDIUM",
+   "conf": "high",
+   "remember": "yes",
+   "notes": "check the lap number, this supposes to be lap 30 or lap 31, after RUS pit it is lap31 for him, so wrong lap number",
+   "saved_at": "2026-11-11T00:36:28.482Z",
+   "changed_after_reveal": true,
+   "first_verdict": "questionable",
+   "first_call": "STAY"
+  },
+  "B1-02": {
+   "verdict": "questionable",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "This is part of the judgement difficult to make, i would still say questionable but not an obvious mistake. it is easy to justify why aston martin want STR to box early to undercut, but box at lap20 and let the car to run 37 lap medium is hard. \n\nOkay I checked model answer, pit_hard might be correct at lap31, but we need strong evidence for this, it is hard to overtake on miami track, so we need data point to support if STR pit for another hard, he can overtake cars in front of him with same age tyres.",
+   "saved_at": "2026-11-11T00:44:26.807Z"
+  },
+  "B1-11": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "partly",
+   "notes": "check the lap number again. i think HAM pit lap28 in this race.",
+   "saved_at": "2026-11-11T00:54:54.195Z"
+  },
+  "B1-03": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "let's check again if pit hard is better than considering pit medium on lap32 has benefit of a VSC. of course we cannot foresee a VSC but 19lap medium, and 28 lap remaining hard, is this optimal? original plan 21 lap medium and 26lap medium or hard sounds more reasonable. check why simulator suggest pit hard now.",
+   "saved_at": "2026-11-11T01:05:46.153Z"
+  },
+  "B1-05": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "12 laps medium why pit so early? so check why model and the simulator makes this wrong prediction.",
+   "saved_at": "2026-11-11T01:13:07.093Z"
+  },
+  "B1-10": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "partly",
+   "notes": "",
+   "saved_at": "2026-11-11T01:15:48.148Z"
+  },
+  "B1-04": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "check the call, the team might call box for medium. confirm this.",
+   "saved_at": "2026-11-11T01:21:37.829Z"
+  },
+  "B1-06": {
+   "verdict": "questionable",
+   "call": "PIT_HARD",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "this is more like a team issue. LEC and HAM is hard to distinguish who is number1 driver, so it is hard to pit HAM early.",
+   "saved_at": "2026-11-11T01:23:55.351Z"
+  },
+  "B1-07": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "pit hard either lap 21 or lap22 not much difference. also pit medium is better than hard tyre. We need to see if the multi-agent can find out which tyre is better during the race.",
+   "saved_at": "2026-11-11T01:28:48.208Z"
+  },
+  "B1-08": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "model issue. ANT call is box for hard at lap18. Check this.",
+   "saved_at": "2026-11-11T01:33:17.627Z",
+   "changed_after_reveal": true,
+   "first_verdict": "defensible",
+   "first_call": "PIT_HARD"
+  },
+  "B1-09": {
+   "verdict": "defensible",
+   "call": "PIT_SOFT",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "piastri decided to extend the lap longer, but i agree the team should let him pit earlier to lap 36.",
+   "saved_at": "2026-11-11T01:37:29.554Z",
+   "changed_after_reveal": true,
+   "first_verdict": "defensible",
+   "first_call": "STAY"
+  }
+ }
+}

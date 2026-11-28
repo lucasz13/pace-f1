@@ -1,0 +1,102 @@
+{
+ "points": 1283,
+ "luck_events": {
+  "none": 1091,
+  "good": 159,
+  "bad": 33
+ },
+ "graders": {
+  "outcome": {
+   "n": 1283,
+   "flag_rate": 0.3266,
+   "flags": 419,
+   "flag_rate_bad_luck": 0.2727,
+   "flag_rate_no_event": 0.341,
+   "flag_rate_good_luck": 0.239,
+   "luck_gap": -0.0161,
+   "luck_auc": 0.519,
+   "expert_cases": 9,
+   "false_alarms_on_defensible": "2/8",
+   "flags_on_questionable": "0/1"
+  },
+  "typical-team": {
+   "n": 1274,
+   "flag_rate": 0.2057,
+   "flags": 262,
+   "flag_rate_bad_luck": 0.0345,
+   "flag_rate_no_event": 0.2274,
+   "flag_rate_good_luck": 0.0881,
+   "luck_gap": 0.1413,
+   "luck_auc": 0.717,
+   "expert_cases": 7,
+   "false_alarms_on_defensible": "3/6",
+   "flags_on_questionable": "0/1"
+  },
+  "point-sim": {
+   "n": 1283,
+   "flag_rate": 0.0062,
+   "flags": 8,
+   "flag_rate_bad_luck": 0.0,
+   "flag_rate_no_event": 0.0055,
+   "flag_rate_good_luck": 0.0126,
+   "luck_gap": -0.0062,
+   "luck_auc": 0.46,
+   "expert_cases": 9,
+   "false_alarms_on_defensible": "0/8",
+   "flags_on_questionable": "0/1"
+  },
+  "hindsight-sim": {
+   "n": 288,
+   "flag_rate": 0.0139,
+   "flags": 4,
+   "flag_rate_bad_luck": 0.0,
+   "flag_rate_no_event": 0.0165,
+   "flag_rate_good_luck": 0.0,
+   "luck_gap": 0.0077,
+   "luck_auc": 0.397,
+   "expert_cases": 4,
+   "false_alarms_on_defensible": "0/3",
+   "flags_on_questionable": "0/1"
+  },
+  "robust-loss": {
+   "n": 1283,
+   "flag_rate": 0.0008,
+   "flags": 1,
+   "flag_rate_bad_luck": 0.0,
+   "flag_rate_no_event": 0.0,
+   "flag_rate_good_luck": 0.0063,
+   "luck_gap": -0.0031,
+   "luck_auc": 0.466,
+   "expert_cases": 9,
+   "false_alarms_on_defensible": "0/8",
+   "flags_on_questionable": "0/1"
+  },
+  "single-e": {
+   "n": 1283,
+   "flag_rate": 0.0,
+   "flags": 0,
+   "flag_rate_bad_luck": 0.0,
+   "flag_rate_no_event": 0.0,
+   "flag_rate_good_luck": 0.0,
+   "luck_gap": 0.0,
+   "luck_auc": 0.512,
+   "expert_cases": 9,
+   "false_alarms_on_defensible": "0/8",
+   "flags_on_questionable": "0/1"
+  },
+  "pace": {
+   "n": 1283,
+   "flag_rate": 0.0016,
+   "flags": 2,
+   "flag_rate_bad_luck": 0.0,
+   "flag_rate_no_event": 0.0009,
+   "flag_rate_good_luck": 0.0063,
+   "luck_gap": -0.0031,
+   "luck_auc": 0.466,
+   "expert_cases": 9,
+   "false_alarms_on_defensible": "0/8",
+   "flags_on_questionable": "0/1"
+  }
+ },
+ "review_version": "sets_d109"
+}

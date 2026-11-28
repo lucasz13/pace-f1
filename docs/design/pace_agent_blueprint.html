@@ -1,0 +1,707 @@
+<title>PACE Agent Blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with figures allowed wider; tyre-compound colours mark status. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --sunk: #eaeef2;
+  --ink: #14181d;
+  --muted: #56606b;
+  --line: #d5dbe1;
+  --accent: #1b5ea6;
+  --accent-tint: #e3edf8;
+  --soft: #d22a3c;      /* tyre red: the judge */
+  --medium: #c99200;    /* tyre yellow: in progress */
+  --inter: #23894a;     /* tyre green: ready / done */
+  --hard: #7d8790;      /* tyre white/grey: planned */
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a;
+  --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --surface: #1a1e23; --sunk: #22272d; --ink: #e8ecf0; --muted: #a3adb8;
+    --line: #313840; --accent: #79aef0; --accent-tint: #1c2b3d; --soft: #ef5b69;
+    --medium: #e3b23c; --inter: #4cbb75; --hard: #9aa4ad;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111418; --surface: #1a1e23; --sunk: #22272d; --ink: #e8ecf0; --muted: #a3adb8;
+  --line: #313840; --accent: #79aef0; --accent-tint: #1c2b3d; --soft: #ef5b69;
+  --medium: #e3b23c; --inter: #4cbb75; --hard: #9aa4ad;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.wrap { max-width: 980px; margin: 0 auto; }
+.col { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 700; letter-spacing: .01em; }
+h2 { font-size: 2rem; font-weight: 600; margin-bottom: .5rem; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 500 .78rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+header.top { padding-block: 48px 24px; display: grid; gap: 14px; }
+.lede { font-size: 1.15rem; color: var(--ink); max-width: 60ch; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 8px 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+nav.toc a { font: 500 .85rem/1 var(--f-mono); color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 6px; }
+nav.toc a:hover { color: var(--ink); background: var(--sunk); }
+section { padding-block: 44px 8px; display: grid; gap: 16px; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
+.rule b { display: block; font-family: var(--f-display); font-size: 1.25rem; font-weight: 600; margin-bottom: 4px; }
+.rule p { margin: 0; color: var(--muted); font-size: .95rem; }
+figure { margin: 8px 0 0; }
+figcaption { font-size: .88rem; color: var(--muted); margin-top: 8px; max-width: 75ch; }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.scroll svg { display: block; width: 100%; height: auto; }
+.fig-arch { min-width: 760px; }
+.fig-time { min-width: 720px; }
+svg text { font-family: var(--f-body); fill: var(--ink); }
+svg .t-title { font-family: var(--f-display); font-weight: 600; font-size: 21px; }
+svg .t-small { font-size: 13px; fill: var(--muted); }
+svg .t-body { font-size: 14px; }
+svg .t-mono { font-family: var(--f-mono); font-size: 12px; fill: var(--muted); }
+svg .t-red { font-size: 13px; fill: var(--soft); font-weight: 600; }
+svg .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+svg .box-sunk { fill: var(--sunk); stroke: var(--line); stroke-width: 1.2; }
+svg .box-master { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 2.5; }
+svg .box-judge { fill: var(--surface); stroke: var(--soft); stroke-width: 2.2; }
+svg .wire { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+svg .wire-red { stroke: var(--soft); stroke-width: 1.8; fill: none; }
+svg .wire-dash { stroke: var(--muted); stroke-width: 1.4; fill: none; stroke-dasharray: 5 5; }
+svg .arrowhead { fill: var(--muted); }
+svg .arrowhead-red { fill: var(--soft); }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.part { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.part .like { font: 500 .78rem/1.3 var(--f-mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.part p { margin: 0; font-size: .95rem; }
+.part.master { border-color: var(--accent); border-width: 2px; }
+.part.judge { border-color: var(--soft); border-width: 2px; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.steps li.lock { border-color: var(--soft); border-width: 2px; }
+.steps .num { font: 700 2rem/1 var(--f-display); color: var(--accent); }
+.steps li.lock .num { color: var(--soft); }
+.steps h3 { font-size: 1.25rem; }
+.steps p { margin: 0; font-size: .95rem; }
+.who { justify-self: start; font: 500 .74rem/1 var(--f-mono); letter-spacing: .05em; text-transform: uppercase; padding: 5px 8px; border-radius: 4px; background: var(--sunk); color: var(--muted); }
+.loop { display: flex; gap: 10px; align-items: center; background: var(--accent-tint); border-radius: 8px; padding: 12px 16px; font-size: .95rem; }
+.loop svg { flex: none; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 .78rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+td.num, th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.tablewrap table { min-width: 560px; }
+.grade { font: 600 .82rem/1 var(--f-mono); padding: 4px 7px; border-radius: 4px; background: var(--sunk); white-space: nowrap; }
+.agree { color: var(--inter); font-weight: 600; }
+.example { display: grid; gap: 12px; }
+.ex-row { display: grid; grid-template-columns: 140px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.ex-row > div { min-width: 0; }
+.ex-row .tag { font: 500 .78rem/1.3 var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 3px; }
+.ex-row p { margin: 0 0 .5rem; } .ex-row p:last-child { margin: 0; }
+@media (max-width: 560px) { .ex-row { grid-template-columns: 1fr; gap: 4px; } }
+.statebox { font: 13px/1.55 var(--f-mono); background: var(--sunk); border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+.chart-card h3 { font-size: 1.2rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: .9rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+.chart-scroll { overflow-x: auto; }
+.chart-scroll svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.chart text { font-family: var(--f-body); font-size: 12px; fill: var(--muted); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { stroke: var(--muted); stroke-width: 1; }
+.chart .label { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.chart .xhair { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: 12px/1.5 var(--f-mono); color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.12); white-space: nowrap; }
+.chart-wrap { position: relative; }
+details { font-size: .92rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.counts { display: flex; flex-wrap: wrap; gap: 10px; }
+.count { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; display: grid; gap: 2px; min-width: 130px; }
+.count b { font: 700 2.2rem/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.count span { font-size: .85rem; color: var(--muted); }
+.families { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.family { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.family h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.family h3 small { font: 500 .8rem/1 var(--f-mono); color: var(--muted); }
+.family > p { margin: 0; font-size: .9rem; color: var(--muted); }
+.skill { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.skill b { font-weight: 600; font-size: .98rem; }
+.skill p { grid-column: 1 / -1; margin: 0; font-size: .9rem; color: var(--muted); }
+.chip { font: 500 .72rem/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; padding: 5px 7px 5px 18px; border-radius: 4px; border: 1px solid var(--line); position: relative; align-self: start; white-space: nowrap; display: inline-block; }
+.chip::before { content: ""; position: absolute; left: 6px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; }
+.chip.ready::before { background: var(--inter); }
+.chip.progress::before { background: var(--medium); }
+.chip.planned::before { background: transparent; border: 1.5px solid var(--hard); width: 7px; height: 7px; }
+.chip.out::before { background: var(--hard); }
+.keyrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .88rem; color: var(--muted); }
+.callout { border-left: 3px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 8px 8px 0; }
+.callout p:last-child { margin: 0; }
+ul.plain { margin: 0 0 1rem; padding-left: 1.2rem; } ul.plain li { margin-bottom: .35rem; }
+.twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.panel p { margin: 0; font-size: .95rem; }
+.tracklist { display: flex; flex-wrap: wrap; gap: 6px; }
+.tracklist span { font: 500 .8rem/1 var(--f-mono); padding: 6px 8px; border-radius: 4px; background: var(--sunk); }
+.tracklist span.on { background: var(--accent-tint); color: var(--accent); }
+.layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.layer { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.layer .n { font: 700 1.6rem/1 var(--f-display); color: var(--accent); }
+.layer p { margin: 0; font-size: .95rem; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); display: grid; gap: 6px; }
+@media (prefers-reduced-motion: no-preference) { nav.toc a { transition: background .15s; } }
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">PACE-F1 · design v5 · Zelong Liu · 2 Nov 2026</div>
+  <h1>PACE Agent Blueprint</h1>
+  <p class="lede">An open harness for in-race strategy: it judges real teams' calls well, shows each decision clearly, and lets professionals add their own skills. This page covers what we deliver, how it is built, how a team adds a skill pack, the risks, and the release.</p>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#idea">The idea</a><a href="#deliver">What we deliver</a><a href="#parts">The parts</a><a href="#workflow">Workflow</a><a href="#simulator">Simulator rules</a><a href="#example">A real case</a><a href="#skills">Skills</a><a href="#packs">Add skills</a><a href="#explorer">Explorer</a><a href="#seasons">By season</a><a href="#compare">Comparison</a><a href="#risks">Risks</a><a href="#release">Release</a><a href="#you">Your role</a>
+</nav>
+
+<section id="idea">
+  <div class="col">
+    <h2>The idea in one minute</h2>
+    <p>During a race, a team makes many quick calls: stay out or pit, which tyre, react to a safety car or not. After the race, our agent goes through those calls and says which were fine, which were another fair strategy, and which were real mistakes. Every verdict comes with the evidence behind it.</p>
+    <p>It works like a strategy team with one lead. The lead sees everything, sends helpers on errands, and explains the result. A race simulator does the judging, and its grade is locked before anyone reads about how the race ended. A human expert only looks at the cases that really need a human.</p>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>The simulator grades</b><p>The grade comes from the simulator's evidence and is locked before any research. A bigger estimated loss alone is never called a mistake.</p></div>
+    <div class="rule"><b>One lead explains</b><p>A single master agent sees all the information, writes the explanation, and can send a case to you. It cannot change the grade.</p></div>
+    <div class="rule"><b>Experts check what matters</b><p>You review flags, cases the agent sends to you, and disagreements with race reports, about 15 to 20 per season.</p></div>
+  </div>
+</section>
+
+<section id="deliver">
+  <div class="col">
+    <h2>What we deliver</h2>
+    <p>The goal is an arXiv preprint plus an open GitHub and Hugging Face release by 30 November. What we release is a harness for in-race strategy, not just a list of verdicts. It has to do three things.</p>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>Judge calls well</b><p>The simulator grades every call from what the pit wall knew, and locks the grade. We show how good it is: the simulator's calibration, agreement with your blind labels, and the agent eval on 32 cases.</p></div>
+    <div class="rule"><b>Show each decision</b><p>A decision explorer: every call of a race on one lap chart, coloured by grade. One click shows the race state, the options with their expected points, the evidence and the agent's card.</p></div>
+    <div class="rule"><b>Grow with experts</b><p>A team or analyst adds know-how as a skill pack beside the core. It is accepted by evidence: a rules check, then a comparison with the core agent on the same cases.</p></div>
+  </div>
+  <p class="col" style="margin:0;color:var(--muted);font-size:.95rem">This release reviews calls after the race. The same tools already refuse anything from after the decision, so a live mode during a race stays open as a later extension.</p>
+</section>
+
+<section id="parts">
+  <div class="col">
+    <h2>The parts</h2>
+    <p>There are five kinds of parts plus the locked grade. Arrows show who asks whom. The red path is the grade, which nothing else can change.</p>
+  </div>
+  <figure>
+    <div class="scroll">
+      <svg class="fig-arch" viewBox="0 0 960 620" role="img" aria-labelledby="arch-title arch-desc">
+        <title id="arch-title">How the parts of the agent connect</title>
+        <desc id="arch-desc">The user asks the master agent. The master loads skills, sends tasks to two helpers (research and checker), and asks the tools. The simulator sets a locked grade that the master explains but cannot change. The tools read the data library.</desc>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+          <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead-red" d="M0,0 L10,5 L0,10 z"/></marker>
+        </defs>
+        <rect class="box" x="355" y="10" width="250" height="58" rx="8"/>
+        <text class="t-body" x="480" y="34" text-anchor="middle" font-weight="600">You, a team, or a fan</text>
+        <text class="t-small" x="480" y="54" text-anchor="middle">“Review Singapore 2024”</text>
+        <path class="wire" d="M480 68 L480 104" marker-end="url(#ah)"/>
+        <rect class="box-master" x="330" y="108" width="300" height="128" rx="10"/>
+        <text class="t-title" x="480" y="140" text-anchor="middle">Master agent</text>
+        <text class="t-body" x="480" y="166" text-anchor="middle">Sees everything about the call</text>
+        <text class="t-body" x="480" y="188" text-anchor="middle">Plans and hands out tasks</text>
+        <text class="t-body" x="480" y="210" text-anchor="middle">Explains the grade, or sends it to you</text>
+        <rect class="box" x="20" y="96" width="250" height="186" rx="10"/>
+        <text class="t-title" x="40" y="126">Skills</text>
+        <text class="t-small" x="40" y="146">playbooks, loaded when needed</text>
+        <text class="t-body" x="40" y="172">· Review a pit call</text>
+        <text class="t-body" x="40" y="194">· Tyre offset and undercut</text>
+        <text class="t-body" x="40" y="216">· Safety car and VSC</text>
+        <text class="t-body" x="40" y="238">· Hidden-information check</text>
+        <text class="t-body" x="40" y="260">· …23 in total (see below)</text>
+        <path class="wire-dash" d="M326 172 L274 172" marker-end="url(#ah)"/>
+        <text class="t-small" x="300" y="164" text-anchor="middle">loads</text>
+        <rect class="box" x="690" y="96" width="250" height="186" rx="10"/>
+        <text class="t-title" x="710" y="126">Helpers</text>
+        <text class="t-small" x="710" y="146">sub-agents, one job each</text>
+        <rect class="box-sunk" x="706" y="158" width="218" height="52" rx="6"/>
+        <text class="t-body" x="716" y="179" font-weight="600">Research</text>
+        <text class="t-small" x="716" y="198">reads race reports, after the grade</text>
+        <rect class="box-sunk" x="706" y="218" width="218" height="52" rx="6"/>
+        <text class="t-body" x="716" y="239" font-weight="600">Checker</text>
+        <text class="t-small" x="716" y="258">a different model, works alone</text>
+        <path class="wire" d="M634 160 L686 160" marker-end="url(#ah)"/>
+        <text class="t-small" x="660" y="152" text-anchor="middle">task</text>
+        <path class="wire" d="M686 206 L634 206" marker-end="url(#ah)"/>
+        <text class="t-small" x="660" y="224" text-anchor="middle">report</text>
+        <path class="wire" d="M505 236 L505 312" marker-end="url(#ah)"/>
+        <path class="wire" d="M555 312 L555 236" marker-end="url(#ah)"/>
+        <text class="t-small" x="530" y="270" text-anchor="middle">asks</text>
+        <text class="t-small" x="563" y="290">answers</text>
+        <rect class="box-judge" x="340" y="250" width="132" height="46" rx="6"/>
+        <text class="t-red" x="406" y="270" text-anchor="middle">Grade, locked</text>
+        <text class="t-small" x="406" y="287" text-anchor="middle">before research</text>
+        <path class="wire-red" d="M265 360 C 265 300, 300 273, 336 273" marker-end="url(#ahr)"/>
+        <path class="wire-red" d="M420 250 L 420 240" marker-end="url(#ahr)"/>
+        <rect class="box" x="150" y="316" width="660" height="140" rx="10"/>
+        <text class="t-title" x="580" y="346">Tools</text>
+        <text class="t-small" x="636" y="346">same input, same answer</text>
+        <rect class="box-judge" x="170" y="360" width="190" height="80" rx="6"/>
+        <text class="t-body" x="182" y="384" font-weight="600">Race simulator</text>
+        <text class="t-small" x="182" y="404">the judge: plays the race</text>
+        <text class="t-small" x="182" y="422">thousands of times</text>
+        <rect class="box-sunk" x="372" y="360" width="134" height="36" rx="6"/><text class="t-small" x="439" y="383" text-anchor="middle">Race state at a lap</text>
+        <rect class="box-sunk" x="514" y="360" width="134" height="36" rx="6"/><text class="t-small" x="581" y="383" text-anchor="middle">Tyre sets left</text>
+        <rect class="box-sunk" x="656" y="360" width="134" height="36" rx="6"/><text class="t-small" x="723" y="383" text-anchor="middle">Circuit card</text>
+        <rect class="box-sunk" x="372" y="404" width="134" height="36" rx="6"/><text class="t-small" x="439" y="427" text-anchor="middle">Past cases</text>
+        <rect class="box-sunk" x="514" y="404" width="134" height="36" rx="6"/><text class="t-small" x="581" y="427" text-anchor="middle">Race timeline</text>
+        <rect class="box-sunk" x="656" y="404" width="134" height="36" rx="6"/><text class="t-small" x="723" y="427" text-anchor="middle">Result (after grade)</text>
+        <path class="wire" d="M480 456 L480 502" marker-end="url(#ah)"/>
+        <text class="t-small" x="490" y="484">reads, never past the cut-off date</text>
+        <rect class="box" x="150" y="506" width="660" height="104" rx="10"/>
+        <text class="t-title" x="170" y="536">Library</text>
+        <text class="t-small" x="244" y="536">the data</text>
+        <rect class="box-sunk" x="170" y="548" width="200" height="48" rx="6"/>
+        <text class="t-body" x="182" y="568" font-weight="600">Season packs</text>
+        <text class="t-small" x="182" y="586">what was known before</text>
+        <rect class="box-sunk" x="380" y="548" width="200" height="48" rx="6"/>
+        <text class="t-body" x="392" y="568" font-weight="600">Decision cases</text>
+        <text class="t-small" x="392" y="586">every call, with labels</text>
+        <rect class="box-sunk" x="590" y="548" width="200" height="48" rx="6"/>
+        <text class="t-body" x="602" y="568" font-weight="600">Test set</text>
+        <text class="t-small" x="602" y="586">the cases you checked</text>
+      </svg>
+    </div>
+    <figcaption>Figure 1. The simulator (red) sets the grade and locks it. The master agent sits in the middle: it loads skills, sends helpers on single tasks, and explains the locked grade. Research and the race result only become available after the grade is locked.</figcaption>
+  </figure>
+  <div class="parts">
+    <div class="part judge"><span class="like">Like the stewards' timing data</span><h3>Race simulator and the locked grade</h3><p>Replays the rest of the race thousands of times for each option. From that evidence it sets the grade, which is saved and locked before research or the race result can be seen.</p></div>
+    <div class="part master"><span class="like">Like the head strategist</span><h3>Master agent</h3><p>Receives everything about a call, plans the work, hands out tasks and writes the explanation. If it thinks the simulator missed something, it sends the case to you with a written reason. It never changes the grade itself.</p></div>
+    <div class="part"><span class="like">Like instruments on the pit wall</span><h3>Tools</h3><p>Fixed programs that return facts and numbers: the race state at a lap, tyre sets left, the circuit card, past cases, the race timeline. Every tool refuses to show anything from after the moment being judged.</p></div>
+    <div class="part"><span class="like">Like playbooks</span><h3>Skills</h3><p>Written know-how the master opens only when it needs it, for example how to judge a tyre offset at a track where passing is hard. Adding a skill teaches the agent something new without changing the rest.</p></div>
+    <div class="part"><span class="like">Like a runner sent on an errand</span><h3>Helpers</h3><p>Research reads race reports, team quotes and radio after the grade is locked. The checker reviews the card on its own and runs on a different model (Claude Sonnet, while the master runs on Claude Opus), so its mistakes are not the same as the master's.</p></div>
+    <div class="part"><span class="like">Like the team's archive</span><h3>Library</h3><p>All the data, organised by season so nothing from the future leaks in: what was known before each season, every decision case with its labels, and the cases you checked.</p></div>
+    <div class="part"><span class="like">Like a guest engineer's notes</span><h3>Skill packs</h3><p>Playbooks a team adds next to the core ones, in their own folder. They load beside the core skills, never change them, and are switched on only after they pass the comparison with the core agent.</p></div>
+    <div class="part"><span class="like">Like the race replay screen</span><h3>Decision explorer</h3><p>Static web pages built from the locked grades and the cards. The same pages are the Hugging Face demo, so anyone can open a race and click through its calls.</p></div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="col">
+    <h2>The workflow</h2>
+    <p>Reviewing one race takes seven steps, always in this order. Consecutive laps of the same choice (staying out on laps 20, 21 and 22) count as one decision, so one call is never flagged three times.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="num">1</span><h3>Screen every call</h3><p>The simulator looks at every lap where the car could have pitted, about 120 to 200 per race, grouped into decisions. Most are clearly fine and stop here.</p><span class="who">Simulator</span></li>
+    <li class="lock"><span class="num">2</span><h3>Grade and lock</h3><p>For the calls that might matter, the simulator runs all its model versions and sets the grade. The grade is saved with a fingerprint so any later change is visible.</p><span class="who">Simulator</span></li>
+    <li><span class="num">3</span><h3>Study each candidate</h3><p>The master reads the race state, the options, the circuit card and similar past cases, and opens the right playbook.</p><span class="who">Master</span></li>
+    <li><span class="num">4</span><h3>Send out research</h3><p>For flagged and contested calls, research helpers read race reports, team quotes and radio, one case each, all at the same time. They also look for things the simulator cannot see, such as damage.</p><span class="who">Helpers</span></li>
+    <li><span class="num">5</span><h3>Write the card</h3><p>The master writes one card per call: the locked grade, why, the other options, and the race context. It may add a "needs expert" note with a reason.</p><span class="who">Master</span></li>
+    <li><span class="num">6</span><h3>Double-check</h3><p>The checker compares every fact on the card with the timing data and the simulator's numbers. It approves the card or sends it back once.</p><span class="who">Checker</span></li>
+    <li><span class="num">7</span><h3>Expert review</h3><p>Flags, cards with a "needs expert" note, disagreements with the reports, and a few random cases go to you. If you change a grade, both grades are kept.</p><span class="who">You</span></li>
+  </ol>
+  <div class="loop">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M22 9a9 9 0 1 0 1.5 8" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><path d="M23.5 3.5 L22.5 9.5 L16.8 7.6" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>The agent learns in three ways, without retraining any AI model. <b>Skills:</b> new or better playbooks, accepted by the comparison. <b>Labels:</b> your answers and grade changes grow the test set. <b>Models:</b> the simulator is refitted each season, and a simulator fix you trigger becomes a recorded decision and a rerun.</span>
+  </div>
+  <div class="col"><h3 style="margin-top:12px">What the grades mean</h3></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Grade</th><th>Meaning</th><th>Needs clear evidence?</th></tr></thead>
+      <tbody>
+        <tr><td><span class="grade">best</span></td><td>The team made the same call the simulator would make.</td><td>No</td></tr>
+        <tr><td><span class="grade">fine</span></td><td>Another option is slightly better on paper, by less than half a point.</td><td>No</td></tr>
+        <tr><td><span class="grade">alternative</span></td><td>The simulator prefers another option, but there is no clear evidence the team's call was worse. Usually just a different strategy.</td><td>No</td></tr>
+        <tr><td><span class="grade">mistake</span></td><td>Clearly worse, with evidence across all model versions.</td><td>Yes</td></tr>
+        <tr><td><span class="grade">blunder</span></td><td>Clearly worse by 2 or more championship points.</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="simulator">
+  <div class="col">
+    <h2>Simulator rules that changed after your review</h2>
+    <p>Your batch 2 answers pointed at three gaps. Each one is now a rule in the simulator, learned only from seasons before the race being judged.</p>
+  </div>
+  <div class="twocol">
+    <div class="panel"><h3>Passing needs a track-specific margin</h3><p>Real passing has a threshold: at Monaco or Singapore a slightly faster car stays stuck. The simulator now learns that threshold per circuit from about 39,000 real close-following cases. See the chart below.</p><span class="chip ready">Done</span></div>
+    <div class="panel"><h3>The reviewed car takes a safety-car stop</h3><p>Before, a car that stayed out still pitted on its planned lap even if a safety car came first. Now, like any pit wall, it brings its stop forward when a safety car comes and the stop was due within 8 laps.</p><span class="chip ready">Done</span></div>
+    <div class="panel"><h3>Safety-car chance depends on the track</h3><p>Before, every track had the same chance. Now each circuit has its own, pulled toward the average when there is little history. Compared with an average track: Singapore 1.7×, Baku 1.3×, Monza 0.9×, Miami 0.9×, Hungary 0.4×.</p><span class="chip ready">Done</span></div>
+    <div class="panel"><h3>Rivals can cover an undercut</h3><p>One model version makes rivals react three times as often to a nearby stop. A verdict must also hold when rivals cover hard, so an undercut is not judged against rivals who never respond.</p><span class="chip ready">Done</span></div>
+    <div class="panel"><h3>Safety cars last as long as they usually do</h3><p>Each run draws how long a safety car still lasts from earlier seasons, given how long it has been out: typically 4 to 5 laps (median 512 s). The real end is never used.</p><span class="chip ready">Done</span></div>
+    <div class="panel"><h3>Tyres stay within what the data supports</h3><p>From your recheck: an option can no longer run a tyre far past the longest stint seen, unless the team's own plan ran it that long. Ocon's 34-lap soft at Singapore is gone. When early laps cannot tell the compounds apart, last season's wear gap is used.</p><span class="chip progress">Rerun running</span></div>
+    <div class="panel"><h3>Random VSC only where it matters</h3><p>A surprise VSC is simulated only at circuits whose past safety-car plus VSC rate is above the field average, or once rain has been recorded in the race. Elsewhere a VSC appears only when one is actually declared.</p>
+      <div class="tracklist" aria-label="Circuits with random VSC, from 2018 to 2023 data">
+        <span class="on">Melbourne</span><span class="on">Jeddah</span><span class="on">Singapore</span><span class="on">Zandvoort</span><span class="on">Interlagos</span><span class="on">Imola</span><span class="on">Mexico City</span><span class="on">Baku</span><span class="on">Bahrain</span><span class="on">Montreal</span><span class="on">Monza</span>
+      </div>
+      <span class="chip ready">Done</span></div>
+  </div>
+  <div class="col"><h3 style="margin-top:12px">What the changes did to your batch 2 cases</h3></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Case</th><th>Team call</th><th>Your verdict</th><th>Simulator before</th><th>Simulator now</th></tr></thead>
+      <tbody>
+        <tr><td>Sainz, Miami, lap 23</td><td>Stay out</td><td>Defensible</td><td>Pit, hard</td><td class="agree">Stay out</td></tr>
+        <tr><td>Norris, Baku, lap 36</td><td>Stay out</td><td>Defensible</td><td>Pit, medium</td><td class="agree">Stay out</td></tr>
+        <tr><td>Norris, Miami, lap 23</td><td>Stay out</td><td>Defensible</td><td>Pit, hard</td><td class="agree">Stay out</td></tr>
+        <tr><td>Leclerc, Singapore, lap 30</td><td>Stay out</td><td>Questionable</td><td>Pit, hard (by 1.5 points)</td><td>Pit, hard (by 0.9 points, no evidence)</td></tr>
+        <tr><td>Leclerc, Spa, lap 25</td><td>Pit, hard</td><td>Defensible</td><td>Stay out</td><td>Stay out (rival threat not yet modelled)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.88rem;color:var(--muted);margin:0">Quick screen of 31 October with 32 selection and 64 scoring worlds per case. Both seasons are being rerun with every rule on this page; the final grades come from that rerun.</p>
+
+  <div class="chart-card">
+    <h3>How much faster must a car be to pass?</h3>
+    <p style="margin:0;color:var(--muted);font-size:.92rem">Chance of passing on one lap from 1 s behind, by how much faster the following car is. Measured from 31,286 real close-following cases, 2018 to 2023.</p>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--s1)"></i>Austin (easy)</span>
+      <span><i style="background:var(--s2)"></i>Singapore (hard)</span>
+      <span><i style="background:var(--s3)"></i>Monaco (hardest)</span>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-scroll">
+        <svg class="chart" id="passchart" viewBox="0 0 640 320" role="img" aria-label="Line chart: per-lap pass chance against pace advantage for Austin, Singapore and Monaco. At 1.5 s faster: Austin 50%, Singapore 22%, Monaco 7%."></svg>
+      </div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <details>
+      <summary>Show as a table</summary>
+      <div class="tablewrap" style="margin-top:8px">
+        <table>
+          <thead><tr><th>Pace advantage</th><th class="num">Austin</th><th class="num">Singapore</th><th class="num">Monaco</th></tr></thead>
+          <tbody id="passtable"></tbody>
+        </table>
+      </div>
+    </details>
+    <p style="margin:0;font-size:.9rem">To get a 20% chance per lap, a car needs about <b>0.9 s</b> of pace at Austin, <b>1.4 s</b> at Singapore and <b>2.1 s or more</b> at Monaco. On 2024 races the new model predicts passing much better than the old one, and replays of the real strategies match the real finishing order a little more closely.</p>
+  </div>
+</section>
+
+<section id="example">
+  <div class="col">
+    <h2>A real case: Leclerc, Singapore 2024, lap 30</h2>
+    <p>This case is from your batch 2 review and your recheck. Here is how each step of the design handles it.</p>
+  </div>
+  <div class="statebox">Lap 30 of 62 · Leclerc P4 · 19.0 s behind Piastri, 7.0 s ahead of Russell
+Mediums, 29 laps old, no stop yet · one new hard set left
+Russell (P5) is on hards, 2 laps old · Verstappen is in the pit lane, rejoining 2.1 s ahead
+A green-flag stop costs about 27 s and drops Leclerc 5 places · Team call: stay out</div>
+  <div class="example">
+    <div class="ex-row"><div class="tag">1 · Screen</div><div><p>The simulator still prefers pitting for hards this lap, so the call goes forward.</p></div></div>
+    <div class="ex-row"><div class="tag">2 · Grade, lock</div><div><p>Across all model versions, pitting looks slightly better, but the loss of staying out is under half a point. Grade: <span class="grade">fine</span>, locked.</p></div></div>
+    <div class="ex-row"><div class="tag">3 · Study</div><div><p>The circuit card says Singapore needs about 1.4 s of pace to pass and has a high safety-car rate. The master opens the <i>tyre offset</i> and <i>safety car</i> playbooks.</p></div></div>
+    <div class="ex-row"><div class="tag">4 · Research</div><div><p>Ferrari pitted on lap 36 for hards. No safety car came all race. Leclerc finished P5, 1.4 s behind Russell. No damage or other hidden problem reported.</p></div></div>
+    <div class="ex-row"><div class="tag">5 · Card</div><div><p>Staying out was a fine call: the simulator would have boxed for hards, but the gap is small, and staying out kept clean air at a track where passing is hard and safety cars are common. No expert note needed.</p></div></div>
+    <div class="ex-row"><div class="tag">6 · Check</div><div><p>The checker confirms the pit lap, tyre and gaps against the timing data, and that the text matches the locked grade.</p></div></div>
+    <div class="ex-row"><div class="tag">7 · You</div><div><p>You first judged it questionable on a fact sheet that showed Verstappen still on old tyres. On the corrected sheet you judged it defensible: "if we pit now we are behind ham, rus, and have no chance to pass them".</p></div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="col">
+    <h2>Skills we can build</h2>
+    <p>A skill is a playbook: written know-how plus the tools it uses. We count 23 useful skills in four families. "Engine ready" means the data and models behind the skill already work; the playbook itself still needs writing.</p>
+  </div>
+  <div class="counts">
+    <div class="count"><b>23</b><span>skills in total</span></div>
+    <div class="count"><b>14</b><span>engine ready</span></div>
+    <div class="count"><b>5</b><span>in progress</span></div>
+    <div class="count"><b>4</b><span>planned</span></div>
+  </div>
+  <div class="keyrow"><span class="chip ready">Engine ready</span><span class="chip progress">In progress</span><span class="chip planned">Planned</span></div>
+  <div class="families">
+    <div class="family">
+      <h3>Race strategy <small>11 skills</small></h3>
+      <p>Judging the calls themselves.</p>
+      <div class="skill"><b>Review a pit call</b><span class="chip ready">Ready</span><p>Stay out or pit this lap, step by step.</p></div>
+      <div class="skill"><b>Tyre choice</b><span class="chip ready">Ready</span><p>Which compound, given the sets left and the race distance.</p></div>
+      <div class="skill"><b>Tyre offset</b><span class="chip ready">Ready</span><p>Run longer for fresher tyres later, using each track's passing threshold.</p></div>
+      <div class="skill"><b>Yellow-flag risk</b><span class="chip ready">Ready</span><p>How likely a yellow turns into a VSC or safety car.</p></div>
+      <div class="skill"><b>Safety car and VSC</b><span class="chip ready">Ready</span><p>Per-track safety-car chance, the stop under it, and random VSCs at high-neutralisation tracks or after rain.</p></div>
+      <div class="skill"><b>Undercut and overcut</b><span class="chip ready">Ready</span><p>Gaining or losing a place through the timing of the stops.</p></div>
+      <div class="skill"><b>Two cars, one team</b><span class="chip progress">In progress</span><p>Double stacks and splitting strategies between teammates.</p></div>
+      <div class="skill"><b>Penalties at a stop</b><span class="chip progress">In progress</span><p>Serving a 5 or 10 second penalty during a pit stop.</p></div>
+      <div class="skill"><b>Rival threats</b><span class="chip ready">Ready</span><p>Who behind could undercut us, and a "rival covers" check on every verdict.</p></div>
+      <div class="skill"><b>Traffic after the stop</b><span class="chip ready">Example pack</span><p>Which cars the driver rejoins behind, and whether he can pass them. Shipped as the example skill pack teams copy.</p></div>
+      <div class="skill"><b>Wet weather</b><span class="chip planned">Planned</span><p>When to switch between slicks, intermediates and wets.</p></div>
+    </div>
+    <div class="family">
+      <h3>Data and rules <small>4 skills</small></h3>
+      <p>Finding the right facts.</p>
+      <div class="skill"><b>Tyre rules and sets</b><span class="chip ready">Ready</span><p>Allocation, used sets, and the two-compound rule.</p></div>
+      <div class="skill"><b>Reading timing data</b><span class="chip ready">Ready</span><p>Laps, gaps, stints and race control messages.</p></div>
+      <div class="skill"><b>Circuit card</b><span class="chip progress">In progress</span><p>Passing threshold, stop cost, safety-car and VSC rates, usual strategies.</p></div>
+      <div class="skill"><b>Past cases</b><span class="chip planned">Planned</span><p>Find similar situations from earlier seasons and how they ended.</p></div>
+    </div>
+    <div class="family">
+      <h3>Evidence and writing <small>5 skills</small></h3>
+      <p>Turning numbers into a fair verdict.</p>
+      <div class="skill"><b>Reading the evidence</b><span class="chip ready">Ready</span><p>When a loss is real and when it is noise.</p></div>
+      <div class="skill"><b>Writing the review card</b><span class="chip ready">Ready</span><p>A plain explanation of the locked grade, with the other options.</p></div>
+      <div class="skill"><b>Checking sources</b><span class="chip progress">In progress</span><p>Every fact and quote checked against its source and the timing data.</p></div>
+      <div class="skill"><b>Hidden-information check</b><span class="chip progress">In progress</span><p>Before a flag is final, look for damage, tyre or engine problems the data cannot show.</p></div>
+      <div class="skill"><b>Fan summary</b><span class="chip planned">Planned</span><p>A short, friendly explanation of a call for fans or media.</p></div>
+    </div>
+    <div class="family">
+      <h3>Running reviews <small>3 skills</small></h3>
+      <p>Organising the work.</p>
+      <div class="skill"><b>Season review</b><span class="chip ready">Ready</span><p>Run every race of a season and make a shortlist.</p></div>
+      <div class="skill"><b>Expert triage</b><span class="chip ready">Ready</span><p>Pick which cases a human must see.</p></div>
+      <div class="skill"><b>Live mode</b><span class="chip planned">Planned</span><p>The same review during a race, without hindsight or research.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="packs">
+  <div class="col">
+    <h2>Adding your own skills</h2>
+    <p>A team that wants the agent to know what its strategists know writes a <b>skill pack</b>: a folder of playbooks plus a short description file. It loads next to the core skills and never edits them. Four steps take a pack from idea to use.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="num">1</span><h3>Write</h3><p>Start from the template. Each skill says when to use it and what to check, step by step, naming the tool that answers each step.</p><span class="who">Team</span></li>
+    <li class="lock"><span class="num">2</span><h3>Check the rules</h3><p>A pack is blocked if it tells the agent to change a grade, repeats a test case, or reuses a core name. A pack that brings its own tools is reviewed by hand.</p><span class="who">Validator</span></li>
+    <li><span class="num">3</span><h3>Compare</h3><p>The core agent and core plus pack review the same cases. The pack passes if grades stay locked, the checker approves as often, and the cards cover your reasons at least as well.</p><span class="who">Eval harness</span></li>
+    <li><span class="num">4</span><h3>Use</h3><p>Load the pack with the core. Every card records the agent version (prompt, skills, packs, models, simulator), so any two cards can be compared.</p><span class="who">Anyone</span></li>
+  </ol>
+  <div class="statebox">python -m pace_f1.agent.packs new packs/my-team --author "My Team"
+python -m pace_f1.agent.packs validate packs/my-team
+python scripts/eval_pack.py --pack packs/my-team
+claude --plugin-dir plugin/pace-f1 --plugin-dir packs/my-team</div>
+  <p class="col" style="margin:0;font-size:.95rem">A pack may bring its own test cases: calls with an expert's notes written before seeing the review. They join the comparison, so a pack is judged on the situations it was written for as well as on ours. The guide for teams is <code>docs/SKILL_PACKS.md</code>; the first example pack, "traffic after the stop", is ready.</p>
+</section>
+
+<section id="explorer">
+  <div class="col">
+    <h2>Seeing a decision</h2>
+    <p>The decision explorer is the page a team, a fan or a reviewer opens first. It is built from the locked grades and the cards, needs no AI to view, and doubles as the Hugging Face demo.</p>
+  </div>
+  <figure>
+    <div class="scroll">
+      <svg class="fig-time" viewBox="0 0 960 300" role="img" aria-labelledby="ex-title ex-desc">
+        <title id="ex-title">Layout of the decision explorer</title>
+        <desc id="ex-desc">A race strip with one row per driver and a mark at each decision, coloured by grade. Selecting a mark opens three panels: the race state at the call, the options with their expected points, and the agent's card with the evidence.</desc>
+        <rect class="box" x="20" y="16" width="920" height="118" rx="10"/>
+        <text class="t-title" x="40" y="44">Race strip</text>
+        <text class="t-small" x="160" y="44">one row per driver, laps across, a mark at each decision</text>
+        <g class="t-mono"><text x="40" y="74">VER</text><text x="40" y="96">NOR</text><text x="40" y="118">LEC</text></g>
+        <path class="wire-dash" d="M90 70 L920 70 M90 92 L920 92 M90 114 L920 114"/>
+        <circle cx="300" cy="70" r="6" fill="var(--inter)"/><circle cx="520" cy="70" r="6" fill="var(--inter)"/>
+        <circle cx="340" cy="92" r="6" fill="var(--inter)"/><circle cx="610" cy="92" r="6" fill="var(--medium)"/>
+        <circle cx="470" cy="114" r="8" fill="var(--medium)" stroke="var(--accent)" stroke-width="3"/><circle cx="700" cy="114" r="6" fill="var(--inter)"/>
+        <text class="t-small" x="486" y="132">selected call</text>
+        <path class="wire" d="M470 136 L470 160" marker-end="url(#ah)"/>
+        <rect class="box" x="20" y="164" width="290" height="120" rx="10"/>
+        <text class="t-title" x="40" y="192">At the call</text>
+        <text class="t-small" x="40" y="216">position, gaps, tyres, sets left,</text>
+        <text class="t-small" x="40" y="236">where a stop would rejoin,</text>
+        <text class="t-small" x="40" y="256">race-control messages</text>
+        <rect class="box" x="335" y="164" width="290" height="120" rx="10"/>
+        <text class="t-title" x="355" y="192">Options</text>
+        <text class="t-small" x="355" y="216">stay out, box now on each tyre,</text>
+        <text class="t-small" x="355" y="236">expected points and finishing place,</text>
+        <text class="t-small" x="355" y="256">the evidence behind the grade</text>
+        <rect class="box-master" x="650" y="164" width="290" height="120" rx="10"/>
+        <text class="t-title" x="670" y="192">The card</text>
+        <text class="t-small" x="670" y="216">locked grade and why, the other fair</text>
+        <text class="t-small" x="670" y="236">options, race context, an expert</text>
+        <text class="t-small" x="670" y="256">note when the agent raised one</text>
+      </svg>
+    </div>
+    <figcaption>Figure 3. Layout of the explorer, with illustrative marks: green for best or fine, yellow for alternative. Mistakes and blunders would show in red. A season page lists every flagged and escalated call and links to its race.</figcaption>
+  </figure>
+</section>
+
+<section id="seasons">
+  <div class="col">
+    <h2>Learning by season</h2>
+    <p>Each season gets its own knowledge pack, built only from earlier seasons. This keeps the review fair: the agent never knows anything a team could not have known at the time.</p>
+  </div>
+  <figure>
+    <div class="scroll">
+      <svg class="fig-time" viewBox="0 0 960 250" role="img" aria-labelledby="time-title time-desc">
+        <title id="time-title">Knowledge packs by season</title>
+        <desc id="time-desc">Seasons 2018 to 2023 build the 2024 pack. Seasons 2018 to 2024 build the 2025 pack. 2024 is where we develop, 2025 is the test, 2026 is out of scope for now.</desc>
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <g class="t-mono">
+          <text x="70" y="30" text-anchor="middle">2018</text><text x="170" y="30" text-anchor="middle">2019</text><text x="270" y="30" text-anchor="middle">2020</text><text x="370" y="30" text-anchor="middle">2021</text><text x="470" y="30" text-anchor="middle">2022</text><text x="570" y="30" text-anchor="middle">2023</text><text x="690" y="30" text-anchor="middle">2024</text><text x="800" y="30" text-anchor="middle">2025</text><text x="900" y="30" text-anchor="middle">2026</text>
+        </g>
+        <rect class="box-sunk" x="25" y="42" width="590" height="40" rx="6"/>
+        <text class="t-body" x="320" y="67" text-anchor="middle">Past seasons: learning only</text>
+        <rect class="box-master" x="640" y="42" width="100" height="40" rx="6"/>
+        <text class="t-body" x="690" y="67" text-anchor="middle" font-weight="600">Develop</text>
+        <rect class="box-judge" x="750" y="42" width="100" height="40" rx="6"/>
+        <text class="t-body" x="800" y="67" text-anchor="middle" font-weight="600">Test</text>
+        <rect class="box" x="860" y="42" width="80" height="40" rx="6"/>
+        <text class="t-body" x="900" y="67" text-anchor="middle">Later</text>
+        <path class="wire" d="M25 112 L615 112"/><path class="wire" d="M25 106 L25 118 M615 106 L615 118"/>
+        <path class="wire" d="M615 112 C 650 112, 670 112, 682 94" marker-end="url(#ah2)"/>
+        <text class="t-small" x="320" y="134" text-anchor="middle">2024 pack: learned from 2018–2023</text>
+        <path class="wire" d="M25 168 L740 168"/><path class="wire" d="M25 162 L25 174 M740 162 L740 174"/>
+        <path class="wire" d="M740 168 C 770 168, 785 150, 794 96" marker-end="url(#ah2)"/>
+        <text class="t-small" x="380" y="190" text-anchor="middle">2025 pack: learned from 2018–2024, plus your checked 2024 cases</text>
+        <text class="t-small" x="690" y="225" text-anchor="middle">you review here</text>
+        <text class="t-small" x="800" y="225" text-anchor="middle">run once, frozen</text>
+        <text class="t-small" x="900" y="225" text-anchor="middle">new rules</text>
+      </svg>
+    </div>
+    <figcaption>Figure 2. A pack holds the fitted models, the circuit cards (passing threshold, safety-car and VSC rates, stop cost) and the past cases. 2026 has new car rules (energy, no DRS), so models learned from earlier seasons do not fit it yet.</figcaption>
+  </figure>
+</section>
+
+<section id="compare">
+  <div class="col">
+    <h2>How we compare</h2>
+    <p>We looked at public projects, papers and team tools on in-race strategy. Many optimise strategy inside a simulator, and several small open projects let an AI decide pit stops. Almost none judge the calls real teams made, and none do it with control of false alarms.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Project</th><th>What it does</th><th>Compared with PACE</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://arxiv.org/abs/2607.06495">Pitwall</a> (2026)</td><td>Live strategy briefings from a race simulator, with an AI writer whose claims are checked</td><td>Closest technically. Has per-track safety-car and VSC rates and published calibration. Treats what teams did as the right answer, so it never judges them.</td></tr>
+        <tr><td><a href="https://github.com/TUMFTM/race-simulation">TUM race simulation</a></td><td>Open race simulator and learned strategy agents (Heilmeier)</td><td>The most used open simulator. Data ends in 2019, no judging of real calls.</td></tr>
+        <tr><td><a href="https://arxiv.org/html/2501.04068v1">Mercedes and Imperial RSRL</a> (2025)</td><td>Learned strategy on Mercedes' own simulator</td><td>Much better simulator, but closed and tested only in simulation.</td></tr>
+        <tr><td><a href="https://arxiv.org/html/2602.23056">ETH Zurich papers</a> (2025–26)</td><td>Learned pit timing plus energy use, with rival agents</td><td>Covers energy (key for 2026), but no safety cars and no real races.</td></tr>
+        <tr><td><a href="https://www.nes.ru/files/Preprints-resh/WP297.pdf">Dagaev et al.</a> (2026)</td><td>Scores real teams' pit timing with game theory</td><td>The only other judge of real calls. Useful as an outside check on our per-team results.</td></tr>
+        <tr><td><a href="https://github.com/VforVitorio/F1-StratLab">F1 StratLab</a></td><td>Several AI agents with a Hugging Face release</td><td>The most active open agent project. Does not measure decision quality.</td></tr>
+        <tr><td>Small AI pit agents (undercut, boxbox, BoxBox-AI)</td><td>An AI decides or explains pit calls</td><td>Mostly hobby projects without evaluation. Some let the AI make up numbers, which our design forbids.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><p><b>What only PACE does:</b> it judges real teams' calls decision by decision, reports "another fair strategy" when the evidence is weak, uses strict no-future-data cut-offs and real tyre-set limits, and locks the grade before anyone reads about the result.</p></div>
+</section>
+
+<section id="risks">
+  <div class="col">
+    <h2>Known risks and how we handle them</h2>
+    <p>The comparison showed where our design is weak. Each risk has a fix, and most are part of this month's work.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Risk</th><th>What could go wrong</th><th>Our answer</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Judged by our own simulator</td><td>If the simulator is wrong, every verdict is wrong, as the safety-car gap showed.</td><td>A calibration report card for the simulator, and a check of how often top teams match it.</td><td><span class="chip planned">Week 3</span></td></tr>
+        <tr><td>AI knows how races ended</td><td>Hindsight leaks into the verdict.</td><td>The simulator sets and locks the grade before research. The AI only explains or sends cases to you.</td><td><span class="chip ready">Decided</span></td></tr>
+        <tr><td>Safety cars and VSCs</td><td>Staying out loses its real value: the chance of a cheap stop.</td><td>Per-track safety-car rate and the stop under it; random VSC at high-rate tracks and after rain.</td><td><span class="chip ready">Done</span></td></tr>
+        <tr><td>Rivals don't fight back</td><td>An undercut looks better than it is.</td><td>A "rival covers" model version, so a verdict must hold when rivals react.</td><td><span class="chip ready">Done</span></td></tr>
+        <tr><td>One call counted many times</td><td>Staying out on three laps becomes three flags.</td><td>Laps grouped into one decision; flags reported per decision.</td><td><span class="chip ready">Done</span></td></tr>
+        <tr><td>Unrealistic tyre runs</td><td>The simulator prefers a soft that could never last the distance.</td><td>Options stay within the stint lengths the data supports; the rerun applies it to both seasons.</td><td><span class="chip progress">Rerun running</span></td></tr>
+        <tr><td>A skill pack makes reviews worse</td><td>A team's playbook adds confident but wrong reasoning.</td><td>Rules check plus a comparison with the core agent on the same cases before a pack is used; every card records which packs made it.</td><td><span class="chip ready">Built</span></td></tr>
+        <tr><td>Things the data cannot show</td><td>Damage or a tyre problem makes a "bad" call right.</td><td>The hidden-information check runs before a flag is final; we report how often research overturns a flag.</td><td><span class="chip planned">Week 2</span></td></tr>
+        <tr><td>Checker shares the master's blind spots</td><td>Both make the same mistake.</td><td>The checker runs on a different model and sees only the tool results. Both are Claude models, so a checker from another provider remains an option.</td><td><span class="chip progress">Partly</span></td></tr>
+        <tr><td>Data licences</td><td>FastF1 3.9+ needs an F1TV login for most data; OpenF1 is non-commercial share-alike.</td><td>Publish only our derived cases under a matching licence, plus a script that rebuilds the rest. No raw timing data.</td><td><span class="chip planned">Week 4</span></td></tr>
+        <tr><td>2026 car rules</td><td>Models learned before 2026 do not fit the new cars.</td><td>2026 out of scope for this release.</td><td><span class="chip out">Out of scope</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="release">
+  <div class="col">
+    <h2>How others will use it</h2>
+    <p>The full system is heavy, so the release has four layers. Each works without the ones above it.</p>
+  </div>
+  <div class="layers">
+    <div class="layer"><span class="n">1</span><h3>Simulator package</h3><p>Install with pip. Comes with fixed settings for every race, so nobody has to refit models.</p></div>
+    <div class="layer"><span class="n">2</span><h3>Verdict tool</h3><p>A command-line tool that reproduces every grade from those settings. No AI and no API key needed.</p></div>
+    <div class="layer"><span class="n">3</span><h3>The agent</h3><p>Optional. Works in Claude Code and Claude Desktop through a tool server and skills, or as a batch script.</p></div>
+    <div class="layer"><span class="n">4</span><h3>Skill packs</h3><p>Optional. A team's own playbooks loaded beside the core, with the template, the rules check and the comparison harness.</p></div>
+  </div>
+  <p class="col" style="margin:0">On Hugging Face: the decision cases with their grades and labels (each label marked as an expert's own, research-assisted, or from the simulator), and the decision explorer as a demo where you pick a race and click through its calls. Code under an open licence; data under a licence that matches OpenF1's terms.</p>
+</section>
+
+<section id="you">
+  <div class="col">
+    <h2>Your role</h2>
+    <p>You do not need to read every case. The agent sends you four kinds only:</p>
+    <ul class="plain">
+      <li><b>Flags</b>: calls the simulator says were clearly wrong. Usually 0 to 5 per season.</li>
+      <li><b>Expert notes</b>: cases where the master thinks the simulator missed something, with its reason.</li>
+      <li><b>Disagreements</b>: the simulator and the race reports point different ways. About 5 to 10 per season.</li>
+      <li><b>A small random sample</b> of cases where they agree, about 5 per season. This tells us how far we can trust the labels on the cases you never see.</li>
+      <li><b>Pack results</b>: when a team submits a skill pack, you read its one-page comparison with the core agent, not every card.</li>
+    </ul>
+    <p>That is about 15 to 20 cases per season instead of thousands. In batch 2 you checked 5 cases instead of 24, and your answers fixed three simulator rules.</p>
+  </div>
+</section>
+
+<footer>
+  <div>Sources: <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">When to fold subagents into your main agent loop</a> (Anthropic, Oct 2026) · <a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">When to use multi-agent systems</a> (Anthropic, Jan 2026) · <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a> (Anthropic, 2025) · <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> (Anthropic, Jan 2026) · <a href="https://docs.fastf1.dev/api_reference/accounts_auth.html">FastF1 authentication</a> · <a href="https://openf1.org">OpenF1</a></div>
+  <div>Project decisions D-91 to D-104 in the PACE-F1 repository. VSC circuit list from 2018–2023 data; it is recomputed for each season.</div>
+</footer>
+</div>
+
+<script>
+(function () {
+  var X = [0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2.0,2.1,2.2,2.3,2.4,2.5];
+  var S = [
+    {name: "Austin", color: "var(--s1)", y: [2.6,3.3,4.1,5.2,6.5,8.1,10.1,12.5,15.4,18.8,22.8,27.3,32.3,37.7,43.5,49.5,55.5,61.3,66.9,72.0,76.6,80.6,84.1,87.0,89.5,91.6]},
+    {name: "Singapore", color: "var(--s2)", y: [0.8,1.0,1.2,1.6,2.0,2.5,3.2,4.0,5.0,6.3,7.9,9.8,12.1,14.9,18.2,22.1,26.5,31.5,36.9,42.6,48.6,54.6,60.5,66.0,71.2,75.9]},
+    {name: "Monaco", color: "var(--s3)", y: [0.2,0.2,0.3,0.4,0.5,0.6,0.8,1.0,1.3,1.7,2.1,2.6,3.3,4.2,5.3,6.6,8.3,10.3,12.8,15.7,19.2,23.2,27.7,32.8,38.3,44.1]}
+  ];
+  var W = 640, H = 320, m = {l: 48, r: 92, t: 14, b: 44};
+  var pw = W - m.l - m.r, ph = H - m.t - m.b;
+  var sx = function (x) { return m.l + x / 2.5 * pw; };
+  var sy = function (y) { return m.t + (1 - y / 100) * ph; };
+  var svg = document.getElementById("passchart");
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; }
+  [0, 25, 50, 75, 100].forEach(function (v) {
+    el("line", {x1: m.l, x2: m.l + pw, y1: sy(v), y2: sy(v), "class": v === 0 ? "axis" : "grid"});
+    el("text", {x: m.l - 8, y: sy(v) + 4, "text-anchor": "end"}, v + "%");
+  });
+  [0, 0.5, 1, 1.5, 2, 2.5].forEach(function (v) {
+    el("text", {x: sx(v), y: m.t + ph + 18, "text-anchor": "middle"}, v.toFixed(1) + " s");
+  });
+  el("text", {x: m.l + pw / 2, y: H - 6, "text-anchor": "middle"}, "How much faster per lap the following car is");
+  S.forEach(function (s) {
+    var d = s.y.map(function (y, i) { return (i ? "L" : "M") + sx(X[i]).toFixed(1) + " " + sy(y).toFixed(1); }).join(" ");
+    el("path", {d: d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"});
+    var ly = sy(s.y[s.y.length - 1]);
+    el("circle", {cx: sx(2.5), cy: ly, r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2});
+    el("text", {x: sx(2.5) + 10, y: ly + 4, "class": "label"}, s.name);
+  });
+  var xh = el("line", {x1: 0, x2: 0, y1: m.t, y2: m.t + ph, "class": "xhair", visibility: "hidden"});
+  var dots = S.map(function (s) { return el("circle", {r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden"}); });
+  var hit = el("rect", {x: m.l, y: m.t, width: pw, height: ph, fill: "transparent"});
+  var tip = document.getElementById("tip");
+  function show(evt) {
+    var r = svg.getBoundingClientRect();
+    var px = (evt.clientX - r.left) / r.width * W;
+    var i = Math.max(0, Math.min(X.length - 1, Math.round((px - m.l) / pw * 2.5 * 10)));
+    var x = sx(X[i]);
+    xh.setAttribute("x1", x); xh.setAttribute("x2", x); xh.setAttribute("visibility", "visible");
+    S.forEach(function (s, k) { dots[k].setAttribute("cx", x); dots[k].setAttribute("cy", sy(s.y[i])); dots[k].setAttribute("visibility", "visible"); });
+    tip.innerHTML = "<b>" + X[i].toFixed(1) + " s faster</b><br>" + S.map(function (s) { return s.name + ": " + s.y[i].toFixed(1) + "%"; }).join("<br>");
+    tip.hidden = false;
+    var wrap = svg.parentNode.parentNode.getBoundingClientRect();
+    var left = evt.clientX - wrap.left + 14, top = evt.clientY - wrap.top - 10;
+    if (left + 170 > wrap.width) left = evt.clientX - wrap.left - 170;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function hide() { xh.setAttribute("visibility", "hidden"); dots.forEach(function (d) { d.setAttribute("visibility", "hidden"); }); tip.hidden = true; }
+  hit.addEventListener("mousemove", show); hit.addEventListener("mouseleave", hide);
+  hit.addEventListener("touchstart", function (e) { show(e.touches[0]); }, {passive: true});
+  hit.addEventListener("touchmove", function (e) { show(e.touches[0]); }, {passive: true});
+  var tb = document.getElementById("passtable");
+  [5, 10, 15, 20, 25].forEach(function (i) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + X[i].toFixed(1) + " s</td>" + S.map(function (s) { return "<td class=\"num\">" + s.y[i].toFixed(1) + "%</td>"; }).join("");
+    tb.appendChild(tr);
+  });
+})();
+</script>
+

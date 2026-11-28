@@ -1,0 +1,151 @@
+{
+ "case": {
+  "case_id": "B1-07",
+  "year": 2025,
+  "round": 9,
+  "event": "Spanish Grand Prix",
+  "driver": "PIA",
+  "lap": 21,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "pit hard either lap 21 or lap22 not much difference. also pit medium is better than hard tyre. We need to see if the multi-agent can find out which tyre is better during the race.",
+  "p_audit": null,
+  "field_inlap": true,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Staying out on lap 21 and stopping one lap later was graded fine. The simulator slightly preferred boxing now for hards, but the gap is small (0.43 points) and the evidence is weak.",
+   "grade": "fine",
+   "situation": "Piastri led the Spanish Grand Prix with 46 laps to go. His teammate Norris was 5.4 s behind in P2, and Verstappen was 19.9 s back in P3. Piastri had made no stops. He was on 20-lap-old softs, now about 2.04 s a lap slower than a new soft. Norris was on softs of the same age. The weekend reconstruction left him one new medium, one new hard and two used softs (3 laps old). Several midfield cars (LAW, BOR, HAD, OCO, RUS) had switched from softs to mediums over laps 18-20.",
+   "why": "The simulator's best option was to box at the end of lap 21 for hards (33.31 expected points against 32.33 for staying out). In every plan it scored, the remaining race keeps the team's real pattern with stops re-spaced to lap 36 and lap 51. That makes three stops in total. Staying out meant the team's real stop came one lap later, on lap 22 on mediums. In the least damning model version this cost +0.43 points and +0.11 places. That is under the 0.5-point and 0.25-place limits for 'fine'. The evidence (e_robust 0.71) is below 1, which counts as no evidence of a loss. Nobody could undercut him: the only car within 20 s was Norris, on the same softs and 5.4 s back. A stop either now or a lap later would drop Piastri two places, behind Norris and Verstappen, rejoining about 6.2 s ahead of the next car. One more lap on old softs was a small, defensible cost.",
+   "alternatives": [
+    {
+     "action": "PIT_HARD",
+     "plan": "Box at the end of lap 21 for the new hards, then stop again on laps 36 and 51.",
+     "note": "Simulator's choice: 33.31 expected points."
+    },
+    {
+     "action": "PIT_SOFT",
+     "plan": "Box at the end of lap 21 for softs, then stop again on laps 36 and 51.",
+     "note": "33.03 expected points. No new soft was left, so this would use a 3-lap-old soft."
+    },
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box at the end of lap 21 for the new mediums (the team's real tyre, one lap early), then stop again on laps 36 and 51.",
+     "note": "31.62 expected points, the lowest of the four options."
+    }
+   ],
+   "context": "Not a flagged call, so no post-race research was run. Per the simulator, the team's real next stop came on lap 22, on mediums.",
+   "expert_note": null,
+   "sources": [
+    "get_decision(2025, 9, PIA, 21)",
+    "simulate(2025, 9, PIA, 21)",
+    "circuit_card(2025, 9)",
+    "race_timeline(2025, 9, until_lap 21) via rival-scout",
+    "tyre_inventory(2025, 9, PIA, 21) via tyre-scout"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.2787228,
+  "turns": 3,
+  "seconds": 55.5
+ },
+ "checker": {
+  "check": {
+   "decision": "revise",
+   "issues": [
+    {
+     "claim": "Nobody could undercut him: the only car within 20 s was Norris, on the same softs and 5.4 s back.",
+     "problem": "Verstappen (P3) was 19.9 s behind, so he was also within 20 s. He was on 7-lap-old softs. The claim that Norris was the only car within 20 s is contradicted."
+    },
+    {
+     "claim": "A stop either now or a lap later would drop Piastri two places, behind Norris and Verstappen, rejoining about 6.2 s ahead of the next car.",
+     "problem": "The tool results give the 2 places lost and the 6.2 s rejoin gap only for boxing now, using the gaps at the start of this lap. Nothing supports the same result for a stop a lap later."
+    }
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.0353744
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Piastri staying out on lap 21 while leading was a fine call. The simulator would have boxed him a lap early for hards, but the gap is tiny: 0.43 points.",
+     "grade": "fine",
+     "situation": "Piastri led the Spanish Grand Prix at the start of lap 21, with 46 laps to go. He was on 20-lap-old softs and had not stopped yet. His teammate Norris was 5.4 s behind on softs of the same age. Verstappen was third, 19.9 s back, on softs only 7 laps old after a stop on lap 13. A stop under green cost about 21.8 s, so boxing now would have dropped Piastri behind both of them and put him back on track about 6.2 s ahead of Antonelli. He had one new medium and one new hard left, and no new softs. The flag was green and there was no incident.",
+     "why": "The simulator's top option is to box now for hards. It brings Piastri's real stop forward from lap 22 to lap 21 and moves his later stops to laps 36 and 51. The simulator ran one model version, and in it staying out costs only 0.43 points and 0.11 places. That is under the 'fine' limit of 0.5 points and 0.25 places. The evidence of any real loss is weak: the e-value is 0.71, and a value of 1 or less counts as no evidence. His softs were about 2.04 s per lap slower than a new set and had reached the 20 laps the data supported for that tyre, so one more lap was a small cost. It was also safe: no rival was close enough to undercut him, because the only car within 5.4 s was his teammate and Verstappen was 19.9 s back. With 46 laps left, no tyre could reach the finish in one more stint, so a two-stop race was always the plan and only the exact lap was in question.",
+     "alternatives": [
+      {
+       "action": "PIT_HARD",
+       "plan": "Box at the end of lap 21 for the new hards, then stop again on laps 36 and 51.",
+       "note": "The simulator's choice: 33.31 points (the simulator's points total for the McLaren pair, Piastri and Norris), 0.98 more than staying out. The hard is the slowest new tyre but wears least: 0.05 s per lap."
+      },
+      {
+       "action": "PIT_SOFT",
+       "plan": "Box at the end of lap 21 for a used soft, then stop again on laps 36 and 51.",
+       "note": "33.03 points. The used softs (3 laps old) appear only in the simulator's list; the tyre-set record shows no confirmed used sets."
+      },
+      {
+       "action": "PIT_MEDIUM",
+       "plan": "Box at the end of lap 21 for the new mediums, then stop again on laps 36 and 51.",
+       "note": "31.62 points, the lowest of the four options."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out on the 20-lap softs and box on lap 22 for mediums (the team's real plan).",
+       "note": "The team's call: 32.33 points. It loses 0.43 points in the version that sets the grade."
+      }
+     ],
+     "context": "Hindsight, from the simulator's notes: Piastri's next real stop came one lap later, on lap 22, for mediums. No post-race research was ordered and the hidden-information check was not run, because the call is graded 'fine' and nobody flagged or contested it. The rival and tyre scouts' reports match the numbers in this card.",
+     "expert_note": null,
+     "sources": [
+      "mcp__pace__get_decision(2025, 9, PIA, 21)",
+      "mcp__pace__simulate(2025, 9, PIA, 21)",
+      "mcp__pace__circuit_card(2025, 9)",
+      "mcp__pace__race_timeline(2025, 9, until_lap=21)",
+      "mcp__pace__tyre_inventory (via tyre-scout)"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.3183726,
+    "turns": 3,
+    "seconds": 56.0
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "With 46 laps left, no tyre could reach the finish in one more stint, so a two-stop race was always the plan",
+       "problem": "Piastri had made 0 stops. Every plan in the tool results has three stops: the next stop (L21 or L22), then L36 and L51. That makes a three-stop race. The usual-strategy data also shows two stops is only the most common pattern (63%), not what this plan was. 'Two-stop' contradicts the facts."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.0351769
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "fixed": "2026-11-22, after the list was frozen and before any 2026 review output existed",
+  "rule": "The graded lap is the lap on which the criticised alternative was open to the car: the lap a rival or team-mate took the stop the car did not, or the car's own in-lap where the criticised call was a stop. If PACE has no decision point at that lap for that car, the nearest point of the same call (same car, same stint, same flag or undercut) is used and reported as such.",
+  "cases": [
+    {"rank": 1, "round": 11, "race": "Hungary", "driver": "HAM", "lap": 56, "call": "PIT", "criticised": "stopping for softs under the late VSC (rivals stayed out)"},
+    {"rank": 2, "round": 4, "race": "Miami", "driver": "NOR", "lap": 26, "call": "STAY", "criticised": "staying out when Antonelli pitted (undercut)"},
+    {"rank": 3, "round": 17, "race": "Singapore", "driver": "HAM", "lap": 39, "call": "STAY", "criticised": "staying out under the VSC when Leclerc and Antonelli pitted"},
+    {"rank": 4, "round": 1, "race": "Australia", "driver": "LEC", "lap": 12, "call": "STAY", "criticised": "staying out under the first VSC when Mercedes pitted"},
+    {"rank": 4, "round": 1, "race": "Australia", "driver": "HAM", "lap": 12, "call": "STAY", "criticised": "staying out under the first VSC when Mercedes pitted"},
+    {"rank": 5, "round": 8, "race": "Austria", "driver": "VER", "lap": 44, "call": "STAY", "criticised": "staying out after Russell's stop on lap 43 (overcut; stopped lap 49)"},
+    {"rank": 6, "round": 13, "race": "Monza", "driver": "HAM", "lap": 28, "call": "STAY", "criticised": "staying out on old mediums under the VSC when Antonelli pitted"},
+    {"rank": 7, "round": 14, "race": "Madrid", "driver": "NOR", "lap": 15, "call": "PIT", "criticised": "stopping the lap after the VSC, as it ended"},
+    {"rank": 8, "round": 4, "race": "Miami", "driver": "VER", "lap": 6, "call": "PIT", "criticised": "stopping under the early safety car (medium to hard)"},
+    {"rank": 9, "round": 13, "race": "Monza", "driver": "RUS", "lap": 28, "call": "STAY", "criticised": "staying out under the VSC when Antonelli pitted"},
+    {"rank": 10, "round": 8, "race": "Austria", "driver": "ANT", "lap": 44, "call": "STAY", "criticised": "staying out after Russell's stop on lap 43 (stopped lap 51)"}
+  ]
+}

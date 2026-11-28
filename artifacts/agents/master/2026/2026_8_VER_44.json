@@ -1,0 +1,65 @@
+{
+ "case": {
+  "case_id": "2026_8_VER_44",
+  "year": 2026,
+  "round": 8,
+  "driver": "VER",
+  "lap": 44
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Verstappen staying out from the lead on lap 44 was a fair alternative: the simulator leans towards boxing for hards right away, but in its least critical version staying out costs nothing.",
+   "grade": "alternative",
+   "situation": "At the start of lap 44 of the Austrian GP, with 28 laps to go, Verstappen led. Antonelli was 5.6 s behind him on 19-lap-old hards. Verstappen's own hards were 25 laps old, and the simulator puts them about 1.82 s a lap slower than a new set. Russell was in the pit lane fitting new hards. Hamilton and Piastri had stopped on lap 42. Verstappen had one stop done and one new medium and one new hard set left. A green-flag stop costs about 21.2 s, so boxing would have dropped him 3 places, rejoining about 11.2 s clear of the next car.",
+   "why": "Most model versions (15 of 18) prefer boxing for hards now instead of waiting. In hindsight, the team's next real stop came on lap 49, also for hards. On average the simulator rates boxing now at 18.94 expected points against 17.8 for staying out. But the grade uses the version least critical of the team, and that one rates staying out slightly better: −0.09 points and 0.00 positions. The evidence score is 0.51, and anything under 1 means no evidence that staying out lost anything. Staying out made sense: Verstappen was in clean air and leading, Antonelli's tyres were also old, and the 5.6 s gap was too small to stop without losing the lead to Antonelli for a while. Boxing now had its own logic: it would have answered the stops by Russell, Hamilton and Piastri before their fresh tyres could eat into his lead, and the old hards were losing time every lap. Both were fair strategies.",
+   "alternatives": [
+    {
+     "action": "PIT_HARD",
+     "plan": "Box at the end of lap 44 for the new hards and run to the finish (27 laps, inside the 27-lap stint the data supports for hards).",
+     "note": "The simulator's preferred option: 18.94 expected points on average, against 17.8 for staying out."
+    },
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box at the end of lap 44 for the new mediums and run to the finish.",
+     "note": "Close to the hard option on average (18.78 expected points). Preferred in two model versions, one with higher stop costs and one with rivals covering stops harder."
+    }
+   ],
+   "context": "Hindsight: the simulator's runs that follow the team's own plan show Verstappen's next real stop came on lap 49, again for hards. The call was not flagged, so no outside research was ordered. Austria's safety-car rate is about 0.78 times an average track's, and the simulator does not add random VSCs here.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2026, 8, VER, 44)",
+    "mcp__pace__simulate(2026, 8, VER, 44)",
+    "mcp__pace__circuit_card(2026, 8)",
+    "rival-scout (mcp__pace__race_timeline, until lap 44)",
+    "tyre-scout (mcp__pace__tyre_inventory, circuit_card, simulate)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.4413017,
+  "turns": 3,
+  "seconds": 60.0
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.04861649999999999
+ },
+ "earlier": []
+}

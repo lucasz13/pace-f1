@@ -1,0 +1,171 @@
+{
+ "case": {
+  "case_id": "B1c-04",
+  "year": 2024,
+  "round": 14,
+  "event": "Belgian Grand Prix",
+  "driver": "ALO",
+  "lap": 13,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "yes if we going one stop lap12 for hard might be early.",
+  "p_audit": null,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "defensible",
+   "author_call": "PIT_HARD",
+   "confidence": "medium",
+   "notes": "Wrong capture of the model, ALO box for hard in this race. and maybe STAY is better. is model decided based on existing knowledge or based on live situation. the stay looks super correct. "
+  },
+  "recheck_id": "Br-02"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Boxing Alonso for hards at the end of lap 13 at Spa gets the top grade, best. The simulator's choosing runs leaned slightly towards staying out until lap 16, but its separate scoring runs rate the team's stop no worse.",
+   "grade": "best",
+   "situation": "At the start of lap 13 Alonso was third on the road. Timing showed him P4 because it counts Leclerc as P1, but Leclerc was in the pit lane fitting new hards and was due to rejoin 4.2 s behind Alonso. Alonso was on mediums 12 laps old, with no stops made, 7.8 s behind Norris (mediums, 12 laps old) and 9.8 s behind Sainz (hards, 12 laps old). Behind him were Hamilton at 2.8 s on hards 1 lap old, then Leclerc on new hards, Perez at 6.6 s and Piastri at 7.0 s, both on tyres 1 lap old. Nine cars had stopped on laps 10 to 12. He had new sets left of soft 6, medium 1 and hard 1, and 32 laps to go.",
+   "why": "The simulator's pick was to stay out and stop on lap 16. In the runs that choose an option, that scored 7.53 points against 6.38 for the team's call (Alonso and Stroll counted together). The grade comes from separate scoring runs, and there the team's call loses nothing: the loss is -0.70 points and -0.55 positions, and the evidence value of 0.93 is below 1, which means no evidence of a loss. The team had good reasons to stop. His mediums were 1.51 s a lap slower than a new set. Hamilton was 2.8 s behind and Leclerc 4.2 s behind, both on fresh hards, so staying out left him open to an undercut (losing the place because the cars behind had already stopped and were faster on new tyres). The simulator models how often rivals react to a stop, but it only partly weighs a deliberate cover of one car. Hards wear the least here (0.054 s per lap against 0.126 for mediums), and the data supports a 27-lap hard stint.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 16. This is the simulator's pick in the choosing runs.",
+     "note": "7.53 points, against 6.38 for the real call, in the choosing runs."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 14.",
+     "note": "7.44 points."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 17.",
+     "note": "7.41 points."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 15.",
+     "note": "6.94 points."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 18.",
+     "note": "6.50 points."
+    }
+   ],
+   "context": "Under green, a stop costs about 18.5 s here. Boxing on lap 13 would drop Alonso 10 places, and he would rejoin about 1.2 s ahead of the next car. There was no safety car or yellow flag at the time. Hindsight, from post-race reporting: no damage, problem or penalty was reported behind the stop. Alonso said the one-stop he ended up running was \"not planned\": the team had kept one-stop and three-stop options open and was waiting for a safety car that never came. Adam Cooper's report says the team did not deliberately cover rivals. Aston Martin's race notes say the team stayed on one stop because no safety car came, and Stroll said tyre wear was lower than expected. Alonso finished 9th with 2 points and said \"on the Hard tyres we managed the pace quite well.\" None of this is used for the grade.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 14, ALO, 13)",
+    "mcp__pace__simulate(2024, 14, ALO, 13)",
+    "mcp__pace__race_timeline(2024, 14, until_lap=13)",
+    "mcp__pace__circuit_card(2024, 14)",
+    "mcp__pace__tyre_inventory(2024, 14, ALO, 13)",
+    "https://adamcooperf1.com/2024/07/29/alonso-uses-a-little-bit-of-luck-to-make-unplanned-one-stop-work-for-aston/",
+    "https://www.pitpass.com/78384/Belgian-Grand-Prix-Race-team-notes-Aston-Martin",
+    "https://f1i.com/magazine/515435-team-talk-sunday-in-spa-francorchamps-2024.html/2"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.5765484999999999,
+  "turns": 3,
+  "seconds": 88.4
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0328444
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Alonso's stop for hards on lap 13 at Spa is graded best. The simulator leaned slightly towards staying out a few more laps, but its separate scoring runs rate the team's call no worse.",
+     "grade": "best",
+     "situation": "At the start of lap 13 Alonso was P4 on 12-lap-old mediums, with no stops yet and 32 laps to go. That P4 counts cars that had already stopped at the place where they would rejoin; on pace he was further back. Norris was 7.8 s ahead on mediums of the same age. Hamilton was 2.8 s behind on 1-lap-old hards, and Leclerc was in the pit lane fitting new hards, due to rejoin 4.2 s behind. Most of the cars around him had stopped on laps 10 to 12, nearly all for hards. Stopping under green cost about 18.5 s and would drop him 10 places, rejoining about 1.2 s ahead of the next car. He had new sets left of SOFT 6, MEDIUM 1 and HARD 1. His mediums were losing about 1.51 s per lap compared with a new set.",
+     "why": "The runs that pick the best option slightly favoured staying out and stopping on lap 16: 7.53 expected points, against 6.38 for boxing on lap 13. Separate scoring runs, which set the grade, rate the team's call no worse: the robust loss is -0.70 points and -0.55 positions, so the stop actually came out slightly ahead. The evidence of any loss is 0.93, and anything at 1 or below means no evidence. The pressure was coming from behind. Hamilton, Piastri, Pérez and Leclerc had all just stopped onto fresh tyres while Alonso's mediums were fading. Staying out risked losing places to their undercut, which is when a car gains by stopping earlier. The simulator only partly weighs a deliberate stop to cover a rival, so this risk may count for even less in its numbers than it did on the pit wall. Hard tyres wore slowest in this race's data: 0.054 s per lap, against 0.126 for the medium.",
+     "alternatives": [
+      {
+       "action": "STAY",
+       "plan": "Stay out on the old mediums and stop on lap 16",
+       "note": "Top choice in the runs that pick options: 7.53 points against 6.38 for the real call. The separate scoring runs that set the grade do not confirm it."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and stop on lap 14",
+       "note": "7.44 points in the option runs"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and stop on lap 17",
+       "note": "7.41 points in the option runs"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and stop on lap 15",
+       "note": "6.94 points in the option runs"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and stop on lap 18",
+       "note": "6.50 points in the option runs"
+      }
+     ],
+     "context": "Hindsight, not used for the grade: Alonso made only one stop. He ran the hards from lap 13 to the end, crossed the line ninth and was classified eighth with 4 points after Russell was disqualified. That stint was longer than the 27 laps the simulator's data supported for a hard set at decision time. At the start of lap 16 he was P12 on track, behind cars that had not stopped yet (MAG, ALB, RIC). Norris covered by stopping on lap 15. After the race, Alonso said the team was \"just waiting for a safety car\" and \"it was not planned just to go for one-stop\". The team switched to it when no safety car came and tyre wear was lower than feared (Adam Cooper). Team principal Mike Krack said: \"Two points from a one-stop strategy for Fernando and the team was the best we had today in Spa\" (Pitpass). The research found no damage, penalty or forced call, but it did not check stewards' documents or radio, and no radio of the stop call was found.",
+     "expert_note": null,
+     "sources": [
+      "mcp__pace__get_decision(2024, 14, ALO, 13)",
+      "mcp__pace__simulate(2024, 14, ALO, 13)",
+      "mcp__pace__circuit_card(2024, 14)",
+      "mcp__pace__race_timeline(2024, 14, until_lap=16)",
+      "mcp__pace__tyre_inventory via tyre-scout",
+      "mcp__pace__outcome(2024, 14, ALO), hindsight only",
+      "https://adamcooperf1.com/2024/07/29/alonso-uses-a-little-bit-of-luck-to-make-unplanned-one-stop-work-for-aston/",
+      "https://www.pitpass.com/78384/Belgian-Grand-Prix-Race-team-notes-Aston-Martin",
+      "https://www.formula1.com/en/results/2024/races/1242/belgium/pit-stop-summary"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.6096396999999999,
+    "turns": 3,
+    "seconds": 104.4
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "That P4 counts cars that had already stopped at the place where they would rejoin; on pace he was further back.",
+       "problem": "The running order shows the opposite. Alonso is third in running order and timing P4. Leclerc, who is in the pit lane and counted as P1 in timing, is placed behind him at +4.2 s. Counting pit-lane cars where they rejoin did not push Alonso back, so he was not further back on pace."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.0348269
+   }
+  }
+ ]
+}

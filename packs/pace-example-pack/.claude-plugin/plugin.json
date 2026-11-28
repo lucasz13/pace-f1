@@ -1,0 +1,9 @@
+{
+  "name": "pace-example-pack",
+  "version": "0.1.0",
+  "description": "Example skill pack for the PACE-F1 strategy reviewer: judging the traffic a car rejoins into after a stop. Copy it to start your own pack.",
+  "author": {
+    "name": "Zelong Liu"
+  },
+  "license": "MIT"
+}

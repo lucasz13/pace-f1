@@ -1,0 +1,78 @@
+{
+ "case": {
+  "case_id": "B1-10",
+  "year": 2025,
+  "round": 22,
+  "event": "Las Vegas Grand Prix",
+  "driver": "HAM",
+  "lap": 27,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "PIT_MEDIUM",
+  "confidence": "medium",
+  "remembered_race": "partly",
+  "notes": "",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Staying out on 26-lap-old hards at the start of lap 27 was fine: the simulator would have boxed for mediums two laps earlier than Ferrari did (lap 27 instead of lap 29), but the gap is tiny, +0.49 points and +0.20 places in the least damning model version.",
+   "grade": "fine",
+   "situation": "Hamilton was P5 with no stops made. He was 1.2 s behind Hülkenberg, who was also on 26-lap-old hards, and 2.4 s ahead of Antonelli, on 24-lap-old hards. His own hards were 26 laps old and, by the simulator's estimate, about 1.14 s a lap slower than a new set. The data supports a hard stint of only 27 laps, so on that basis the set had about one lap left. Ferrari had new sets in hand (4 soft, 1 medium, 1 hard), 24 laps were left, and the track was green. Verstappen, Russell, Norris, Piastri and Leclerc had already made their stops. A green-flag stop cost about 20.9 s, enough to drop him six places to P11, behind Hadjar and about 2.2 s ahead of Alonso.",
+   "why": "In both full model versions the simulator prefers boxing for mediums at the end of lap 27. It treats that as Ferrari's real lap-29 stop moved two laps earlier. The expected gain is small: in the least damning version (where Ferrari follows its own later plan), staying out costs +0.49 points and +0.20 places, and the evidence value is 1.0, which means no evidence of a real loss. That is under both 'fine' limits (0.5 points and 0.25 places). With a typical team's later plan the loss is bigger (+2.95 points), so the grade depends on Ferrari's own follow-up plan, which it actually ran. Staying out was reasonable. The stop dropped him into a pack of cars on fresh hards around P11, and Las Vegas has a high chance of a safety car or VSC (about 1.2 times the average track, with random VSCs simulated), so a couple more laps kept open the chance of a cheaper stop. The risk of waiting was Antonelli, 2.4 s behind on similar tyres: he was the nearest car that could have stopped first and come out ahead.",
+   "alternatives": [
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box at the end of lap 27 for the new mediums, then run to the end (24 laps, inside the 26 laps the data supports for a medium stint).",
+     "note": "The simulator's choice: 10.50 expected points and 5.91 average finishing place, against 10.45 points and 6.02 for staying out."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out on the hards and box on lap 29 for mediums, as Ferrari did.",
+     "note": "The team's call. It gives up very little and keeps the chance of a stop under a safety car or VSC, but runs the hards about a lap past the 27-lap stint the data supports (the team's call is judged as run)."
+    }
+   ],
+   "context": "Hindsight: the simulator's records show Ferrari's real stop came on lap 29, for mediums. No race or hidden-information research was run, because the call was graded fine and not flagged. Two flags from earlier in the race: stewards were investigating a lap-15 Turn 14 incident involving Albon and Hamilton (Albon later got a 5-second penalty for causing a collision), and Antonelli, the car behind, was carrying a 5-second penalty for a false start.",
+   "expert_note": null,
+   "sources": [
+    "get_decision(2025, 22, HAM, 27)",
+    "simulate(2025, 22, HAM, 27)",
+    "circuit_card(2025, 22)",
+    "race_timeline(2025, 22, until_lap=27)",
+    "rival-scout and tyre-scout helpers (numbers checked against the tool results above)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.3477855000000001,
+  "turns": 3,
+  "seconds": 57.1
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0389144
+ },
+ "earlier": []
+}

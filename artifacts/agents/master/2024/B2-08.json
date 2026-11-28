@@ -1,0 +1,87 @@
+{
+ "case": {
+  "case_id": "B2-08",
+  "year": 2024,
+  "round": 18,
+  "event": "Singapore Grand Prix",
+  "driver": "LEC",
+  "lap": 30,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "research_assisted",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "if we pit now we are behind ham, rus, and have no chance to pass them. still this is the case for AI to learn when to correctly extend a stint.",
+  "p_audit": null,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "questionable",
+   "author_call": "STAY",
+   "confidence": "medium",
+   "notes": "the issue is that it is hard to pass other car on singapore, similar as the b2-01, the tyre differentiation is a common strategy in F1. the model need to understand this. on a track such as singapore if you follow pace as car ahead, you can never pass it. tyre differentiation can generate advantage and pass the car later. also fresh air can give car some potential."
+  },
+  "recheck_id": "Br-03"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Leclerc staying out on 29-lap-old mediums at the start of lap 30 in Singapore can't be graded: the simulator abstained because, with one new hard set and 33 laps left, it had no other plan the car could run that the data supports.",
+   "grade": "abstained",
+   "situation": "Leclerc was P4 at the start of lap 30, with 33 laps to go counting that one. He had not stopped yet and was on mediums that were 29 laps old. Verstappen, 2.1 s ahead, was in the pit lane fitting new hards. Russell was the next car behind at 7.0 s, already on 2-lap-old hards. Ferrari's only new set was one hard. A green-flag stop cost about 27.4 s and would have dropped him 5 places, rejoining about 2.3 s ahead of the next car.",
+   "why": "The simulator did not judge this call. Its reason: \"no alternative the car could run under its own plan (tyre sets left, supported stint length)\". Its rules say an alternative may never run a tyre set longer than the longest stint the data supports at that moment, unless the team's own plan ran that compound at least as long. Boxing now would have meant running the one new hard set for the last 33 laps, and the simulator did not count that as a supported stint. Pirelli's sheet listed 4 used softs before the race, but their wear and availability were unknown, so they could not be used either. This means the call can't be judged. It does not mean the call was fine or that it was wrong. On track nothing was forcing a stop: there was no undercut threat (the nearest car behind, Russell, had already stopped and was 7.0 s back), and the flag was green.",
+   "alternatives": [
+    {
+     "action": "Stay out (team's call)",
+     "plan": "Keep running the 29-lap mediums, then box later for the new hards to the end."
+    },
+    {
+     "action": "Box now for hards",
+     "plan": "Fit the one new hard set at the end of lap 30 and run 33 laps to the flag. The simulator did not test this because the data did not support a hard stint that long."
+    },
+    {
+     "action": "Box now for softs or mediums",
+     "plan": "Not available: no new sets of either were left, and the condition of the used softs was unknown."
+    }
+   ],
+   "context": "There was no post-race research, because the call was not flagged or contested. At this lap the field was mid pit cycle: Russell (lap 27), Pérez (lap 28) and Verstappen, Hülkenberg, Colapinto and Ocon (lap 29) had all switched from mediums to hards. Piastri and Tsunoda were still on 29-lap mediums like Leclerc. Singapore has a high neutralisation rate: in earlier seasons about 80% of races had a SC, VSC or red flag. Staying out keeps the chance of a cheaper stop under a safety car (the simulator prices that stop at 60% of the green cost). That is general reasoning, not a verdict.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 18, LEC, 30)",
+    "mcp__pace__simulate(2024, 18, LEC, 30)",
+    "mcp__pace__race_timeline(2024, 18, until_lap=30)",
+    "mcp__pace__circuit_card / mcp__pace__tyre_inventory (via tyre-scout)",
+    "rival-scout summary (checked against race_timeline)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.23153819999999997,
+  "turns": 14,
+  "seconds": 46.3
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.030931900000000005
+ },
+ "earlier": []
+}

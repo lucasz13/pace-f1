@@ -1,0 +1,100 @@
+{
+ "case": {
+  "case_id": "B1c-04",
+  "year": 2024,
+  "round": 14,
+  "event": "Belgian Grand Prix",
+  "driver": "ALO",
+  "lap": 13,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "yes if we going one stop lap12 for hard might be early.",
+  "p_audit": null,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "defensible",
+   "author_call": "PIT_HARD",
+   "confidence": "medium",
+   "notes": "Wrong capture of the model, ALO box for hard in this race. and maybe STAY is better. is model decided based on existing knowledge or based on live situation. the stay looks super correct. "
+  },
+  "recheck_id": "Br-02"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Alonso's lap-13 stop for hards at Spa is graded best. The simulator leaned slightly towards a few more laps on the old mediums, but separate scoring runs rate the stop no worse, and slightly better.",
+   "grade": "best",
+   "situation": "At the start of lap 13 of the Belgian GP, Alonso was P4 with 32 laps to go, this one included. He was 7.8 s behind Norris and 2.8 s ahead of Hamilton. He was on mediums 12 laps old, now 1.51 s a lap slower than a new set, and had not stopped yet. Hamilton, Pérez and Piastri had boxed a lap earlier and sat behind him on tyres 1 lap old. Leclerc was in the pit lane fitting new hards and would come out 4.2 s behind. A green-flag stop costs about 18.5 s and would drop Alonso 10 places, rejoining about 1.2 s ahead of the next car. He had new sets left of soft 6, medium 1 and hard 1.",
+   "why": "The simulator's first pick was to stay out and box on lap 16 (7.53 points against 6.38 for the real stop in the runs that chose it). But runs scored separately from those put the real call 0.70 points and 0.55 places ahead. So in the least damning check there is no loss, which is why the grade is best. There was only one model version (snapshot) and the evidence is 0.93; anything at 1 or below means no evidence of a loss. Boxing now was a sensible defence against an undercut, where the car behind stops first and gains time on fresh tyres. Four cars close behind (Hamilton, Leclerc, Pérez, Piastri) were already on fresh tyres. New hards wear far more slowly than mediums here (0.054 against 0.126 s per lap), so every extra lap on the old mediums gave those cars more chance to pass Alonso through the stops. Staying out had its own case: nobody ahead had stopped and he was in clean air. That is why the two options score so close.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 16, then run to the end with one more stop",
+     "note": "The simulator's first pick: 7.53 points in its choosing runs, but separate scoring runs put it behind the real call"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out one more lap and box on lap 14",
+     "note": "7.44 points in the choosing runs"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 17 or 18",
+     "note": "7.41 and 6.50 points in the choosing runs; the old mediums keep losing time"
+    },
+    {
+     "action": "PIT_HARD",
+     "plan": "Box now for new hards (the real call); hards can run up to 27 laps, so the rest of the race still needs another stop",
+     "note": "The team's call. Scored 0.70 points better in the independent scoring runs"
+    }
+   ],
+   "context": "Post-race research was not run. The call was not flagged and the scoring shows no loss, so neither research nor the hidden-information check was needed. A quirk in the labels: the simulator's preferred option (stay out) is not the team's call, yet the grade is best. That is because the grade follows the robust loss, and here the loss is below zero.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 14, ALO, 13)",
+    "mcp__pace__simulate(2024, 14, ALO, 13)",
+    "rival-scout (mcp__pace__race_timeline, mcp__pace__get_decision)",
+    "tyre-scout (mcp__pace__tyre_inventory, mcp__pace__circuit_card, mcp__pace__simulate)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.2150572,
+  "turns": 13,
+  "seconds": 45.2
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0338694
+ },
+ "earlier": []
+}

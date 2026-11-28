@@ -1,0 +1,147 @@
+{
+ "schema": "pace_v5_blind_review/1",
+ "batch": "pace_v5_blind_2024_b1",
+ "exported_at": "2026-10-16T00:53:08.207Z",
+ "items": [
+  "B1-01",
+  "B1-02",
+  "B1-03",
+  "B1-04",
+  "B1-05",
+  "B1-06",
+  "B1-07",
+  "B1-08",
+  "B1-09",
+  "B1-10",
+  "B1-11",
+  "B1-12",
+  "B1-13",
+  "B1-14",
+  "B1-15",
+  "B1-16",
+  "B1-17",
+  "B1-18",
+  "B1-19",
+  "B1-20",
+  "B1-21",
+  "B1-22",
+  "B1-23",
+  "B1-24",
+  "B1-25",
+  "B1-26",
+  "B1-27",
+  "B1-28"
+ ],
+ "answers": {
+  "B1-01": {
+   "verdict": "defensible",
+   "call": "PIT_HARD",
+   "conf": "medium",
+   "remember": "partly",
+   "notes": "It seems that the tyre degradation is horrible this race and 2 stop is a popular strategy. so box under VSC for hard is correct but Stroll hit other people's car during VSC in lap29, so that his mistake not in-race strategy mistake. this causes himself 10 second penalty. we should exclude personal mistake causing error. ",
+   "saved_at": "2026-10-15T04:03:38.318Z"
+  },
+  "B1-02": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "One stop strategy actually is the best for this race so nice strategy, the final p11 is caused by stroll mistake or terrible tyre wear. ",
+   "saved_at": "2026-10-15T04:25:40.018Z"
+  },
+  "B1-03": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "we need to ask why pit hard this early for undercut or what? ai need to give better reason. there is no pit stop window or enough vsc",
+   "saved_at": "2026-10-15T04:27:48.290Z",
+   "changed_after_reveal": true,
+   "first_verdict": "questionable",
+   "first_call": "PIT_MEDIUM"
+  },
+  "B1-04": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "make box for medium is okay, this should review aston martin practice data to see medium or hard which tyre they prefer. overall no terrible errors. i checked the data, it seems that over this weekend, aston car tyre degradation is terrible. ",
+   "saved_at": "2026-10-15T04:35:37.588Z"
+  },
+  "B1-28": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "partly",
+   "notes": "The reason is ALO only has 1 soft and 2 mediums for the main race. unlike other competitors who has hard tyre so they can have better strategy. ALO has to pit more. ",
+   "saved_at": "2026-10-16T00:08:01.332Z"
+  },
+  "B1-08": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "RIC was hit by stroll, so the team call is fine but back luck.",
+   "saved_at": "2026-10-16T00:10:51.095Z"
+  },
+  "B1-06": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": null,
+   "notes": "This race SAR is team test demo, so we might need to remove those outlier during the setup. ",
+   "saved_at": "2026-10-16T00:11:57.703Z"
+  },
+  "B1-27": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "This is a good team collaboration. MAG slow down the other cars to create a gap for HUL to pit. ",
+   "saved_at": "2026-10-16T00:13:56.085Z"
+  },
+  "B1-11": {
+   "verdict": "defensible",
+   "call": "PIT_SOFT",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "Unlike HUL, Mercedes do not have 1-2 driver, so Hamilton does not have a coverage to help him to create that gap, and extend medium tyres that long eventually hurt his race. Also hamilton start with medium, he needs to change a compound, so he cannot pit for medium",
+   "saved_at": "2026-10-16T00:47:01.111Z"
+  },
+  "B1-19": {
+   "verdict": "defensible",
+   "call": "PIT_SOFT",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "Same answer as b1-11",
+   "saved_at": "2026-10-16T00:47:59.700Z"
+  },
+  "B1-26": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "because previous 2 cars crash, so RUS is now leading. any call do not destroy the plan.",
+   "saved_at": "2026-10-16T00:49:43.005Z",
+   "changed_after_reveal": true,
+   "first_verdict": "defensible",
+   "first_call": "PIT_SOFT"
+  },
+  "B1-25": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "no major error this race. regular strategy",
+   "saved_at": "2026-10-16T00:52:12.510Z"
+  },
+  "B1-24": {
+   "verdict": "defensible",
+   "call": "PIT_HARD",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "This is FIA order. need to follow it.",
+   "saved_at": "2026-10-16T00:52:56.045Z"
+  }
+ }
+}

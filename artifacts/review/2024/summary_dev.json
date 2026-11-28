@@ -1,0 +1,249 @@
+{
+ "review_version": "sets_d109",
+ "year": 2024,
+ "points_all": 2927,
+ "points_masked": 2858,
+ "penalty_points_removed": 8,
+ "full_reviewed": 225,
+ "e_stage": "confirm",
+ "confirmed": 2,
+ "test_family": "confirmation candidates",
+ "by_delta": {
+  "1.0": {
+   "max_robust_e": 1.0,
+   "family": 2,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flags_q0.05": 0,
+   "rate_q0.05": 0.0,
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flags_q0.1": 0,
+   "rate_q0.1": 0.0,
+   "flagged_q0.2": [],
+   "withheld_q0.2": [],
+   "flags_q0.2": 0,
+   "rate_q0.2": 0.0
+  },
+  "2.0": {
+   "max_robust_e": 1.0,
+   "family": 2,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flags_q0.05": 0,
+   "rate_q0.05": 0.0,
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flags_q0.1": 0,
+   "rate_q0.1": 0.0,
+   "flagged_q0.2": [],
+   "withheld_q0.2": [],
+   "flags_q0.2": 0,
+   "rate_q0.2": 0.0
+  },
+  "3.0": {
+   "max_robust_e": 1.0,
+   "family": 2,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flags_q0.05": 0,
+   "rate_q0.05": 0.0,
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flags_q0.1": 0,
+   "rate_q0.1": 0.0,
+   "flagged_q0.2": [],
+   "withheld_q0.2": [],
+   "flags_q0.2": 0,
+   "rate_q0.2": 0.0
+  },
+  "5.0": {
+   "max_robust_e": 1.0,
+   "family": 2,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flags_q0.05": 0,
+   "rate_q0.05": 0.0,
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flags_q0.1": 0,
+   "rate_q0.1": 0.0,
+   "flagged_q0.2": [],
+   "withheld_q0.2": [],
+   "flags_q0.2": 0,
+   "rate_q0.2": 0.0
+  }
+ },
+ "final": {
+  "1.0": {
+   "family": 2,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flagged_q0.2": [],
+   "withheld_q0.2": []
+  },
+  "2.0": {
+   "family": 2,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flagged_q0.2": [],
+   "withheld_q0.2": []
+  }
+ },
+ "top": [
+  {
+   "year": 2024,
+   "round": 10,
+   "driver_id": "PER",
+   "lap": 31,
+   "reasons": "stop",
+   "actual": "PIT_MEDIUM",
+   "robust_loss_points": 1.3984375,
+   "robust_loss_positions": 0.9140625
+  },
+  {
+   "year": 2024,
+   "round": 3,
+   "driver_id": "LEC",
+   "lap": 9,
+   "reasons": "stop",
+   "actual": "PIT_HARD",
+   "robust_loss_points": 1.109375,
+   "robust_loss_positions": 0.4609375
+  },
+  {
+   "year": 2024,
+   "round": 10,
+   "driver_id": "PER",
+   "lap": 30,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.890625,
+   "robust_loss_positions": 0.6875
+  },
+  {
+   "year": 2024,
+   "round": 6,
+   "driver_id": "PIA",
+   "lap": 40,
+   "reasons": "stop",
+   "actual": "PIT_MEDIUM",
+   "robust_loss_points": 0.8828125,
+   "robust_loss_positions": 1.015625
+  },
+  {
+   "year": 2024,
+   "round": 14,
+   "driver_id": "LEC",
+   "lap": 25,
+   "reasons": "stop",
+   "actual": "PIT_HARD",
+   "robust_loss_points": 0.84375,
+   "robust_loss_positions": 0.1875
+  },
+  {
+   "year": 2024,
+   "round": 3,
+   "driver_id": "RUS",
+   "lap": 8,
+   "reasons": "stop+undercut",
+   "actual": "PIT_HARD",
+   "robust_loss_points": 0.609375,
+   "robust_loss_positions": 0.375
+  },
+  {
+   "year": 2024,
+   "round": 7,
+   "driver_id": "PIA",
+   "lap": 22,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.4921875,
+   "robust_loss_positions": 0.078125
+  },
+  {
+   "year": 2024,
+   "round": 6,
+   "driver_id": "HUL",
+   "lap": 28,
+   "reasons": "stop+neutral+precursor",
+   "actual": "PIT_MEDIUM",
+   "robust_loss_points": 0.453125,
+   "robust_loss_positions": -0.296875
+  },
+  {
+   "year": 2024,
+   "round": 1,
+   "driver_id": "TSU",
+   "lap": 12,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.453125,
+   "robust_loss_positions": 0.140625
+  },
+  {
+   "year": 2024,
+   "round": 11,
+   "driver_id": "PER",
+   "lap": 51,
+   "reasons": "stop",
+   "actual": "PIT_MEDIUM",
+   "robust_loss_points": 0.4375,
+   "robust_loss_positions": 0.1484375
+  },
+  {
+   "year": 2024,
+   "round": 7,
+   "driver_id": "VER",
+   "lap": 22,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.4296875,
+   "robust_loss_positions": 0.09375
+  },
+  {
+   "year": 2024,
+   "round": 1,
+   "driver_id": "ALB",
+   "lap": 12,
+   "reasons": "undercut",
+   "actual": "STAY",
+   "robust_loss_points": 0.421875,
+   "robust_loss_positions": 0.359375
+  },
+  {
+   "year": 2024,
+   "round": 4,
+   "driver_id": "HUL",
+   "lap": 33,
+   "reasons": "stop",
+   "actual": "PIT_HARD",
+   "robust_loss_points": 0.421875,
+   "robust_loss_positions": 0.1875
+  },
+  {
+   "year": 2024,
+   "round": 1,
+   "driver_id": "PIA",
+   "lap": 11,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.3984375,
+   "robust_loss_positions": 0.1875
+  },
+  {
+   "year": 2024,
+   "round": 4,
+   "driver_id": "RUS",
+   "lap": 37,
+   "reasons": "stop",
+   "actual": "PIT_MEDIUM",
+   "robust_loss_points": 0.390625,
+   "robust_loss_positions": 0.1953125
+  }
+ ]
+}

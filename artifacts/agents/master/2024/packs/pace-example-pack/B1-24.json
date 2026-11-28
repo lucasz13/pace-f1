@@ -1,0 +1,103 @@
+{
+ "case": {
+  "case_id": "B1-24",
+  "year": 2024,
+  "round": 23,
+  "event": "Qatar Grand Prix",
+  "driver": "NOR",
+  "lap": 45,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "PIT_HARD",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "This is FIA order. need to follow it.",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Norris boxing on lap 45 was graded fine: the simulator very slightly prefers waiting a few laps, but the stop was him serving a 10-second stop/go penalty.",
+   "grade": "fine",
+   "situation": "Norris started lap 45 in P2, 0.6 s behind Verstappen and 2.1 s ahead of Leclerc, with 13 laps to go. He was on hards 9 laps old, with 3 stops made and one new hard set left. Everyone around him was on hards of 9-10 laps after the safety-car stops on laps 35-37. Race control had just given him a 10-second stop/go penalty for failing to slow under yellow flags.",
+   "why": "The simulator would have stayed out and stopped later, with lap 49 its best option. But it rates the team's lap-45 stop only 0.11 points and 0.14 positions worse, in its one model version. That is inside the 'fine' band (under 0.5 points and under 0.25 positions). Any stop at this point cost about 28.2 s and about 13 places, so when it happened changed little. The penalty forced a trip down the pit lane anyway, and serving it straight away is the normal, low-risk choice. The simulator's options treat the stop as a free choice, so this has gone to the expert.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 49 (the simulator's pick, 0.44 expected points)",
+     "note": "Probably outside the window for serving the penalty"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 50 (0.34 expected points)",
+     "note": "Probably outside the window for serving the penalty"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 46 (0.31 expected points)"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 48 (0.28 expected points)"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 47 (0.25 expected points, the same as the team's call)"
+    }
+   ],
+   "context": "Hindsight: the FIA race report says Norris pitted on lap 45 to serve the 10-second stop/go and dropped to last. One Formula1.com video puts the penalty on lap 46. The Race says the penalty dropped him from P2 to 15th and cost about 35 s. Motorsport Magazine says the stewards dealt with two safety cars before giving it. Team boss Andrea Stella: 'We checked the data – effectively, Lando stays flat out.' Norris: 'I'm not an idiot, if there's a yellow flag I know I need to slow down.' No damage or car problem was reported. Sources disagree on whether a stop/go must be served within two or three laps, and none says whether he fitted hards at this stop. He finished P10 with 2 points.",
+   "expert_note": "Sent to the expert: the lap-45 stop was the forced serving of a 10-second stop/go penalty (confirmed by the FIA race report). The simulator treats it as an optional stop with the normal cost and prefers delaying it to lap 49/50, which is probably outside the allowed window.",
+   "sources": [
+    "get_decision(2024, 23, NOR, 45)",
+    "simulate(2024, 23, NOR, 45)",
+    "circuit_card(2024, 23)",
+    "outcome(2024, 23, NOR)",
+    "rival-scout (race_timeline)",
+    "tyre-scout (tyre_inventory)",
+    "https://fia.com/news/f1-verstappen-takes-controlled-qatar-grand-prix-after-norris-drops-back-due-penalty",
+    "https://www.formula1.com/en/video/2024-qatar-grand-prix-norris-drops-from-p2-to-last-after-being-handed-10-second-stop-go-penalty.1817261418175396382",
+    "https://www.the-race.com/formula-1/i-f-ed-it-up-norris-makes-no-excuses-for-costly-qatar-f1-penalty",
+    "https://www.formula1.com/en/latest/article/we-have-lost-any-sense-of-proportion-stellas-verdict-on-penalty-that-dropped.BdNcNicIK4Ht7pbNvCd5M",
+    "https://www.motorsportmagazine.com/archive/article/february-2025/71/the-qatar-gp-yellow-flag-that-cost-lando-norris-a-chance-of-f1-victory",
+    "https://www.formula1.com/en/latest/article/the-beginners-guide-to-f1-penalties.5lne3FfE8IXpGOagsmfq90"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.5999447000000001,
+  "turns": 3,
+  "seconds": 103.6
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.042641500000000006
+ },
+ "earlier": []
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "pace_v5_blind_review/1",
+ "batch": "pace_v5_blind_2024_b1b",
+ "exported_at": "2026-10-21T18:43:10.934Z",
+ "items": [
+  "B1b-01",
+  "B1b-02",
+  "B1b-03",
+  "B1b-04",
+  "B1b-05",
+  "B1b-06",
+  "B1b-07",
+  "B1b-08",
+  "B1b-09",
+  "B1b-10",
+  "B1b-11",
+  "B1b-12",
+  "B1b-13",
+  "B1b-14"
+ ],
+ "answers": {
+  "B1b-01": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "partly",
+   "notes": "a good strategy. pit early might still fight with competitors. this track is hard to pass ahead cars even if have speed advantage. tyre difference is the good choice. ",
+   "saved_at": "2026-10-21T17:04:37.726Z"
+  },
+  "B1b-12": {
+   "verdict": "questionable",
+   "call": "PIT_HARD",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "undercut is important for this race. but again we need data to support early pit one stop is doable. again model call did not reflect the rule of the race. you need 2 compounds for dry race.",
+   "saved_at": "2026-10-21T17:06:55.756Z"
+  },
+  "B1b-13": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "need to see if the SC is out or not. pit hard 45 or 46 might not have difference.",
+   "saved_at": "2026-10-21T17:10:28.957Z"
+  },
+  "B1b-11": {
+   "verdict": "defensible",
+   "call": "PIT_MEDIUM",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "",
+   "saved_at": "2026-10-21T17:28:33.689Z"
+  },
+  "B1b-10": {
+   "verdict": "defensible",
+   "call": "PIT_HARD",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "remember to check the available tyre. i think you still have this wrong.",
+   "saved_at": "2026-10-21T17:29:21.934Z"
+  }
+ }
+}

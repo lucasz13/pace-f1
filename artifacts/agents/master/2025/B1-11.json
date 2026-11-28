@@ -1,0 +1,103 @@
+{
+ "case": {
+  "case_id": "B1-11",
+  "year": 2025,
+  "round": 6,
+  "event": "Miami Grand Prix",
+  "driver": "HAM",
+  "lap": 28,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "PIT_MEDIUM",
+  "author_verdict": "defensible",
+  "author_call": "PIT_MEDIUM",
+  "confidence": "medium",
+  "remembered_race": "partly",
+  "notes": "",
+  "p_audit": null,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "round": 6,
+   "lap": 32,
+   "src": "inc",
+   "author_verdict": "defensible",
+   "author_call": "PIT_MEDIUM",
+   "confidence": "medium",
+   "notes": "check the lap number again. i think HAM pit lap28 in this race."
+  },
+  "recheck_id": "B1r-03"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Boxing Hamilton from old hards to mediums under the lap-28 VSC in Miami matches the simulator's pick, and every option that stayed out and stopped later scored worse.",
+   "grade": "best",
+   "situation": "Hamilton started lap 28 in P7 (timing position) on 27-lap-old hard tyres and had not stopped yet. Verstappen was 0.7 s ahead and Antonelli 2.7 s behind; both had just fitted new hards. Teammate Leclerc was P4. A virtual safety car (VSC) had just come out, Hamilton could still reach the pit entry, and Ferrari had a new soft, medium and hard set left. Most cars around him had already made their one stop, from mediums to hards.",
+   "why": "The simulator's preferred call is the team's call: box for mediums now. Its one model version agrees, so the robust loss (the loss in the most forgiving model version) is 0 points. Every 'stay out, stop later' option scored worse. The best of them, stopping on lap 31, came out about 1.35 points lower for Hamilton and Leclerc scored together (9.03 against 10.38). The VSC is the key: the simulator puts a stop under a VSC at about 80% of the 19.0 s green-flag cost, and a VSC can end within a lap or two. The hards were losing about 1.51 s a lap against a new set, so a stop was due anyway. 30 laps were left, a little more than the 27-lap stint the data supports for mediums or hards; the simulator judges the team's own plan as it was actually run, so this limit does not count against the call. A green-flag stop at that moment would have dropped him about 10 places. No car near him could undercut him (gain the place by stopping first), because the cars behind had already stopped.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out on the old hards and make the real stop on lap 31 instead",
+     "note": "Best of the stay-out options: 9.03 points against 10.38 for boxing now (Hamilton and Leclerc scored together)"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 32",
+     "note": "8.91 points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 33",
+     "note": "8.78 points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out one more lap and stop on lap 29",
+     "note": "8.47 points; the cheap stop under the VSC may be gone by then"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and stop on lap 30",
+     "note": "8.31 points"
+    }
+   ],
+   "context": "Post-race research was not run, because the grade is 'best' and not flagged. The rival and tyre scouts' reports match the decision data. Verstappen, Antonelli and Albon had all fitted new hards on laps 25 to 26, and Hamilton was the only car in that group still on old tyres.",
+   "expert_note": null,
+   "sources": [
+    "get_decision(2025, 6, HAM, 28)",
+    "simulate(2025, 6, HAM, 28)",
+    "circuit_card(2025, 6)",
+    "race_timeline(2025, 6, until_lap=28)",
+    "rival-scout and tyre-scout reports (checked against the tools above)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.32707769999999997,
+  "turns": 3,
+  "seconds": 51.0
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0346919
+ },
+ "earlier": []
+}

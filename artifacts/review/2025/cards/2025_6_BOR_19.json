@@ -1,0 +1,258 @@
+{
+ "key": "2025_6_BOR_19",
+ "state": {
+  "lap": 19,
+  "laps_left": 39,
+  "position": 13,
+  "gap_ahead_s": 3.6,
+  "gap_behind_s": 1.3,
+  "compound": "MEDIUM",
+  "tyre_age": 18,
+  "stops_so_far": 0,
+  "flag": null,
+  "teammate_position": {
+   "HUL": 14
+  },
+  "reasons": [
+   "stop"
+  ],
+  "tyre_sets": {
+   "SOFT": 0,
+   "MEDIUM": 1,
+   "HARD": 2
+  },
+  "pit_loss_s": 21.3,
+  "rejoin_green": {
+   "places_lost": 5,
+   "gap_to_next_behind_after_s": 2.4
+  },
+  "incident": null,
+  "new_sets_left": {
+   "SOFT": 0,
+   "MEDIUM": 1,
+   "HARD": 2
+  },
+  "pre_race_tyre_source": null,
+  "tyre_inventory_basis": "weekend_reconstruction",
+  "pre_race_used_sets": null,
+  "verified_used_sets_left": {}
+ },
+ "actual": "PIT_HARD",
+ "arms": [
+  {
+   "model": "snapshot",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L20",
+   "loss_points": 0.0703125,
+   "loss_points_se": 0.13728221556839804,
+   "loss_positions": 0.5,
+   "e": 0.9304686411075255
+  },
+  {
+   "model": "snapshot",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L21",
+   "loss_points": 0.046875,
+   "loss_points_se": 0.12833128678660977,
+   "loss_positions": 0.3671875,
+   "e": 0.9309749784296808
+  },
+  {
+   "model": "wear-25",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L23",
+   "loss_points": 0.078125,
+   "loss_points_se": 0.14988897424886846,
+   "loss_positions": 0.2578125,
+   "e": 1.0
+  },
+  {
+   "model": "wear-25",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L20",
+   "loss_points": 0.1484375,
+   "loss_points_se": 0.1345239143506992,
+   "loss_positions": 0.2578125,
+   "e": 0.9683235867446394
+  },
+  {
+   "model": "wear+25",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L24",
+   "loss_points": 0.0859375,
+   "loss_points_se": 0.1707683480900357,
+   "loss_positions": 0.65625,
+   "e": 0.8213746931170559
+  },
+  {
+   "model": "wear+25",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L20",
+   "loss_points": -0.046875,
+   "loss_points_se": 0.23368500796549752,
+   "loss_positions": 0.25,
+   "e": 0.853360700108531
+  },
+  {
+   "model": "prior-wear",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L21",
+   "loss_points": 0.2578125,
+   "loss_points_se": 0.1565680203578294,
+   "loss_positions": 0.4296875,
+   "e": 1.0
+  },
+  {
+   "model": "prior-wear",
+   "continuation": "typ",
+   "selected": "PIT_HARD",
+   "selected_note": "real call",
+   "loss_points": 0.0,
+   "loss_points_se": 0.0,
+   "loss_positions": 0.0,
+   "e": 1.0
+  }
+ ],
+ "robust": {
+  "loss_points": -0.046875,
+  "loss_positions": 0.0,
+  "e": 0.8213746931170559,
+  "n_arms": 8
+ },
+ "hindsight": {
+  "selected": "STAY",
+  "note": "real stop deferred to L23",
+  "loss_points": 0.828125,
+  "loss_positions": 0.3984375
+ },
+ "c_best": {
+  "selected": "STAY",
+  "note": "stay out, then the DP optimum [(20, 'MEDIUM'), (39, 'HARD')]",
+  "loss_points": -0.1015625,
+  "loss_positions": -0.046875
+ },
+ "luck": {
+  "expected_points_actual": 0.546875,
+  "expected_points_best": 1.359375,
+  "real_points": 0.0,
+  "real_position": 18,
+  "quadrant": "good call / bad luck"
+ },
+ "screens": {
+  "race-control incident within 2 laps": {
+   "fires": false,
+   "detail": "none"
+  },
+  "car later retired": {
+   "fires": true,
+   "detail": "Retired"
+  },
+  "fastest-lap stop": {
+   "fires": false,
+   "detail": "no"
+  }
+ },
+ "grade": "alternative",
+ "flagged": false,
+ "cannot_see": [
+  "team radio and driver feedback (tyre feel, damage, a car problem)",
+  "tyre temperatures, blistering or graining beyond what lap times show",
+  "the team's own pre-race plan, wear of retained used tyre sets and pit-crew readiness",
+  "onboard and TV pictures: race-control messages lag what the pit wall sees",
+  "weather radar and track evolution beyond the lap times so far"
+ ],
+ "notes": [],
+ "sim_call": "STAY",
+ "curve": null,
+ "view": {
+  "why": "STAY (real stop deferred to L21) edges it in the runs that pick the option (7 of 8 model variants), but separate scoring runs rate the team's call no worse: -0.05 points, +0.00 positions",
+  "options": [
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L21",
+    "points": 1.36,
+    "positions": 11.78,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L24",
+    "points": 1.34,
+    "positions": 11.66,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L22",
+    "points": 1.31,
+    "positions": 11.69,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L23",
+    "points": 1.11,
+    "positions": 11.8,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L20",
+    "points": 0.83,
+    "positions": 12.28,
+    "team_call": false
+   },
+   {
+    "action": "PIT_HARD",
+    "note": "real call",
+    "points": 0.55,
+    "positions": 12.59,
+    "team_call": true
+   }
+  ],
+  "scored_cars": "BOR",
+  "wear_s_per_lap": {
+   "SOFT": 0.081,
+   "MEDIUM": 0.073,
+   "HARD": 0.069
+  },
+  "new_tyre_pace_s": {
+   "SOFT": 0.13,
+   "MEDIUM": 0.0,
+   "HARD": 0.2
+  },
+  "current_tyre": {
+   "compound": "MEDIUM",
+   "age": 18,
+   "slower_than_new_s_per_lap": 1.31
+  },
+  "supported_stint_laps": {
+   "MEDIUM": 20,
+   "HARD": 27,
+   "SOFT": 17
+  },
+  "tyre_sets": {
+   "new": {
+    "SOFT": 0,
+    "MEDIUM": 1,
+    "HARD": 2
+   },
+   "used_ages": {}
+  },
+  "pit_loss_s": 21.3,
+  "rejoin_green": {
+   "places_lost": 5,
+   "gap_to_next_behind_after_s": 2.4
+  },
+  "gap_ahead_s": 3.6,
+  "gap_behind_s": 1.3,
+  "basis": "Live view at the end of L18: pace and tyre wear fitted on this race's laps so far (snapshot model). The verdict is the smallest loss over 4 model variants (prior-wear, snapshot, wear+25, wear-25), continuing with the team's own later plan (own) and a typical team's later plan (typ)."
+ }
+}

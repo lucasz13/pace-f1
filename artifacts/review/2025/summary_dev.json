@@ -1,0 +1,282 @@
+{
+ "review_version": "sets_d109",
+ "year": 2025,
+ "points_all": 3110,
+ "points_masked": 2980,
+ "penalty_points_removed": 7,
+ "full_reviewed": 197,
+ "e_stage": "confirm",
+ "confirmed": 1,
+ "test_family": "confirmation candidates",
+ "by_delta": {
+  "1.0": {
+   "max_robust_e": 1.0,
+   "family": 1,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flags_q0.05": 0,
+   "rate_q0.05": 0.0,
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flags_q0.1": 0,
+   "rate_q0.1": 0.0,
+   "flagged_q0.2": [],
+   "withheld_q0.2": [],
+   "flags_q0.2": 0,
+   "rate_q0.2": 0.0
+  },
+  "2.0": {
+   "max_robust_e": 1.0,
+   "family": 1,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flags_q0.05": 0,
+   "rate_q0.05": 0.0,
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flags_q0.1": 0,
+   "rate_q0.1": 0.0,
+   "flagged_q0.2": [],
+   "withheld_q0.2": [],
+   "flags_q0.2": 0,
+   "rate_q0.2": 0.0
+  },
+  "3.0": {
+   "max_robust_e": 1.0,
+   "family": 1,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flags_q0.05": 0,
+   "rate_q0.05": 0.0,
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flags_q0.1": 0,
+   "rate_q0.1": 0.0,
+   "flagged_q0.2": [],
+   "withheld_q0.2": [],
+   "flags_q0.2": 0,
+   "rate_q0.2": 0.0
+  },
+  "5.0": {
+   "max_robust_e": 1.0,
+   "family": 1,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flags_q0.05": 0,
+   "rate_q0.05": 0.0,
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flags_q0.1": 0,
+   "rate_q0.1": 0.0,
+   "flagged_q0.2": [],
+   "withheld_q0.2": [],
+   "flags_q0.2": 0,
+   "rate_q0.2": 0.0
+  }
+ },
+ "final": {
+  "1.0": {
+   "family": 4,
+   "flagged_q0.05": [
+    [
+     23,
+     "NOR",
+     7
+    ],
+    [
+     23,
+     "PIA",
+     8
+    ]
+   ],
+   "withheld_q0.05": [],
+   "flagged_q0.1": [
+    [
+     23,
+     "NOR",
+     7
+    ],
+    [
+     23,
+     "PIA",
+     8
+    ]
+   ],
+   "withheld_q0.1": [],
+   "flagged_q0.2": [
+    [
+     23,
+     "NOR",
+     7
+    ],
+    [
+     23,
+     "PIA",
+     8
+    ]
+   ],
+   "withheld_q0.2": []
+  },
+  "2.0": {
+   "family": 4,
+   "flagged_q0.05": [],
+   "withheld_q0.05": [],
+   "flagged_q0.1": [],
+   "withheld_q0.1": [],
+   "flagged_q0.2": [],
+   "withheld_q0.2": []
+  }
+ },
+ "top": [
+  {
+   "year": 2025,
+   "round": 24,
+   "driver_id": "RUS",
+   "lap": 14,
+   "reasons": "stop",
+   "actual": "PIT_HARD",
+   "robust_loss_points": 1.03125,
+   "robust_loss_positions": 0.4296875
+  },
+  {
+   "year": 2025,
+   "round": 4,
+   "driver_id": "NOR",
+   "lap": 30,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.71875,
+   "robust_loss_positions": 0.15625
+  },
+  {
+   "year": 2025,
+   "round": 22,
+   "driver_id": "HAM",
+   "lap": 27,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.4921875,
+   "robust_loss_positions": 0.1953125
+  },
+  {
+   "year": 2025,
+   "round": 21,
+   "driver_id": "PIA",
+   "lap": 36,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.4921875,
+   "robust_loss_positions": 0.015625
+  },
+  {
+   "year": 2025,
+   "round": 4,
+   "driver_id": "LEC",
+   "lap": 30,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.4765625,
+   "robust_loss_positions": 0.125
+  },
+  {
+   "year": 2025,
+   "round": 10,
+   "driver_id": "BEA",
+   "lap": 16,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.4296875,
+   "robust_loss_positions": -0.1171875
+  },
+  {
+   "year": 2025,
+   "round": 9,
+   "driver_id": "PIA",
+   "lap": 21,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.4296875,
+   "robust_loss_positions": 0.109375
+  },
+  {
+   "year": 2025,
+   "round": 16,
+   "driver_id": "OCO",
+   "lap": 31,
+   "reasons": "undercut",
+   "actual": "STAY",
+   "robust_loss_points": 0.375,
+   "robust_loss_positions": 0.234375
+  },
+  {
+   "year": 2025,
+   "round": 23,
+   "driver_id": "ALB",
+   "lap": 32,
+   "reasons": "stop",
+   "actual": "PIT_MEDIUM",
+   "robust_loss_points": 0.375,
+   "robust_loss_positions": -0.0078125
+  },
+  {
+   "year": 2025,
+   "round": 4,
+   "driver_id": "ALB",
+   "lap": 10,
+   "reasons": "undercut",
+   "actual": "STAY",
+   "robust_loss_points": 0.359375,
+   "robust_loss_positions": 0.1640625
+  },
+  {
+   "year": 2025,
+   "round": 4,
+   "driver_id": "VER",
+   "lap": 9,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.328125,
+   "robust_loss_positions": 0.1328125
+  },
+  {
+   "year": 2025,
+   "round": 9,
+   "driver_id": "ALO",
+   "lap": 27,
+   "reasons": "undercut",
+   "actual": "STAY",
+   "robust_loss_points": 0.3203125,
+   "robust_loss_positions": 0.2109375
+  },
+  {
+   "year": 2025,
+   "round": 16,
+   "driver_id": "OCO",
+   "lap": 33,
+   "reasons": "undercut",
+   "actual": "STAY",
+   "robust_loss_points": 0.3125,
+   "robust_loss_positions": 0.234375
+  },
+  {
+   "year": 2025,
+   "round": 11,
+   "driver_id": "OCO",
+   "lap": 12,
+   "reasons": "undercut",
+   "actual": "STAY",
+   "robust_loss_points": 0.3046875,
+   "robust_loss_positions": -0.0078125
+  },
+  {
+   "year": 2025,
+   "round": 15,
+   "driver_id": "STR",
+   "lap": 6,
+   "reasons": "window",
+   "actual": "STAY",
+   "robust_loss_points": 0.2890625,
+   "robust_loss_positions": 0.0859375
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+# Information the team had at a decision and the public feed did not (D-113).
+#
+# A team sees its own car: tyre pressures, damage, power unit alarms. The public
+# feed (timing, race control, broadcast radio) often shows it only later, or never.
+# Such a call is not a free strategy choice, so:
+#   * live advice (`review.live`) uses an entry from `known_from_lap`, as the team
+#     would: `effect: must_stop` removes "stay out" and ranks only the tyre to fit;
+#   * comparisons (`scripts/bench_*.py`) report these calls on their own and leave
+#     them out of the strategy scores.
+#
+# Every entry needs a public `source` that shows the team knew. `public_from_lap`
+# is when that source appeared; when it is later than the decision, the public
+# feed could not have known (the reason to record it here).
+#
+# Fields: id, year, round, driver, known_from_lap, until_lap (default: known_from_lap),
+#         kind (puncture | damage | car_issue | ...), effect (must_stop | note),
+#         public_from_lap, source, note.
+entries:
+  - id: TI-2025-21-VER-7
+    year: 2025
+    round: 21            # São Paulo
+    driver: VER
+    known_from_lap: 7    # boxed on lap 7 under the VSC
+    kind: puncture
+    effect: must_stop
+    public_from_lap: 8
+    source: >-
+      Team radio, lap 8 (after the stop): "So we think we picked up a front right
+      puncture Max and that was the reason for the box."
+    note: >-
+      Nothing public before the stop: no race-control message about car 1, and lap 6
+      was a normal lap (78.5 s, field median 78.3 s). Known case K4.

@@ -1,0 +1,56 @@
+{
+ "case": {
+  "case_id": "B2-01",
+  "year": 2024,
+  "round": 6,
+  "event": "Miami Grand Prix",
+  "driver": "SAI",
+  "lap": 23,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "research_assisted",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "",
+  "p_audit": null
+ },
+ "master": {
+  "card": {
+   "headline": "Sainz staying out on lap 23 at Miami 2024 when a VSC came out was the simulator's own call (grade: best). Boxing for hards scored almost exactly the same, so this was a near coin-flip.",
+   "grade": "best",
+   "situation": "Sainz was P3 on mediums that were 22 laps old and had not stopped yet. He was 2.3 s behind Piastri, 5.8 s behind leader Verstappen and 3.7 s ahead of Norris, and all three were on 22-lap mediums too. A VSC (virtual safety car: everyone has to run at a set slower pace) had just been declared at the start of the lap. Sainz could still reach the pit entry, but the flag had been out for 0.0 s. His only new set left was one hard. Teammate Leclerc was P5, 16.3 s behind, on hards that were 3 laps old.",
+   "why": "The simulator's only model version picked staying out, the same as Ferrari. So the loss is 0.0 points and the evidence against the call is e = 1.0, which means none. The two options were nearly tied. Staying out scored 28.0 team points against 27.94 for boxing for hards now, which meant moving the real lap-27 stop forward to lap 23. In the simulator, a stop under a VSC costs 0.8 of the 19.6 s green-flag stop. That saving is real but not big. A green-flag stop at that moment would have dropped him 3 places, and a stop on lap 23 would have left 35 laps on one hard set when the model reckons a hard lasts about 27 laps. The three cars around him were on the same tyres and had not stopped either. So staying out kept him level with them, and keeping the stop for later did not cost him much.",
+   "alternatives": [
+    {
+     "action": "PIT_HARD",
+     "plan": "Box on lap 23 under the VSC for the one new hard set, then run to the end (35 laps)",
+     "note": "Scored 27.94 points against 28.0 for staying out: practically level. The cheaper VSC stop is offset by a very long final stint."
+    }
+   ],
+   "context": "Not flagged and not contested, so no post-race research was needed. The simulator's alternative says Sainz's real stop came on lap 27 for hards. Nothing that happened later is used to judge this call.",
+   "expert_note": null,
+   "sources": [
+    "pace.get_decision(2024, 6, SAI, 23)",
+    "pace.simulate(2024, 6, SAI, 23)",
+    "pace.circuit_card(2024, 6)",
+    "pace.race_timeline(2024, 6, until_lap=23)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.16522320000000001,
+  "turns": 13,
+  "seconds": 36.5
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0458544
+ },
+ "earlier": []
+}

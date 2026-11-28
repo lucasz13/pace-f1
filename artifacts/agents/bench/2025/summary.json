@@ -1,0 +1,17 @@
+{
+ "full":{
+  "cases":9,
+  "cards":9,
+  "keeps locked grade":"100%",
+  "checker approves, first pass":"44%",
+  "checker approves, final":"56%",
+  "expert note when author says questionable\/wrong":"0\/1",
+  "expert note when author says defensible":"1\/8",
+  "reason coverage (mean)":"0.56",
+  "cards contradicting an author reason":2,
+  "judge: overall agrees":"56%",
+  "cost (USD)":5.02,
+  "unsupported claims per card (audit)":0.78,
+  "cards with no unsupported claim":"5\/9"
+ }
+}

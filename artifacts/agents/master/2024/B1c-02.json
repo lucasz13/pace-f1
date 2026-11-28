@@ -1,0 +1,87 @@
+{
+ "case": {
+  "case_id": "B1c-02",
+  "year": 2024,
+  "round": 20,
+  "event": "Mexico City Grand Prix",
+  "driver": "PIA",
+  "lap": 39,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "PIT_HARD",
+  "confidence": "high",
+  "remembered_race": "yes",
+  "notes": "if model call another decision, for example stay, it need to give a suggestion when to pit and why. current model view did not tell.",
+  "p_audit": 0.00350385423966363,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Boxing Piastri for hards at the end of lap 39 matches the simulator's own call: graded best.",
+   "grade": "best",
+   "situation": "Piastri ran P6 at the start of lap 39 with 33 laps to go. He was still on his starting mediums, 38 laps old and about 1.9 s a lap slower than a new set, and had made no stops. Hamilton was 4.8 s ahead and Verstappen 2.3 s behind, both on hards that were 10 and 12 laps old. Lawson (4.4 s behind) and Colapinto (6.7 s behind) were also still on their first set, with 38 laps on it. A green-flag stop cost about 22.5 s and would drop him 8 places, rejoining about 0.5 s ahead of the next car. He had one new hard, one new medium and four new softs left.",
+   "why": "The simulator's preferred call is the team's call, box for hards, so the loss is 0.0 points. Only one model version ran here (the snapshot model fitted on this race's laps), and it agrees. Waiting one more lap scores almost the same (3.09 against 3.12 expected points). Each later lap costs more: 2.88 points for a lap 41 stop and 2.56 for lap 44, because the 38-lap mediums are already at the longest stint the data supports. The hard wears slowest (0.018 s per lap against 0.05 for the medium) and is supported for 38 laps, enough for the 33 left. The soft is supported for only 17. No stops by nearby cars on laps 36-38 forced the timing. Verstappen behind had already stopped, so there was no undercut to cover.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out one more lap, box for hards on lap 40, then run to the end",
+     "note": "3.09 expected points against 3.12, almost a tie"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box for hards on lap 41, then run to the end",
+     "note": "2.88 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box for hards on lap 42, then run to the end",
+     "note": "2.84 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box for hards on lap 43 or 44, then run to the end",
+     "note": "2.69 and 2.56 expected points; the old mediums keep losing time"
+    }
+   ],
+   "context": "I did not run post-race research. The call was not flagged and the team's choice matches the simulator's, so this is not a contested case.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 20, PIA, 39)",
+    "mcp__pace__simulate(2024, 20, PIA, 39)",
+    "rival-scout via mcp__pace__race_timeline(2024, 20, until lap 39)",
+    "tyre-scout via mcp__pace__tyre_inventory and mcp__pace__circuit_card(2024, 20)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.25814360000000003,
+  "turns": 3,
+  "seconds": 52.2
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.034814399999999995
+ },
+ "earlier": []
+}

@@ -1,0 +1,153 @@
+{
+ "case": {
+  "case_id": "B1-25",
+  "year": 2024,
+  "round": 10,
+  "event": "Spanish Grand Prix",
+  "driver": "GAS",
+  "lap": 14,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "PIT_MEDIUM",
+  "author_verdict": "defensible",
+  "author_call": "PIT_MEDIUM",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "yeah the model call might not be wrong. but model can provide several option to box.",
+  "p_audit": 0.00350385423966363,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "defensible",
+   "author_call": "PIT_MEDIUM",
+   "confidence": "medium",
+   "notes": "no major error this race. regular strategy"
+  },
+  "recheck_id": "Br-04"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Gasly's stop for mediums at the end of lap 14 is graded best: the simulator's pick of staying one more lap is only a hair ahead, and separate scoring runs rate the team's stop no worse.",
+   "grade": "best",
+   "situation": "At the start of lap 14 Gasly was P7, 3.4 s behind Leclerc and 1.4 s ahead of Piastri, with 53 laps to go. He was on softs that were 16 laps old, already about 1.38 s a lap slower than a new set. He had not stopped yet and had one new medium and one new hard left, but no new softs. His teammate Ocon, in P9, had just stopped for mediums on lap 13. Piastri, right behind him, was on softs just as old, so he was the only car close enough to undercut Gasly or follow him in.",
+   "why": "Every simulated run here used one model version (the snapshot model). In those runs, staying out and stopping on lap 15 came out on top, at 17.12 points against 16.44 for the team's stop. But separate scoring runs rated the team's stop no worse: its robust loss is -1.22 points and -0.69 places, which means it scored slightly better. The evidence that it lost anything (e_robust 1.0) is no evidence at all. That is why the locked grade is best, even though the simulator's own pick was to wait a lap. Stopping now made sense. The softs were already 16 laps old against a supported soft stint of 17 laps, Piastri was close behind on the same tyres, and the stop would drop Gasly 4 places but bring him out about 0.9 s ahead of the next car. The option scores are close together and do not get steadily worse the longer he waits (waiting until lap 18 scores higher than waiting until lap 17). So read them as small differences in one model, not as a clear wear effect.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out on the softs, stop on lap 15, then continue with the team's later plan",
+     "note": "Simulator's pick in the option-choosing runs: 17.12 points, 15.34 positions"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out, stop on lap 16, then the team's later plan",
+     "note": "16.47 points, 15.66 positions"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out, stop on lap 17, then the team's later plan",
+     "note": "15.38 points, 16.16 positions"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out, stop on lap 18, then the team's later plan",
+     "note": "16.44 points, 15.62 positions"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out, stop on lap 19, then the team's later plan",
+     "note": "15.69 points, 15.94 positions"
+    }
+   ],
+   "context": "Post-race review. The call was not flagged, so I did not research what happened afterwards and did not run the hidden-information check. The race result was not used.",
+   "expert_note": null,
+   "sources": [
+    "get_decision(2024, 10, GAS, 14)",
+    "simulate(2024, 10, GAS, 14): verdict, view.options, view.supported_stint_laps, method.stint_limits, method.grading",
+    "rival-scout (race_timeline, get_decision)",
+    "tyre-scout (tyre_inventory, circuit_card, simulate)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.2184759,
+  "turns": 14,
+  "seconds": 41.7
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0317744
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Boxing Gasly for mediums at the end of lap 14 is graded \"best\": the simulator's own pick was one more lap on the softs, but separate scoring runs rate the team's stop no worse, so the team's call gives up nothing.",
+     "grade": "best",
+     "situation": "At the start of lap 14 of the Spanish Grand Prix, with 53 laps to go, Gasly was P7. Leclerc was 3.4 s ahead and Piastri 1.4 s behind. Gasly's softs were 16 laps old and about 1.38 s per lap slower than a new set. He had not stopped yet and had one new medium and one new hard left. His teammate Ocon (P9) had boxed for mediums on lap 13, and a green-flag stop cost about 21.5 s, dropping him 4 places and rejoining him about 0.9 s ahead of the next car.",
+     "why": "In the runs that pick the best option, the simulator chose staying out one more lap and stopping on lap 15 (17.12 points across Gasly and Ocon, against 16.44 for the real stop). But the separate scoring runs, which are what count for the grade, rate the team's stop no worse. They put it about 1.22 points and 0.69 positions better (robust loss -1.22), so there is no loss to explain. Only one model version (the \"snapshot\" model, fitted on this race's laps so far) was run. The data at the decision supported a soft stint of only about 17 laps, so the old softs had roughly one lap left. Piastri was 1.4 s behind on softs of the same age, so he was the car best placed to undercut Gasly if he stayed out. Stopping now removed that risk, and Ocon had pitted for mediums a lap earlier. The tool option list puts all the stop laps from 14 to 19 close together, so the timing of this stop made little difference.",
+     "alternatives": [
+      {
+       "action": "STAY",
+       "plan": "One more lap on the 16-lap-old softs, then box on lap 15",
+       "note": "The simulator's pick in the selection runs (17.12 points); the scoring runs rate the real stop no worse"
+      },
+      {
+       "action": "STAY",
+       "plan": "Two more laps on softs, box on lap 16",
+       "note": "16.47 points, about the same as the real stop"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out to lap 17, 18 or 19 before boxing",
+       "note": "15.38 to 16.44 points; this runs the softs past the roughly 17-lap stint the data supported, and Piastri could undercut"
+      }
+     ],
+     "context": "Post-race research was not requested: the call is not flagged, the grade is \"best\" and there is no loss to explain.",
+     "expert_note": null,
+     "sources": [
+      "get_decision(2024, 10, GAS, 14)",
+      "simulate(2024, 10, GAS, 14)",
+      "circuit_card(2024, 10)",
+      "race_timeline via rival-scout",
+      "tyre_inventory via tyre-scout"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.2478145,
+    "turns": 16,
+    "seconds": 53.8
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "Staying out to lap 17, 18 or 19 \"runs the softs past the roughly 17-lap stint the data supported\" and that is why those options score lower",
+       "problem": "simulate.method.stint_limits says an alternative never runs a tyre set longer than the supported stint, unless the team's own plan runs that compound at least as long. The tool results give no support for blaming the lower scores on over-running the softs. The card presents this as the cause of the lower points, but the data do not show that."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.0372094
+   }
+  }
+ ]
+}

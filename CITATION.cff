@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it as below."
+title: "PACE-F1: an open harness for reviewing in-race Formula 1 strategy calls"
+authors:
+  - family-names: Liu
+    given-names: Zelong
+version: 0.1.0
+date-released: 2026-11-30
+license: MIT
+keywords:
+  - formula-1
+  - race-strategy
+  - simulation
+  - decision-review
+  - llm-agents

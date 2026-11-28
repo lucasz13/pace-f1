@@ -1,0 +1,167 @@
+{
+ "case": {
+  "case_id": "B1c-02",
+  "year": 2024,
+  "round": 20,
+  "event": "Mexico City Grand Prix",
+  "driver": "PIA",
+  "lap": 39,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "PIT_HARD",
+  "confidence": "high",
+  "remembered_race": "yes",
+  "notes": "if model call another decision, for example stay, it need to give a suggestion when to pit and why. current model view did not tell.",
+  "p_audit": 0.00350385423966363,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Boxing Piastri for hards at the end of lap 39 was the best call: his 38-lap mediums were wearing fast, and every option that waited longer scored lower in the simulator.",
+   "grade": "best",
+   "situation": "At the start of lap 39 of 71 in Mexico City, Piastri was P6 and had not stopped yet. Hamilton was 4.8 s ahead and Verstappen 2.3 s behind, both on hards that were 10 and 12 laps old. Piastri's mediums were 38 laps old. The simulator puts them about 1.9 s per lap slower than a new set. He had one new hard, one new medium and four new softs left. Two cars close behind had not stopped either: Lawson (P8, 4.4 s back) and Colapinto (P9, 6.7 s back), both on hards 38 laps old. A green-flag stop cost about 22.5 s and would drop him 8 places, rejoining about 0.5 s ahead of the next car.",
+   "why": "The team's call (box now for hards) is also the simulator's first choice, so there is no loss. The simulator gives it 3.12 points. Staying out one more lap scores almost the same (3.09). Waiting longer scores less each lap, down to 2.56 by lap 44, because the old mediums lose more time every lap. With 33 laps to go, a new hard can reach the end: the data supports hard stints of up to 38 laps. Softs are supported for only 17 laps. Lawson and Colapinto still had a stop to make, so waiting would have given either of them the chance to stop first. Their tyres are older than Piastri's, but they are on hards, which wear more slowly. The simulator only partly weighs a specific undercut or cover between named cars: its rivals follow a behaviour model learned from real races. So the advantage of stopping first is in the scores only in part. That does not change the result, because the team's call already scores best.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out on the mediums and box for hards at the end of lap 40, then run to the end.",
+     "note": "3.09 points, just behind the team's call."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box for hards at the end of lap 41, then run to the end.",
+     "note": "2.88 points."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box for hards at the end of lap 42, then run to the end.",
+     "note": "2.84 points."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box for hards at the end of lap 43, then run to the end.",
+     "note": "2.69 points."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box for hards at the end of lap 44, then run to the end.",
+     "note": "2.56 points."
+    }
+   ],
+   "context": "In earlier seasons here, 55% of strategies were one-stops, and medium then hard was the most common tyre sequence. That is the plan Piastri was on. These figures describe strategies, not race winners. No research was requested: the call matches the simulator and is not flagged.",
+   "expert_note": null,
+   "sources": [
+    "get_decision(2024, 20, PIA, 39)",
+    "simulate(2024, 20, PIA, 39)",
+    "circuit_card(2024, 20)",
+    "race_timeline(2024, 20, until_lap=39)",
+    "tyre_inventory(2024, 20, PIA, 39), via tyre-scout"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.26300560000000006,
+  "turns": 15,
+  "seconds": 42.7
+ },
+ "checker": {
+  "check": {
+   "decision": "revise",
+   "issues": [
+    {
+     "claim": "Their tyres are older than Piastri's, but they are on hards, which wear more slowly.",
+     "problem": "Lawson and Colapinto are on hards 38 laps old (F7, F8). Piastri's mediums are also 38 laps old (S2). Their tyres are the same age as his, not older."
+    }
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.0363794
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Boxing Piastri for hards on lap 39 in Mexico City was the best call: it matches the simulator's choice, though waiting one more lap would have scored almost the same.",
+     "grade": "best",
+     "situation": "Piastri was P6 at the start of lap 39 with 33 laps to go and had not stopped yet. He was on mediums that were 38 laps old and about 1.9 s a lap slower than a new set. Hamilton was 4.8 s ahead and Verstappen 2.3 s behind, both on hards that had already been fitted. Every car in the top five had already stopped. Piastri had one new hard, one new medium and four new softs left. The flag was green and nothing was showing in race control.",
+     "why": "The team's call and the simulator's call are the same: box now for hards. There is no loss, and the one model version agrees. The tyre was the reason. At 38 laps old the medium was as far into a stint as this race's data supports, and it was losing about 1.9 s a lap to a new set. Hards wear the slowest here, at 0.018 s per lap per lap of age against 0.05 s for mediums, and the data supports a 38-lap hard stint, so one new hard covers the 33 laps left. The margins were very small. Staying out one more lap and boxing on lap 40 scored 3.09 points against 3.12 for boxing now, with the same average finish. Each later lap made the score a little worse, down to 2.56 points for a stop on lap 44. No car close behind had yet to stop and could undercut him, so there was no timing battle to win by waiting. The stop costs about 22.5 s under green and drops him 8 places. That cost is the same on any of these laps, and a safety car would have cut it, but Mexico City has fewer safety cars than an average track.",
+     "alternatives": [
+      {
+       "action": "STAY",
+       "plan": "Stay out on the 38-lap mediums, box for hards on lap 40, then run to the end",
+       "note": "3.09 points against 3.12, with the same 8.88 average finish. Almost a tie."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out two laps, box for hards on lap 41, then run to the end",
+       "note": "2.88 points, 9.03 average finish."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out three laps, box for hards on lap 42, then run to the end",
+       "note": "2.84 points, 9.03 average finish."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out four or five laps, box for hards on lap 43 or 44, then run to the end",
+       "note": "2.69 and 2.56 points. Waiting costs more each lap as the mediums fade."
+      }
+     ],
+     "context": "This is a post-race review. The call was not flagged and not contested, so I did not run any post-race research and did not use the race result. Usual strategies at this track (circuit card): about 55% of earlier races were won on one stop, and medium then hard was the most common sequence. Piastri's plan fits that pattern.",
+     "expert_note": null,
+     "sources": [
+      "mcp__pace__get_decision(2024, 20, PIA, 39)",
+      "mcp__pace__simulate(2024, 20, PIA, 39)",
+      "mcp__pace__circuit_card(2024, 20)",
+      "rival-scout (mcp__pace__race_timeline, mcp__pace__get_decision)",
+      "tyre-scout (mcp__pace__tyre_inventory, mcp__pace__simulate)"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.21219079999999998,
+    "turns": 14,
+    "seconds": 39.4
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "No car close behind had yet to stop and could undercut him, so there was no timing battle to win by waiting.",
+       "problem": "The tool results show LAW (P8, 4.4 s behind) and COL (P9, 6.7 s behind) on HARD tyres that are 38 laps old. Neither has stopped, and both are close behind. The claim is contradicted. The card also gives no evidence for the undercut conclusion."
+      },
+      {
+       "claim": "about 55% of earlier races were won on one stop",
+       "problem": "The circuit card gives stops_share of 0.55 for one stop. That is the share of strategies, not the share of races won on a one-stop. The card does not say who won."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.03707440000000001
+   }
+  }
+ ]
+}

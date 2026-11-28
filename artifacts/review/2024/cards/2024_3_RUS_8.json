@@ -1,0 +1,359 @@
+{
+ "key": "2024_3_RUS_8",
+ "state": {
+  "lap": 8,
+  "laps_left": 51,
+  "position": 5,
+  "gap_ahead_s": 3.3,
+  "gap_behind_s": 0.6,
+  "compound": "MEDIUM",
+  "tyre_age": 7,
+  "stops_so_far": 0,
+  "flag": null,
+  "teammate_position": {
+   "HAM": 14
+  },
+  "reasons": [
+   "stop",
+   "undercut"
+  ],
+  "tyre_sets": {
+   "SOFT": 0,
+   "MEDIUM": 0,
+   "HARD": 2
+  },
+  "pit_loss_s": 22.3,
+  "rejoin_green": {
+   "places_lost": 8,
+   "gap_to_next_behind_after_s": 3.5
+  },
+  "incident": null,
+  "new_sets_left": {
+   "SOFT": 0,
+   "MEDIUM": 0,
+   "HARD": 2
+  },
+  "pre_race_tyre_source": null,
+  "tyre_inventory_basis": "weekend_reconstruction",
+  "pre_race_used_sets": null,
+  "verified_used_sets_left": {}
+ },
+ "actual": "PIT_HARD",
+ "arms": [
+  {
+   "model": "snapshot",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L9",
+   "loss_points": 1.3828125,
+   "loss_points_se": 0.7566243780941297,
+   "loss_positions": 0.796875,
+   "e": 0.6993848956470414
+  },
+  {
+   "model": "snapshot",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L13",
+   "loss_points": 1.265625,
+   "loss_points_se": 0.465926123367239,
+   "loss_positions": 0.7578125,
+   "e": 0.9028860006123177
+  },
+  {
+   "model": "wear-25",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L13",
+   "loss_points": 1.0390625,
+   "loss_points_se": 0.43193199578751995,
+   "loss_positions": 0.7578125,
+   "e": 0.7247108975409093
+  },
+  {
+   "model": "wear-25",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L9",
+   "loss_points": 1.875,
+   "loss_points_se": 0.7556382555352438,
+   "loss_positions": 1.0546875,
+   "e": 0.5590380663650455
+  },
+  {
+   "model": "wear+25",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L13",
+   "loss_points": 1.3125,
+   "loss_points_se": 0.4464081828865052,
+   "loss_positions": 0.859375,
+   "e": 0.6705700646304769
+  },
+  {
+   "model": "wear+25",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L9",
+   "loss_points": 1.421875,
+   "loss_points_se": 0.7326242953551875,
+   "loss_positions": 0.78125,
+   "e": 0.7176357869044927
+  },
+  {
+   "model": "prior-wear",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L13",
+   "loss_points": 0.6875,
+   "loss_points_se": 0.5114041481606357,
+   "loss_positions": 0.4765625,
+   "e": 0.6985294073685084
+  },
+  {
+   "model": "prior-wear",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L9",
+   "loss_points": 1.8125,
+   "loss_points_se": 0.7763379040975538,
+   "loss_positions": 0.8125,
+   "e": 0.6313050676257129
+  },
+  {
+   "model": "overtake-x0.5",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L13",
+   "loss_points": 1.2734375,
+   "loss_points_se": 0.4785912269037556,
+   "loss_positions": 0.890625,
+   "e": 0.8556557435921737
+  },
+  {
+   "model": "overtake-x0.5",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L9",
+   "loss_points": 1.515625,
+   "loss_points_se": 0.7825125133430045,
+   "loss_positions": 0.890625,
+   "e": 0.652395676165281
+  },
+  {
+   "model": "overtake-x2",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L13",
+   "loss_points": 1.5078125,
+   "loss_points_se": 0.46374408300950715,
+   "loss_positions": 1.0859375,
+   "e": 0.8401585576738406
+  },
+  {
+   "model": "overtake-x2",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L9",
+   "loss_points": 0.7890625,
+   "loss_points_se": 0.7616106165675836,
+   "loss_positions": 0.5078125,
+   "e": 0.8583989814882793
+  },
+  {
+   "model": "rivals-react-x3",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L12",
+   "loss_points": 0.9375,
+   "loss_points_se": 0.4487446948779476,
+   "loss_positions": 0.5078125,
+   "e": 0.9555102040816327
+  },
+  {
+   "model": "rivals-react-x3",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L9",
+   "loss_points": 1.3515625,
+   "loss_points_se": 0.8206241206007545,
+   "loss_positions": 0.71875,
+   "e": 0.5454324970325708
+  },
+  {
+   "model": "pitloss-2",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L13",
+   "loss_points": 0.9375,
+   "loss_points_se": 0.4480587502781163,
+   "loss_positions": 0.5859375,
+   "e": 0.7541297974729411
+  },
+  {
+   "model": "pitloss-2",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L9",
+   "loss_points": 1.5859375,
+   "loss_points_se": 0.721704373497312,
+   "loss_positions": 0.953125,
+   "e": 0.6471043188973411
+  },
+  {
+   "model": "pitloss+2",
+   "continuation": "own",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L12",
+   "loss_points": 0.609375,
+   "loss_points_se": 0.44702570967807764,
+   "loss_positions": 0.375,
+   "e": 0.8451766045965947
+  },
+  {
+   "model": "pitloss+2",
+   "continuation": "typ",
+   "selected": "STAY",
+   "selected_note": "real stop deferred to L9",
+   "loss_points": 1.671875,
+   "loss_points_se": 0.8281249999999999,
+   "loss_positions": 0.9765625,
+   "e": 0.7612039813052345
+  }
+ ],
+ "robust": {
+  "loss_points": 0.609375,
+  "loss_positions": 0.375,
+  "e": 0.5454324970325708,
+  "n_arms": 18
+ },
+ "hindsight": {
+  "selected": "STAY",
+  "note": "real stop deferred to L12",
+  "loss_points": 1.9296875,
+  "loss_positions": 1.109375
+ },
+ "c_best": {
+  "selected": "STAY",
+  "note": "stay out, then the DP optimum [(20, 'HARD'), (46, 'HARD')]",
+  "loss_points": 2.046875,
+  "loss_positions": 1.453125
+ },
+ "luck": {
+  "expected_points_actual": 9.265625,
+  "expected_points_best": 11.515625,
+  "real_points": 0.0,
+  "real_position": "18+17",
+  "quadrant": "good call / bad luck"
+ },
+ "screens": {
+  "race-control incident within 2 laps": {
+   "fires": false,
+   "detail": "none"
+  },
+  "car later retired": {
+   "fires": true,
+   "detail": "Retired"
+  },
+  "fastest-lap stop": {
+   "fires": false,
+   "detail": "no"
+  }
+ },
+ "grade": "alternative",
+ "flagged": false,
+ "cannot_see": [
+  "team radio and driver feedback (tyre feel, damage, a car problem)",
+  "tyre temperatures, blistering or graining beyond what lap times show",
+  "the team's own pre-race plan, wear of retained used tyre sets and pit-crew readiness",
+  "onboard and TV pictures: race-control messages lag what the pit wall sees",
+  "weather radar and track evolution beyond the lap times so far"
+ ],
+ "notes": [],
+ "sim_call": "STAY",
+ "curve": null,
+ "view": {
+  "why": "STAY (real stop deferred to L13), preferred in 18 of 18 model variants. Loss of the team's call in the least damning variant: +0.61 points, +0.38 positions (this sets the grade)",
+  "options": [
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L13",
+    "points": 11.52,
+    "positions": 18.02,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L12",
+    "points": 10.77,
+    "positions": 18.34,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L11",
+    "points": 10.39,
+    "positions": 18.47,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L9",
+    "points": 9.97,
+    "positions": 19.02,
+    "team_call": false
+   },
+   {
+    "action": "STAY",
+    "note": "real stop deferred to L10",
+    "points": 9.66,
+    "positions": 19.22,
+    "team_call": false
+   },
+   {
+    "action": "PIT_HARD",
+    "note": "real call",
+    "points": 9.27,
+    "positions": 19.41,
+    "team_call": true
+   }
+  ],
+  "scored_cars": "HAM+RUS",
+  "wear_s_per_lap": {
+   "SOFT": 0.041,
+   "MEDIUM": 0.01,
+   "HARD": 0.0
+  },
+  "new_tyre_pace_s": {
+   "SOFT": 0.04,
+   "MEDIUM": 0.0,
+   "HARD": 0.19
+  },
+  "current_tyre": {
+   "compound": "MEDIUM",
+   "age": 7,
+   "slower_than_new_s_per_lap": 0.07
+  },
+  "supported_stint_laps": {
+   "MEDIUM": 20,
+   "HARD": 27,
+   "SOFT": 17
+  },
+  "tyre_sets": {
+   "new": {
+    "SOFT": 0,
+    "MEDIUM": 0,
+    "HARD": 2
+   },
+   "used_ages": {}
+  },
+  "pit_loss_s": 22.3,
+  "rejoin_green": {
+   "places_lost": 8,
+   "gap_to_next_behind_after_s": 3.5
+  },
+  "gap_ahead_s": 3.3,
+  "gap_behind_s": 0.6,
+  "basis": "Live view at the end of L7: pace and tyre wear fitted on this race's laps so far (snapshot model). The verdict is the smallest loss over 9 model variants (overtake-x0.5, overtake-x2, pitloss+2, pitloss-2, prior-wear, rivals-react-x3, snapshot, wear+25, wear-25), continuing with the team's own later plan (own) and a typical team's later plan (typ)."
+ }
+}

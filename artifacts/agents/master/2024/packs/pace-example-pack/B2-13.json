@@ -1,0 +1,183 @@
+{
+ "case": {
+  "case_id": "B2-13",
+  "year": 2024,
+  "round": 14,
+  "event": "Belgian Grand Prix",
+  "driver": "LEC",
+  "lap": 25,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "research_assisted",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "PIT_HARD",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "the model might not be wrong. remember this is a race so there can have multiple options. the reason team box this lap is to attach mercedes hamilton to try a undercut but failed. so if LEC did not try it this lap and did it in lap 27 or 28 is also fine but remember we need simulation of what piastri who might also attempt to undercut, we need to know his pace, and he might undercut LEC. for LEC this is pos2 or pos3 result debate in the end. ",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Leclerc's stop for a second set of hards on lap 25 was a fair choice (\"alternative\"). Every model version prefers staying out to about lap 28, but the gap is under one point and there is no real evidence the call cost anything.",
+   "grade": "alternative",
+   "situation": "At the start of lap 25 of the Belgian GP, with 20 laps to go, Leclerc ran P2 on hards that were 12 laps old. He had already stopped once. Hamilton led 2.4 s ahead on 13-lap-old hards. Piastri was 2.4 s behind Leclerc, also on 13-lap-old hards, and Russell was 6.8 s behind Leclerc on 14-lap-old hards. Leclerc had one new hard, one new medium and five new softs left. A stop under green cost about 19.0 s and would drop him 5 places, rejoining 5.7 s ahead of the next car. The flag was green with no incident.",
+   "why": "The simulator prefers staying out in all 18 model versions. Its best plan stays out and stops on lap 28: 15.98 expected points against 14.50 for boxing on lap 25. In the most forgiving model version, boxing on lap 25 cost +0.84 points and +0.19 places. The evidence score (e_robust 0.43) is below 1, which means no evidence of a real loss. The reason for the preference is wear, not tyre pace. In the simulator's model the hard loses only about 0.078 s per lap per lap of age, and Leclerc's hards were about 0.94 s per lap slower than a new set. A fresh hard would therefore be quicker, but a few more laps on the old set cost little. Stopping later also leaves a shorter last stint. Stopping now was still defensible. Piastri, 2.4 s behind on slightly older hards, was close enough to try an undercut (stopping first to gain the place on fresh tyres). Hamilton, 2.4 s ahead, was close enough to be undercut. A new hard was supported for up to 27 laps, well beyond the 20 laps left. The data do not show which of these motives the team had.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out, box for hards on lap 28, then run to the end",
+     "note": "Simulator's best: 15.98 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out, box on lap 29, then run to the end",
+     "note": "15.83 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out, box on lap 30, then run to the end",
+     "note": "15.66 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out, box on lap 26, then run to the end",
+     "note": "15.36 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out, box on lap 27, then run to the end",
+     "note": "15.19 expected points"
+    },
+    {
+     "action": "PIT_HARD",
+     "plan": "Box now for new hards, then run to the end (the team's call)",
+     "note": "14.50 expected points"
+    },
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box now for the new medium, then run to the end",
+     "note": "11.77 expected points, the weakest option"
+    }
+   ],
+   "context": "Hindsight, not used to judge the call: Leclerc made no further stop after lap 25 and finished P3 with 15 points. Because the call is unflagged, no outside research or hidden-information check was run.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 14, LEC, 25)",
+    "mcp__pace__simulate(2024, 14, LEC, 25)",
+    "mcp__pace__race_timeline(2024, 14, until_lap=25)",
+    "mcp__pace__tyre_inventory(2024, 14, LEC, 25) via tyre-scout",
+    "mcp__pace__circuit_card via tyre-scout",
+    "mcp__pace__outcome(2024, 14, LEC)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.281846,
+  "turns": 15,
+  "seconds": 52.0
+ },
+ "checker": {
+  "check": {
+   "decision": "revise",
+   "issues": [
+    {
+     "claim": "Stay out, box for hards on lap 28, then run to the end",
+     "problem": "The tool results give no compound for the deferred stop. They say only \"real stop deferred to L28\". The card presents hards as part of the simulator's plan, and the facts don't support that."
+    }
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.0417619
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Leclerc's lap-25 stop for a second set of hards at Spa was a fair alternative. The simulator would have waited about three more laps, but the cost is small and the evidence is weak.",
+     "grade": "alternative",
+     "situation": "Leclerc was P2 with 20 laps to go, 2.4 s behind Hamilton and 2.4 s ahead of Piastri. All three were on hards of almost the same age: Leclerc's were 12 laps old, Hamilton's and Piastri's 13. He had made one stop. He had one new hard, one new medium and five new softs left. A green-flag stop cost about 19.0 s and would drop him 5 places, rejoining about 5.7 s ahead of the next car. Russell was 6.8 s further back. No incident was showing and race control had issued no messages.",
+     "why": "All 18 model versions prefer staying out now and stopping a little later, most often on lap 28. The team's stop cost 0.84 points and 0.19 positions in the version least critical of it, and up to 4.9 points in the harshest one. The evidence score (e_robust) is 0.43. A score of 1 or less counts as no evidence that the call lost a point, so the grade is not flagged. The simulator's reason: Leclerc's hards were only 0.94 s per lap slower than a new set, and hards wear slowly here (0.078 s per lap). A new set brought no pace jump, so stopping early mostly meant more laps on the second set without gaining much. The team's view also makes sense. In a three-car fight split by 2.4 s each way, stopping first is how you try to pass Hamilton through the pits (an undercut). It also stops Piastri, on the same tyres, from doing that to you. A new hard could run 27 laps by the simulator's limits, so it easily reaches the end from lap 25.",
+     "alternatives": [
+      {
+       "action": "STAY",
+       "plan": "Stay out, box for hards around lap 28, then run to the end",
+       "note": "Simulator's best: 15.98 expected points vs 14.50 for the team's call"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out, box for hards around lap 29 or 30, then run to the end",
+       "note": "15.83 and 15.66 expected points"
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out one or two laps, box for hards on lap 26 or 27",
+       "note": "15.36 and 15.19 expected points"
+      },
+      {
+       "action": "PIT_HARD",
+       "plan": "Box now for hards, then run to the end (team's call)",
+       "note": "14.50 expected points, 3.47 expected finishing position"
+      },
+      {
+       "action": "PIT_MEDIUM",
+       "plan": "Box now for mediums, then run to the end",
+       "note": "Worst option: 11.77 expected points. A medium's supported stint is 20 laps, exactly the distance left"
+      }
+     ],
+     "context": "Not a flagged call, so no hindsight research was run. Judged only on what the pit wall knew at the start of lap 25.",
+     "expert_note": null,
+     "sources": [
+      "mcp__pace__get_decision(2024, 14, LEC, 25)",
+      "mcp__pace__simulate(2024, 14, LEC, 25)",
+      "mcp__pace__circuit_card(2024, 14)",
+      "mcp__pace__race_timeline (via rival-scout)",
+      "mcp__pace__tyre_inventory (via tyre-scout)"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.2281678,
+    "turns": 15,
+    "seconds": 42.7
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "A new set brought no pace jump, so stopping early mostly meant more laps on the second set without gaining much.",
+       "problem": "The tool results say Leclerc's 12-lap-old hards were 0.94 s per lap slower than a new set (view.current_tyre.slower_than_new_s_per_lap). A new hard would therefore be about 0.94 s per lap faster. The 0.0 figure in new_tyre_pace_s is only the offset between compounds, so it can't support a claim of no pace gain from a fresh set."
+      },
+      {
+       "claim": "Russell was 6.8 s further back.",
+       "problem": "The 6.8 s gap is measured from Leclerc (RUS +6.8 s). Piastri is at +2.4 s, so Russell is only 4.4 s behind Piastri. 'Further back' can be read as 6.8 s behind Piastri, which is wrong. The card should say 6.8 s behind Leclerc."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.0421419
+   }
+  }
+ ]
+}

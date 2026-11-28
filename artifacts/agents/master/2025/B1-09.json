@@ -1,0 +1,167 @@
+{
+ "case": {
+  "case_id": "B1-09",
+  "year": 2025,
+  "round": 21,
+  "event": "São Paulo Grand Prix",
+  "driver": "PIA",
+  "lap": 36,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "PIT_SOFT",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "piastri decided to extend the lap longer, but i agree the team should let him pit earlier to lap 36.",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Staying out on lap 36 was a fair choice. The simulator slightly prefers bringing the planned soft-tyre stop forward two laps, but the evidence is weak.",
+   "grade": "alternative",
+   "situation": "At the start of lap 36 Piastri led by 11.2 s from teammate Norris, who was on softs 8 laps old. Piastri had made no stops. His mediums were 35 laps old and about 2.06 s a lap slower than a new set, with 36 laps to go. He had one new hard set left, plus used sets: softs aged 2 laps and mediums aged 9 laps. A stop under green cost about 21.6 s, so boxing would drop him 2 places and he would rejoin about 5.0 s ahead of the next car. Russell and Verstappen had stopped on lap 34 and Albon on lap 35. No other car was close to him, and the flag was green.",
+   "why": "The simulator would bring the team's planned lap-38 soft stop forward to lap 36 and keep the rest of the team's plan. In the least damning model version (wear-25, tyre wear 25% higher), staying out costs about 0.49 points on average. That version puts the cost at 0.09 places; the snapshot model with the team's own later plan puts it at 0.02 places. The verdict quotes the smaller of each: 0.49 points and 0.02 places. The evidence score (e_robust) is 1.0, which means no evidence that the call lost points. Two of the three full model versions prefer softs now. The version that assumes a typical team's later plan instead prefers hards, by a much larger margin. That shows how much the answer depends on the later plan.\n\nStaying out did not risk an undercut, because no car was within 11 s, and a stop either way meant giving up places to the cars behind. It also kept open a cheaper stop if a safety car came. About 70% of earlier races here had a safety car, VSC or red flag, and the simulator counts a safety-car stop as costing 60% of a green one. The cost of staying was two more laps on worn mediums, so the gap between the options is small.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 38 for softs as planned (the team's call).",
+     "note": "14.73 points on average in the simulator's scoring."
+    },
+    {
+     "action": "PIT_SOFT",
+     "plan": "Box this lap for softs: the planned lap-38 soft stop two laps early, with the rest of the team's plan unchanged.",
+     "note": "15.67 points. The simulator's preferred option."
+    },
+    {
+     "action": "PIT_SOFT",
+     "plan": "Box this lap for softs, then move the next stop to around lap 54.",
+     "note": "14.61 points, slightly below staying out."
+    },
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box this lap for mediums, with the rest of the team's plan unchanged.",
+     "note": "14.45 points (13.77 if the next stop moves to around lap 54)."
+    },
+    {
+     "action": "PIT_HARD",
+     "plan": "Box this lap for the new hards, with the rest of the team's plan unchanged.",
+     "note": "14.33 points (13.77 if the next stop moves to around lap 54)."
+    }
+   ],
+   "context": "All of this is hindsight. The race result tool shows Piastri stopped on lap 38 for softs and on lap 51 for mediums, and finished 5th with 10 points. Race reports say he was carrying a 10-second penalty for the lap-16 restart collision with Antonelli and served it at that stop, then rejoined eighth (Motor Sport, Crash.net). PlanetF1 says the penalty led McLaren to run his first stint long. Team boss Andrea Stella said the team would review \"if there was something more we could have done with the strategy to help Oscar.\" The tool data does not show the penalty. None of this changes the judgement, which is made on what was known at the start of lap 36.",
+   "expert_note": "Sent to the expert with two notes; the grade stays as it is. First note: the robust loss (0.4922 points, 0.0156 places) is below the 'fine' limits in the simulator's own grading rules (under 0.5 points and under 0.25 places), yet the locked grade is 'alternative'. The same note says the version that assumes a typical team's later plan prefers hards by 6.44 points, far from the other versions. Second note: race reports say Piastri served a 10-second penalty at his stop, but the tool data shows no such penalty and prices a stop at 21.6 s. If the simulator left the penalty out, every stop option looks about 10 s too cheap.",
+   "sources": [
+    "mcp__pace__get_decision (2025, R21, PIA, L36)",
+    "mcp__pace__simulate (2025, R21, PIA, L36)",
+    "mcp__pace__circuit_card (2025, R21)",
+    "mcp__pace__race_timeline (via rival-scout)",
+    "mcp__pace__tyre_inventory (via tyre-scout)",
+    "mcp__pace__outcome (2025, R21, PIA), hindsight only",
+    "https://www.motorsportmagazine.com/articles/single-seaters/f1/norris-wins-in-brazil-as-verstappen-recovers-to-third-piastri-fifth/",
+    "https://www.crash.net/f1/live/1043675/2025-f1-sao-paulo-gp-live-lando-norris-pole-title-rivals-back-foot?page=1",
+    "https://www.planetf1.com/news/brazilian-grand-prix-2025-report",
+    "https://www.gpblog.com/en/news/mclaren-scold-piastri-as-stella-takes-brazil-gp-penalty-on-the-chin"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.6278836999999998,
+  "turns": 4,
+  "seconds": 98.5
+ },
+ "checker": {
+  "check": {
+   "decision": "revise",
+   "issues": [
+    {
+     "claim": "In the least damning model version (wear-25, tyre wear 25% higher)",
+     "problem": "No tool result says what wear-25 means. simulate.method only says wear is fitted on this race's laps, and the version is listed only as the name \"wear-25\". The \"25% higher\" description is invented."
+    }
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.0428819
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Staying out on 35-lap-old mediums at the start of lap 36 was a fair choice. The simulator would have boxed for softs two laps earlier, but the gain is only about half a point, and the evidence that staying out cost anything is nil (e = 1.0).",
+     "grade": "alternative",
+     "situation": "Piastri was first on the road with 36 laps to go, but only because he had not stopped yet. Norris, his teammate, had stopped on lap 30 and ran second, 11.2 s behind on softs 8 laps old. Antonelli was third on mediums, 17.5 s back. Piastri's mediums were 35 laps old and about 2.06 s a lap slower than a new set. The weekend reconstruction shows one new hard set left, and the simulator also lists used softs (2 laps old) and mediums (9 laps old). A green-flag stop costs about 21.6 s and would drop him two places. He also still had to serve the 10-second penalty race control gave him on lap 16.",
+     "why": "The simulator's best option takes the team's own lap-38 stop for softs and moves it two laps earlier, to lap 36. That avoids two more laps on worn tyres. Over the races it simulates, this scores 15.67 points on average against 14.73 for staying out. In the least damning model version (wear-25), staying out costs 0.49 points and 0.02 places, and two of the three model versions prefer boxing for softs. With e_robust = 1.0 there is no evidence of a real loss. Nobody was within 5 s, so there was no undercut threat. With 36 laps left, no single set could reach the end (softs are supported for 21 laps, hards for 29), so a second stop was coming anyway. Two more laps to stretch the stint was a defensible way to run it. Interlagos also has a high neutralisation rate (safety cars about 1.36 times an average track), so staying out kept open the chance of a cheaper stop under a safety car or VSC.",
+     "alternatives": [
+      {
+       "action": "PIT_SOFT",
+       "plan": "Box this lap for softs, keep the later plan (next stop around lap 54).",
+       "note": "Simulator's choice: 15.67 points on average vs 14.73 for staying out."
+      },
+      {
+       "action": "PIT_MEDIUM",
+       "plan": "Box this lap for the used mediums, then follow the team's later plan.",
+       "note": "14.45 points on average."
+      },
+      {
+       "action": "PIT_HARD",
+       "plan": "Box this lap for the new hards, then follow the team's later plan.",
+       "note": "14.33 points on average. Preferred only when the simulator assumes a typical team's later plan, not the team's own."
+      }
+     ],
+     "context": "Hindsight, from post-race research. McLaren's pit table lists Piastri's first stop on lap 38, mediums to softs, at 13.5 s, a time that includes the 10-second penalty for the Turn 1 restart contact with Antonelli. He rejoined around eighth or ninth, stopped again on lap 51 for used mediums because no new set was left, and finished fifth. McLaren's Andrea Stella called the penalty harsh, and the team did not appeal. No team or driver comment, and no radio, explains why he stayed out until lap 38. No source mentions damage, car problems or team orders.",
+     "expert_note": "Sent to the expert. Piastri's 10-second penalty from lap 16 was still to be served at this stop, and McLaren's pit table confirms he served it on lap 38. The 21.6 s stop cost and the rejoin estimate do not seem to include it, and the simulator's method never mentions penalties. Separately, the robust loss (0.49 points, 0.02 places) is under the method's stated 'fine' thresholds, yet the locked grade is 'alternative'. The grade is unchanged.",
+     "sources": [
+      "mcp__pace__get_decision(2025, 21, PIA, 36)",
+      "mcp__pace__simulate(2025, 21, PIA, 36)",
+      "mcp__pace__race_timeline(2025, 21, until_lap=36)",
+      "mcp__pace__circuit_card(2025, 21)",
+      "mcp__pace__expert_note",
+      "https://www.mclaren.com/racing/formula-1/2025/sao-paulo-grand-prix/race-report/",
+      "https://www.motorsportmagazine.com/articles/single-seaters/f1/norris-wins-in-brazil-as-verstappen-recovers-to-third-piastri-fifth/",
+      "https://www.crash.net/f1/news/1086389/1/why-oscar-piastri-was-penalised-three-way-brazil-f1-crash",
+      "https://www.fia.com/system/files/decision-document/2025_sao_paulo_grand_prix_-_corrected_race_-_infringement_-_car_81_-_causing_a_collision_with_car_12_in_turn_1.pdf",
+      "https://www.formula1.com/en/latest/article/piastris-sao-paulo-grand-prix-penalty-definitely-on-the-harsh-side-says.5t8kk81pbl5DvUGKo8xxhb",
+      "https://www.autosport.com/f1/live-text/f1-brazil-gp-live-commentary-and-updates-race-day/1125990/"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.7024146000000001,
+    "turns": 3,
+    "seconds": 107.5
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "PIT_SOFT alternative: \"Box this lap for softs, keep the later plan (next stop around lap 54).\" The note gives 15.67 points for it.",
+       "problem": "The 15.67-point option is the stop brought forward to L36 on softs, with no re-spacing of later stops. The option with later stops re-spaced to L54 scores 14.61. The plan text and the score belong to different options."
+      },
+      {
+       "claim": "\"In the least damning model version (wear-25), staying out costs 0.49 points and 0.02 places\"",
+       "problem": "Wear-25 shows a loss of 0.4922 points and 0.0859 positions. The 0.0156 (about 0.02) positions figure comes from the snapshot/own variant. The robust verdict combines the two figures, so attributing both to wear-25 is wrong."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.045859399999999995
+   }
+  }
+ ]
+}

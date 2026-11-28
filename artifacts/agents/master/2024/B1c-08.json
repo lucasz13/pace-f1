@@ -1,0 +1,83 @@
+{
+ "case": {
+  "case_id": "B1c-08",
+  "year": 2024,
+  "round": 1,
+  "event": "Bahrain Grand Prix",
+  "driver": "HAM",
+  "lap": 10,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "partly",
+  "notes": "i do not mind model call but we need to have justification of early call and estimation of degradation. ",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Hamilton staying out on lap 10 in Bahrain was a fine call. The simulator slightly prefers boxing for hards two laps earlier than he really did, but the gap is tiny (0.03 points) and there is no evidence behind it.",
+   "grade": "fine",
+   "situation": "At the start of lap 10, with 48 laps to go, Hamilton was P9. He was 0.3 s behind Alonso and 1.8 s ahead of Tsunoda, in a close train with Piastri, Norris and Albon all within about 4 s. He was on softs that were 12 laps old, about 1.48 s a lap slower than a new set, and he had not stopped yet. He had 1 new medium and 2 new hards left, and no new softs. A yellow flag came out in sector 4 during the lap, early enough that he could still have reached the pit entry. No safety car (SC) or virtual safety car (VSC) had been called. Stroll and Zhou had both pitted for hards on lap 9.",
+   "why": "The simulator's preferred call was to box now for hards, which brings Hamilton's real stop on lap 12 (also for hards) forward by two laps. Staying out cost only 0.03 championship points in the scoring runs, and on positions it was slightly in the team's favour. Those numbers fall well inside the 'fine' band of under 0.5 points and under 0.25 positions. Only one model version was run, and its evidence score (e_robust 0.94) is below 1, which means no evidence that staying out lost anything. A green-flag stop would have cost about 24 s and dropped him 8 places into clear air. Staying two more laps on worn softs cost lap time, but it kept his place in the train. It also kept open a cheaper stop if the yellow turned into a neutralisation: in the simulator a stop costs 60% of the green-flag time under an SC and 80% under a VSC. Bahrain had an SC, VSC or red flag in about 70% of earlier races, and random VSCs are simulated here. The two options are close to equal.",
+   "alternatives": [
+    {
+     "action": "PIT_HARD",
+     "plan": "Box at the end of lap 10 for new hards (two laps before the real lap-12 stop), then follow the team's own later plan.",
+     "note": "The simulator's preferred call, but by a very small margin."
+    },
+    {
+     "action": "PIT_HARD",
+     "plan": "Box at the end of lap 10 for new hards, with the later stop moved to lap 34.",
+     "note": "A variant the simulator scored below the main pit option and close to staying out."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out on the 12-lap-old softs and box on lap 12 for hards (the real call).",
+     "note": "The team's call, graded fine."
+    }
+   ],
+   "context": "Post-race review. The call was graded fine and not flagged, so no hindsight research or hidden-information check was needed. Whether an SC came later plays no part in this review.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 1, HAM, 10)",
+    "mcp__pace__simulate(2024, 1, HAM, 10)",
+    "mcp__pace__circuit_card(2024, 1)",
+    "rival-scout (race_timeline, get_decision)",
+    "tyre-scout (tyre_inventory, circuit_card, simulate)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.2097649,
+  "turns": 14,
+  "seconds": 48.1
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0312944
+ },
+ "earlier": []
+}

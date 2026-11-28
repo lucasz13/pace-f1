@@ -1,0 +1,159 @@
+{
+ "case": {
+  "case_id": "B1-25",
+  "year": 2024,
+  "round": 10,
+  "event": "Spanish Grand Prix",
+  "driver": "GAS",
+  "lap": 14,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "PIT_MEDIUM",
+  "author_verdict": "defensible",
+  "author_call": "PIT_MEDIUM",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "yeah the model call might not be wrong. but model can provide several option to box.",
+  "p_audit": 0.00350385423966363,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "defensible",
+   "author_call": "PIT_MEDIUM",
+   "confidence": "medium",
+   "notes": "no major error this race. regular strategy"
+  },
+  "recheck_id": "Br-04"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Gasly's lap-14 stop for mediums at Barcelona: graded best, but it put him back on track in traffic",
+   "grade": "best",
+   "situation": "Spanish Grand Prix 2024, start of lap 14, with 53 laps to go. Gasly is P7 on softs that are 16 laps old. He has not stopped yet. LEC is 3.4 s ahead and PIA is 1.4 s behind, on softs of the same age. His teammate OCO stopped for mediums on lap 13. HUL had stopped for mediums on lap 12. His new sets left are 1 medium and 1 hard, and no softs. A green-flag stop costs about 21.5 s. The fact sheet says a stop now drops him 4 places and he rejoins about 0.9 s ahead of the next car. Using the running-order gaps, my own sum puts the rejoin point at about 32.2 s behind the leader. That would put him behind PIA, STR, ALO and RIC, about 2 s behind RIC (softs, 13 laps old) and just ahead of ALB (mediums, 13 laps old). ALO would be about 7 s up the road. So he comes out in traffic, not in clear air. The team boxed him for mediums.",
+   "why": "The simulator's runs that pick the best option leaned slightly towards staying out one more lap and stopping on lap 15. That option scored 17.12 points against 16.44 for the real stop. The separate scoring runs then found the team's call no worse: its robust loss is -1.22 points and -0.69 places. That means the real stop came out ahead in those runs, so the grade is best. The evidence of any loss (e_robust) is 1.0, which means none. The case for stopping is clear in the tyre data. His softs were 1.38 s a lap slower than a new set. The data supports at most 17 laps on a soft, so he was one lap from that limit. Cars on the same strategy were already switching to mediums. Two cautions. First, the verdict rests on a single model version (the snapshot). Second, the fact sheet only gives the gap to the car behind after the stop. It says nothing about the cars ahead. On the gaps, he rejoined about 2 s behind RIC, who was on older softs. Barcelona is hard to pass at: a car 1 s behind and 0.5 s a lap faster passes on only about 4.6% of laps. The simulator does model passing for each track, but it gives no separate cost for this traffic, so the card does not claim one.",
+   "alternatives": [
+    {
+     "action": "STAY (stop on lap 15)",
+     "plan": "One more lap on the 16-lap softs, then box",
+     "note": "The picking runs' preferred option: 17.12 points against 16.44 for the real stop. But the soft was at the edge of its 17-lap supported stint, and the scoring runs rate the team's call no worse."
+    },
+    {
+     "action": "STAY (stop on lap 16-19)",
+     "plan": "Stretch the soft further to try an overcut on PIA or LEC",
+     "note": "Scored 15.38 to 16.47 points in the picking runs, so no better than the real stop. The tyre was already 1.38 s a lap off new pace."
+    }
+   ],
+   "expert_note": null,
+   "sources": [
+    "get_decision(2024, 10, GAS, 14)",
+    "simulate(2024, 10, GAS, 14)",
+    "circuit_card(2024, 10)",
+    "race_timeline(2024, 10, until_lap=14)",
+    "tyre_inventory(2024, 10, GAS, 14) via tyre-scout"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.27436209999999994,
+  "turns": 12,
+  "seconds": 47.1
+ },
+ "checker": {
+  "check": {
+   "decision": "revise",
+   "issues": [
+    {
+     "claim": "LEC is 3.4 s ahead and PIA is 1.4 s behind, on softs of the same age.",
+     "problem": "Only PIA's softs match Gasly's age, at 16 laps. LEC's softs are 13 laps old (F4), so they are not the same age."
+    }
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.0346969
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Boxing Gasly from soft to medium tyres at the end of lap 14 gets the top grade, \"best\". The simulator's own pick was one more lap on the softs, but its separate scoring runs rate the team's stop no worse.",
+     "grade": "best",
+     "situation": "At the start of lap 14 of the Spanish GP, Gasly was P7 with 53 laps to go. He was 3.4 s behind Leclerc and 1.4 s ahead of Piastri. He was on softs 16 laps old, already about 1.38 s a lap slower than a new set. The simulator puts the longest supported soft stint at 17 laps, so the softs were near their limit. He had not stopped yet. New sets left were one medium and one hard, and no softs. His teammate Ocon had just switched from softs to mediums on lap 13, and Hülkenberg had done the same on lap 12. Piastri, right behind, was on softs of the same age. The flag was green. A stop costs about 21.5 s here, and it would drop Gasly four places to rejoin about 0.9 s ahead of the next car.",
+     "why": "The simulator made the call twice, with separate sets of runs. The runs that pick the best option slightly preferred one more lap on the softs and a stop on lap 15: about 17.1 expected points for Gasly and Ocon together, against about 16.4 for stopping on lap 14. The separate scoring runs then rated the team's lap-14 stop no worse. In fact they rated it about 1.2 points and 0.7 positions better. With no expected loss, the grade is \"best\". All of these numbers come from a single model version, so they are a close call, not a firm ranking. The stop still makes sense on its own terms. The softs were close to their supported limit. Piastri was 1.4 s behind on softs of the same age, so stopping first takes away his chance to undercut (stop first and pass on fresher tyres). The simulator's rivals copy nearby stops only as often as real teams do, so this defence is only partly weighed. The car also rejoined in clear air, not stuck behind slower cars.",
+     "alternatives": [
+      {
+       "action": "STAY",
+       "plan": "Stay out on the 16-lap-old softs for one more lap, box on lap 15, then follow the team's later plan",
+       "note": "The simulator's own pick: about 17.12 expected points against 16.44 for the real call. The separate scoring runs rate the real call no worse."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out two more laps and box on lap 16, then follow the team's plan",
+       "note": "About 16.47 expected points, almost the same as the real call."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and box on lap 17, then follow the team's plan",
+       "note": "About 15.38 expected points, the lowest of the options."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and box on lap 18, then follow the team's plan",
+       "note": "About 16.44 expected points, level with the real call."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out and box on lap 19, then follow the team's plan",
+       "note": "About 15.69 expected points."
+      }
+     ],
+     "context": "I did not commission post-race research. The call is not flagged, the grade is \"best\", and no hidden-information check was needed. On race strategy at Barcelona: in earlier seasons, two stops were the most common plan (58% of runners), and soft-medium-soft was the most common tyre sequence.",
+     "expert_note": null,
+     "sources": [
+      "mcp__pace__get_decision(2024, 10, GAS, 14)",
+      "mcp__pace__simulate(2024, 10, GAS, 14)",
+      "mcp__pace__circuit_card(2024, 10)",
+      "mcp__pace__race_timeline(2024, 10, until_lap=14) via rival-scout",
+      "mcp__pace__tyre_inventory(2024, 10, GAS) via tyre-scout"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.2258203,
+    "turns": 15,
+    "seconds": 47.4
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "The car also rejoined in clear air, not stuck behind slower cars.",
+       "problem": "The tool results give no support for this. They only say Gasly would rejoin about 0.9 s ahead of the next car behind. They say nothing about traffic ahead. Rejoining after a 21.5 s stop puts him roughly 2 s behind RIC (P13, +19.4 s) and ALO (+14.3 s). That is possibly in traffic, and the simulator output does not assess it."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.0371044
+   }
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "calls": 64,
+ "table": [
+  {
+   "who": "team",
+   "name": "Team (real call)",
+   "mean": 0.347,
+   "ci": [
+    0.189,
+    0.533
+   ],
+   "best_share": 0.641,
+   "misses_over_1": 8,
+   "agrees_with_team": 1.0
+  },
+  {
+   "who": "pace",
+   "name": "PACE review",
+   "mean": 0.075,
+   "ci": [
+    0.018,
+    0.155
+   ],
+   "best_share": 0.891,
+   "misses_over_1": 1,
+   "agrees_with_team": 0.469
+  },
+  {
+   "who": "pace_live",
+   "name": "PACE live",
+   "mean": 0.179,
+   "ci": [
+    0.099,
+    0.275
+   ],
+   "best_share": 0.672,
+   "misses_over_1": 3,
+   "agrees_with_team": 0.594
+  },
+  {
+   "who": "sl_nollm",
+   "name": "StratLab, no LLM",
+   "mean": 0.439,
+   "ci": [
+    0.25,
+    0.661
+   ],
+   "best_share": 0.562,
+   "misses_over_1": 9,
+   "agrees_with_team": 0.516
+  },
+  {
+   "who": "sl_llm",
+   "name": "StratLab, LLM",
+   "mean": 0.299,
+   "ci": [
+    0.158,
+    0.473
+   ],
+   "best_share": 0.625,
+   "misses_over_1": 8,
+   "agrees_with_team": 0.547
+  }
+ ],
+ "paired": {
+  "sl_llm-pace_live": {
+   "mean": 0.12,
+   "ci": [
+    -0.03,
+    0.297
+   ]
+  },
+  "team-pace_live": {
+   "mean": 0.169,
+   "ci": [
+    -0.003,
+    0.371
+   ]
+  },
+  "sl_nollm-pace_live": {
+   "mean": 0.26,
+   "ci": [
+    0.084,
+    0.476
+   ]
+  },
+  "sl_nollm-sl_llm": {
+   "mean": 0.14,
+   "ci": [
+    -0.033,
+    0.341
+   ]
+  },
+  "pace_live-pace": {
+   "mean": 0.104,
+   "ci": [
+    0.038,
+    0.171
+   ]
+  }
+ },
+ "live": {
+  "laps": 901,
+  "forced": 297,
+  "forced_share": 0.33,
+  "just_stopped": 31,
+  "no_advice": 3,
+  "seconds_median": 9.2,
+  "seconds_green_median": 9.0,
+  "seconds_flag_median": 42.1
+ },
+ "stratlab": {
+  "llm_laps": 905,
+  "llm_seconds_per_lap": 11.9,
+  "llm_cost_usd": 8.08,
+  "nollm_seconds_per_lap": 0.32
+ },
+ "prices_note": "third-party list prices (USD per million tokens), not OpenAI's page"
+}

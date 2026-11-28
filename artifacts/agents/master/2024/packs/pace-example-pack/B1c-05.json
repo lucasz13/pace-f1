@@ -1,0 +1,99 @@
+{
+ "case": {
+  "case_id": "B1c-05",
+  "year": 2024,
+  "round": 15,
+  "event": "Dutch Grand Prix",
+  "driver": "RIC",
+  "lap": 29,
+  "src": "main",
+  "kind": "audit",
+  "label_source": "independent",
+  "team_call": "PIT_HARD",
+  "author_verdict": "defensible",
+  "author_call": "PIT_HARD",
+  "confidence": "high",
+  "remembered_race": "yes",
+  "notes": "the model needs to recognize when is a good undercut strategy",
+  "p_audit": 0.00350385423966363,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Boxing Ricciardo from mediums to hards at the end of lap 29 was graded best: it is exactly the call the simulator would have made, and 28 laps into the medium stint the set had nothing left to give.",
+   "grade": "best",
+   "situation": "Ricciardo was P11 at the start of lap 29 with 44 laps to go. He was 3.3 s behind Stroll and 2.0 s ahead of Magnussen. He had not stopped and was on 28-lap-old mediums. By the team's weekend tyre use he had new sets in hand: 4 soft, 1 medium and 2 hard. Verstappen (lap 27) and Norris (lap 28) had just switched from mediums to hards. Hamilton, 4.1 s behind, was on 5-lap-old hards. Stroll, Alonso and Gasly ahead were still on 28-lap-old mediums. The race was under green flags, and a stop cost about 22.3 s, enough to drop him 7 places with about 3.3 s of clear air behind.",
+   "why": "The simulator's top option was the team's own call, boxing now for hards, so the loss is 0.0 points and 0.0 places. Only one model version was run, and it agrees. The mediums were about 1.43 s a lap slower than a new set, and 28 laps was the longest medium stint this race's data could support. Staying out was close for one lap only: boxing on lap 30 was worth 2.19 expected points against 2.25 for lap 29. Every later stop scored lower, falling to 1.66 points for lap 34. With Hamilton on fresh hards 4.1 s behind and the leading cars already stopping, delay mostly meant more laps on a worn set. Zandvoort makes passing hard (a car needs roughly 1.76 s a lap of extra pace for a 20% chance per lap), and its safety-car rate is about average (1.02 times an average track), so in the simulator's view waiting for a cheap neutralised stop did not pay off. The data so far supports at most 28 laps on hards, so the simulator does not see one hard stint covering the 44 laps left. The team's plan is judged as it was run.",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "One more lap on the 28-lap mediums, then box on lap 30 for hards and continue the team's plan",
+     "note": "2.19 expected points vs 2.25: almost the same, slightly worse"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 31 for hards",
+     "note": "1.94 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 32 for hards",
+     "note": "1.97 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 33 for hards",
+     "note": "1.84 expected points"
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out and box on lap 34 for hards",
+     "note": "1.66 expected points, the worst option scored"
+    }
+   ],
+   "context": "Post-race research was not commissioned. The call matched the simulator and was not flagged, so the hidden-information check does not apply.",
+   "expert_note": null,
+   "sources": [
+    "mcp__pace__get_decision(2024, 15, RIC, 29)",
+    "mcp__pace__simulate(2024, 15, RIC, 29)",
+    "mcp__pace__circuit_card(2024, 15)",
+    "mcp__pace__race_timeline via rival-scout",
+    "mcp__pace__tyre_inventory via tyre-scout"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.2657855,
+  "turns": 3,
+  "seconds": 53.5
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0307619
+ },
+ "earlier": []
+}

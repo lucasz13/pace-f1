@@ -1,0 +1,84 @@
+{
+ "case": {
+  "case_id": "B2-06",
+  "year": 2024,
+  "round": 17,
+  "event": "Azerbaijan Grand Prix",
+  "driver": "NOR",
+  "lap": 36,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "research_assisted",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "the model might not be wrong. it is about assessing whether the yellow could turn into a vsc. if not, they pit now is not a problem. ",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Staying out on lap 36 with a yellow flag showing was the best call: the simulator makes the same choice, because boxing under green would drop Norris two places, behind Russell and Verstappen, while one more lap kept open the chance of a cheaper stop.",
+   "grade": "best",
+   "situation": "Norris was P5 in Baku with 16 laps to go, counting this one. He was 15.0 s behind Sainz and 1.5 s ahead of Russell, with Verstappen 3.5 s back. All three were on hards, but Russell's and Verstappen's were 23 laps old against Norris's 35. Norris had not stopped yet, and his hards were about 0.94 s a lap slower than a new set. He still had new sets in hand: 3 softs, 1 medium and 1 hard. A yellow came out in sector 2 during this lap, before Norris reached the point where he had to commit to the pit lane. DRS was turned off in zone 2. No safety car or VSC had been called yet.",
+   "why": "The simulator's call matches the team's: stay out. Its only model version agrees, so there is no loss and no flag. Boxing under green would have cost about 21.4 s and dropped Norris two places, behind Russell and Verstappen, rejoining only 0.6 s ahead of the next car. No car ahead was close enough to undercut, so stopping early would not have gained a place. Staying out also kept a cheap stop open. The simulator prices a stop under a safety car at 60% of the green cost and under a VSC at 80%. This track had a safety car, VSC or red flag in about 100% of earlier races, and the simulator models random VSCs here. On points, staying out scores 28.12 for Norris and Piastri together. Boxing for mediums scores 27.78 and boxing for softs 27.62. The margins are small, but they all point the same way.",
+   "alternatives": [
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box at the end of lap 36 for new mediums and run to the end. This is the team's real lap-37 stop brought forward one lap.",
+     "note": "Simulator score 27.78 points, 0.34 below staying out. Rejoins two places down, behind Russell and Verstappen."
+    },
+    {
+     "action": "PIT_SOFT",
+     "plan": "Box at the end of lap 36 for new softs and run to the end. That is 16 laps, within the 17-lap limit the simulator allows a soft set here.",
+     "note": "Simulator score 27.62 points, 0.50 below staying out. The softs wear fastest here (0.078 s a lap)."
+    }
+   ],
+   "context": "Hindsight: the simulator's option notes show the team boxed for mediums on lap 37, one lap later. This review did not look into what the yellow led to. The call is judged only on what the pit wall knew at the start of lap 36. Because the grade is \"best\" and the call was not flagged, no post-race research or hidden-information check was run.",
+   "expert_note": null,
+   "sources": [
+    "get_decision(2024, 17, NOR, 36)",
+    "simulate(2024, 17, NOR, 36)",
+    "circuit_card(2024, 17)",
+    "race_timeline via rival-scout (2024, 17, NOR, 36)",
+    "tyre_inventory via tyre-scout (2024, 17, NOR, 36)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.2794942,
+  "turns": 3,
+  "seconds": 59.2
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0346869
+ },
+ "earlier": []
+}

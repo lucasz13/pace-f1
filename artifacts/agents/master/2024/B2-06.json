@@ -1,0 +1,79 @@
+{
+ "case": {
+  "case_id": "B2-06",
+  "year": 2024,
+  "round": 17,
+  "event": "Azerbaijan Grand Prix",
+  "driver": "NOR",
+  "lap": 36,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "research_assisted",
+  "team_call": "STAY",
+  "author_verdict": "defensible",
+  "author_call": "STAY",
+  "confidence": "medium",
+  "remembered_race": "yes",
+  "notes": "the model might not be wrong. it is about assessing whether the yellow could turn into a vsc. if not, they pit now is not a problem. ",
+  "p_audit": null,
+  "field_inlap": false,
+  "rechecked": false
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Staying out on lap 36 at Baku was the simulator's own choice: NOR stopped a lap later, and a yellow flag had just come out at a track where safety cars are common.",
+   "grade": "best",
+   "situation": "Lando Norris was P5 with 16 laps to go, including this one, on the hard tyres he started on. They were 35 laps old and about 0.94 s per lap slower than a new set. He had not stopped yet. SAI was 15.0 s ahead. RUS was 1.5 s behind and VER 3.5 s behind, both on hards 23 laps old that had already been changed. His teammate Piastri led. New sets left: soft 3, medium 1, hard 1. During the lap a yellow came out in sector 2 and DRS was turned off in zone 2. Norris could still have turned into the pits, but no safety car or VSC had been called.",
+   "why": "The team's call and the simulator's call are the same: stay out. The one model version it ran agrees, so the loss is 0. Staying out scores 28.12 points for Norris and Piastri together. Boxing now for mediums scores 27.78 and boxing for softs 27.62. The gaps are small, but staying out is on top. A stop under green costs about 21.4 s, which would have dropped Norris 2 places, behind RUS and VER, coming out only about 0.6 s ahead of the next car. The yellow made waiting worth something. Baku has had about one safety car, VSC or red flag per race, and the simulator includes random VSCs here. A stop under a safety car costs 60% of a green stop and under a VSC 80%, so one more lap kept the chance of a cheaper stop. He boxed for mediums on lap 37, the next lap.",
+   "alternatives": [
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box at the end of lap 36 for the new mediums and run to the end. This is the real lap-37 stop moved one lap earlier.",
+     "note": "Scores 27.78 points against 28.12 for staying out. Gives up the chance of a cheaper stop if the yellow turned into a safety car or VSC, and drops him behind RUS and VER under green."
+    },
+    {
+     "action": "PIT_SOFT",
+     "plan": "Box at the end of lap 36 for new softs and run the last 15 laps.",
+     "note": "Scores 27.62 points, the lowest option. The data supports soft stints of up to 17 laps, so softs would reach the end, but only just."
+    }
+   ],
+   "context": "Hindsight, not used for the grade: Norris boxed for mediums on lap 37 and finished P4 with 13 points.",
+   "expert_note": null,
+   "sources": [
+    "get_decision(2024, 17, NOR, 36)",
+    "simulate(2024, 17, NOR, 36)",
+    "circuit_card(2024, 17)",
+    "race_timeline(2024, 17, until_lap 36) via rival-scout",
+    "tyre_inventory via tyre-scout",
+    "outcome(2024, 17, NOR)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.2205326,
+  "turns": 16,
+  "seconds": 42.1
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.0362794
+ },
+ "earlier": []
+}

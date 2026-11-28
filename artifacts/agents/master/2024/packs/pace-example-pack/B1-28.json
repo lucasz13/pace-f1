@@ -1,0 +1,147 @@
+{
+ "case": {
+  "case_id": "B1-28",
+  "year": 2024,
+  "round": 5,
+  "event": "Chinese Grand Prix",
+  "driver": "ALO",
+  "lap": 23,
+  "src": "main",
+  "kind": "informative",
+  "label_source": "independent",
+  "team_call": "PIT_SOFT",
+  "author_verdict": "defensible",
+  "author_call": "PIT_SOFT",
+  "confidence": "medium",
+  "remembered_race": "partly",
+  "notes": "so model suggests stay and pit at lap27. the issue is that if alonso did not pit now the team wont know that it takes 4-5 laps to remove the SC.so simulator are the most optimal results. at that circumstance, pit early to box for soft is more reasonable. how would you think?",
+  "p_audit": null,
+  "field_inlap": true,
+  "rechecked": true,
+  "first_label": {
+   "author_verdict": "defensible",
+   "author_call": "PIT_MEDIUM",
+   "confidence": "medium",
+   "notes": "The reason is ALO only has 1 soft and 2 mediums for the main race. unlike other competitors who has hard tyre so they can have better strategy. ALO has to pit more. "
+  },
+  "recheck_id": "Br-08"
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [
+   {
+    "name": "pace-example-pack",
+    "version": "0.1.0",
+    "sha": "cf7ee6c9b85e"
+   }
+  ],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "eab5372ef58b"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Boxing Alonso for softs under the lap-23 neutralisation was a fine call. The simulator's best option was a few more laps on the hards, but the difference is tiny and there is no evidence of a real loss.",
+   "grade": "fine",
+   "situation": "Alonso was P4 on 11-lap-old hards after one stop, with 34 laps to go. Pérez was 17.9 s ahead. Leclerc was 0.6 s behind on hards he had fitted only a lap earlier. Russell was 3.3 s behind Alonso, so about 2.7 s behind Leclerc, on 11-lap-old mediums. Alonso had one new soft and one new medium left and no new hards. The race was neutralised. The fact sheet says a safety car was out, and race control's latest messages showed yellows and a VSC (virtual safety car) being deployed. A green-flag stop here costs about 22.9 s. The simulator counts a stop as costing 60% of that under a safety car and 80% under a VSC.",
+   "why": "The two full model versions disagree. With a typical team's later plan, the simulator prefers boxing on the same lap for mediums. With Aston Martin's own later plan, it prefers staying out and stopping on lap 27. The grade uses the less damning of the two. There the soft stop gives up about 0.20 championship points and 0.16 positions on average. That is under the 'fine' limits of 0.5 points and 0.25 positions. The evidence of a real loss (e_robust 1.0) is none at all. Taking a cheaper stop under a neutralisation is the normal move when the next stop is close. Leclerc had just pitted, so nobody close behind could undercut Alonso (pit first to jump him).",
+   "alternatives": [
+    {
+     "action": "STAY",
+     "plan": "Stay out on the 11-lap-old hards and stop later, on lap 27 in the best version (laps 24 to 28 all score close to each other)",
+     "note": "The simulator's top option with the team's own later plan: about 14.39 points against 13.48 for the real call"
+    },
+    {
+     "action": "PIT_MEDIUM",
+     "plan": "Box now under the neutralisation for the new mediums instead of the softs",
+     "note": "Preferred with a typical team's later plan. In the option list it scores 13.25 points, close to the soft stop"
+    }
+   ],
+   "context": "No post-race research was run, because the call is not flagged and the grade is 'fine'. One thing to note from the decision data: the fact sheet lists a safety car as out, while the latest race-control message shown is a VSC being deployed.",
+   "expert_note": null,
+   "sources": [
+    "get_decision(year=2024, round=5, driver=ALO, lap=23)",
+    "simulate(year=2024, round=5, driver=ALO, lap=23)",
+    "circuit_card(year=2024, round=5)",
+    "race_timeline via rival-scout (year=2024, round=5, until lap 23)",
+    "tyre_inventory via tyre-scout (year=2024, round=5, driver=ALO, lap=23)"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.29976490000000006,
+  "turns": 3,
+  "seconds": 54.2
+ },
+ "checker": {
+  "check": {
+   "decision": "revise",
+   "issues": [
+    {
+     "claim": "Leclerc had just pitted, so nobody close behind could undercut Alonso (pit first to jump him).",
+     "problem": "The tool results do not support this. Leclerc is only one of the cars behind Alonso. Russell (3.3 s back, 11-lap-old mediums) and Piastri (7.8 s back, 7-lap-old mediums) had not pitted and could stop. Leclerc having pitted does not rule out an undercut by them. The simulator's rival model also says cover of a specific undercut is only partly weighed. This is invented reasoning and is not in the facts or the method."
+    }
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.0367019
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Boxing for softs under the safety car on lap 23 was a fine call: the simulator's preferred options are only 0.20 points better in the least damning model version, too small to count as an error.",
+     "grade": "fine",
+     "situation": "Alonso was P4 on hards that were 11 laps old, with one stop made and 34 laps to go. He was 17.9 s behind Pérez and 0.6 s ahead of Leclerc, who had just pitted for new hards. Russell was 3.3 s further back on 11-lap-old mediums. The decision sheet says a safety car was out, and race control had just reported a VSC (virtual safety car) and double yellows. He had one new soft and one new medium left, and no new hards.",
+     "why": "A safety car makes a stop cheaper. The simulator prices a stop under a safety car at 60% of the 22.9 s it costs under green, so taking it was the natural move. Neither new set could reach the end from here: the data supports at most 17 laps on softs and 22 on mediums, against 34 laps to go. Whatever he fitted, another stop was coming, which is why the options score so close together. The two model versions disagree on the best call. With rivals running a typical later plan, the simulator prefers boxing on the same lap for mediums. With Aston Martin's own later plan, it prefers staying out a few more laps and stopping around lap 27. The grade comes from the version where the team's call loses least, and there the soft stop loses 0.20 points and 0.16 places. The evidence against the call (e_robust = 1.0) is no evidence at all.",
+     "alternatives": [
+      {
+       "action": "STAY",
+       "plan": "Stay out on the old hards and stop around lap 27, then follow the team's own later plan. This is best in the version that uses the team's own plan."
+      },
+      {
+       "action": "PIT_MEDIUM",
+       "plan": "Box this lap under the safety car for the new mediums, then follow a typical later plan. This is the simulator's overall preferred call."
+      },
+      {
+       "action": "PIT_SOFT",
+       "plan": "Box this lap under the safety car for the new softs, which supports about 17 laps, so a further stop is needed. This was the team's call."
+      }
+     ],
+     "context": "The fact sheet records a safety car, while the last race-control messages only mention a VSC and yellows. The simulator treats the period as a safety car the car could still react to. Because the call was not flagged, no post-race research was run.",
+     "expert_note": null,
+     "sources": [
+      "mcp__pace__get_decision(2024, 5, ALO, 23)",
+      "mcp__pace__simulate(2024, 5, ALO, 23)",
+      "mcp__pace__circuit_card(2024, 5)",
+      "mcp__pace__tyre_inventory via tyre-scout",
+      "mcp__pace__race_timeline via rival-scout"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.22186869999999997,
+    "turns": 14,
+    "seconds": 48.8
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "Russell was 3.3 s further back on 11-lap-old mediums.",
+       "problem": "The fact sheet puts RUS 3.3 s behind Alonso (F6, gap +3.3 s). Leclerc is 0.6 s behind Alonso, so Russell is about 2.7 s behind Leclerc. The card's wording, placed right after Leclerc, reads as 3.3 s behind Leclerc, which is about 3.9 s behind Alonso. That contradicts the gaps."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.0378044
+   }
+  }
+ ]
+}

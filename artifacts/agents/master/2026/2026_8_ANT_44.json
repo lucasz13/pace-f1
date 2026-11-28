@@ -1,0 +1,125 @@
+{
+ "case": {
+  "case_id": "2026_8_ANT_44",
+  "year": 2026,
+  "round": 8,
+  "driver": "ANT",
+  "lap": 44
+ },
+ "agent_version": {
+  "review_version": "sets_d109",
+  "master_prompt": "85c25c1ca3e3",
+  "core": {
+   "name": "pace-f1",
+   "version": "0.1.0",
+   "sha": "ac6d4ee6aa56"
+  },
+  "packs": [],
+  "model": "claude-opus-5-5",
+  "checker_model": "claude-sonnet-5-5",
+  "id": "8cff6f71efbb"
+ },
+ "ask": null,
+ "master": {
+  "card": {
+   "headline": "Antonelli stays out on old hards at lap 44: the simulator would have stopped now, but staying out was a defensible choice",
+   "grade": "alternative",
+   "situation": "Austrian Grand Prix, lap 44 of the race, 28 laps to go including this one. Antonelli was third on the timing board. His teammate Russell, running second, was in the pit lane fitting new hards on this lap and would rejoin about 14.4 s behind him. Antonelli's hard tyres were 19 laps old, and he had made one stop. Verstappen led by 5.6 s on hards that were 25 laps old. Norris was 15.5 s behind on hards that were 22 laps old. Leclerc (hards, 6 laps old) and Piastri (hards, 1 lap old) were further back. Antonelli had one new hard set left and no new softs or mediums. A green-flag stop cost about 21.2 s and would have dropped him two places, rejoining about 5.6 s ahead of the next car. The flag was green. The team kept him out. The simulator has his next real stop at lap 51, for hards.",
+   "why": "The simulator prefers boxing for the last new hard set now, which means moving the real lap-51 stop forward to lap 44. All 18 model variants agree on that. In the simulator's model, his current hards were about 1.39 s per lap slower than a new set. The data supports a hard stint of up to 27 laps, so a set fitted at the end of lap 44 could reach the finish. The cost of waiting is small. In the least damning model version, staying out costs about 0.30 championship points and 0.08 places, scored over both Mercedes cars together. The evidence value is 0.79, and anything of 1 or less counts as no evidence that the call cost a point, so the call is not flagged. The locked grade is 'alternative': a different, defensible strategy, not an error. Staying out made sense. Nobody was within 5 s behind him, so there was no undercut threat. The car behind was his own teammate on fresh tyres. A later stop also meant a shorter final stint on his only new set. Boxing now would also have made sense, because the old set was losing time every lap and there were enough laps left for the new hards to reach the end. A note went to the human expert: the robust loss of 0.30 points and 0.08 places sits under the 'fine' limits in the simulator's stated grading rule (under 0.5 points and under 0.25 places), so we asked for that label to be checked. The locked grade stays 'alternative'.",
+   "alternatives": [
+    {
+     "action": "PIT_HARD",
+     "plan": "Box at the end of lap 44 for the last new hard set and run it to the finish (the real lap-51 stop moved forward to lap 44).",
+     "note": "Simulator's choice in all 18 variants. Expected score over both Mercedes cars: 38.53 points, against 37.78 for the team's call."
+    },
+    {
+     "action": "STAY",
+     "plan": "Stay out on the 19-lap-old hards and stop later. The real stop came at lap 51, for hards.",
+     "note": "The team's call. Defensible, with nobody close behind."
+    }
+   ],
+   "expert_note": "Sent to the expert: the robust loss (0.30 points, 0.08 places) sits under the 'fine' limits in simulate().method.grading (under 0.5 points and under 0.25 places), but the locked grade is 'alternative'. We asked the expert to check the label. The grade is unchanged.",
+   "context": "Hindsight, from post-race reports, not used to judge the call. No source we found reports damage, a penalty or a safety car around this call, and none gives the team's stated reason for keeping him out. Motorsport.com's live text has him within 2 s of Verstappen by lap 49, after which Verstappen pitted saying he had no tyres left. It then has Antonelli pitting on lap 51 for hards and rejoining behind Verstappen. Grand Prix.com and the FIA report give lap 52 for that stop. Antonelli said 'two or three more laps would have been fun.' Mercedes engineer Andrew Shovlin said the team 'were wishing it was a lap longer' and spoke of 'the benefit of fresher tyres towards the end', though that comment may refer to an earlier move against Leclerc. Speedweek says keeping him out cost him about 3 s. Race reports have Russell winning with Antonelli third, about 2 s behind; we did not confirm the result with our own outcome tool. The circuit's safety-car rate is about 0.78 times an average track's. Random VSCs are not simulated here.",
+   "sources": [
+    "get_decision(2026, 8, ANT, 44)",
+    "simulate(2026, 8, ANT, 44)",
+    "circuit_card(2026, 8)",
+    "expert_note(2026, 8, ANT, 44) - saved",
+    "https://www.motorsport.com/f1/news/live-f1-austrian-gp-updates/10834432/",
+    "https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-austria-2026.2c6WyTl6yjshJrSwqRsYAK",
+    "https://www.formula1.com/en/latest/article/russell-seals-victory-in-thrilling-austrian-grand-prix-ahead-of-verstappen-and-antonelli.5kjw8LmvWRcsaFgjCr8aWw",
+    "https://www.speedweek.com/en/a/formula-1/kimi-antonelli-s-chance-of-victory-in-austria-gone-because-mercedes-got-their-calculations-wrong",
+    "https://www.the-race.com/formula-1/everything-we-learned-from-f1-austrian-grand-prix.md",
+    "https://www.grandprix.com/races/austrian-gp-2026-race-notes.html"
+   ]
+  },
+  "error": null,
+  "cost_usd": 0.5847551,
+  "turns": 3,
+  "seconds": 89.9
+ },
+ "checker": {
+  "check": {
+   "decision": "approve",
+   "issues": []
+  },
+  "error": null,
+  "cost_usd": 0.049659400000000006
+ },
+ "earlier": [
+  {
+   "master": {
+    "card": {
+     "headline": "Mercedes kept Antonelli out on lap 44 on 19-lap-old hards. That was a fair alternative: the simulator would rather have brought his lap-51 stop forward to lap 44, but only by about 0.3 points, and there is no evidence of a real loss.",
+     "grade": "alternative",
+     "situation": "At the start of lap 44 of the Austrian Grand Prix, with 28 laps to go, Antonelli was effectively second on the road. He was 5.6 s behind leader Verstappen, who was on 25-lap-old hards. Teammate Russell was in the pit lane fitting new hards and would rejoin 14.4 s behind him, with Norris 15.5 s back. Antonelli had made one stop and was on hards 19 laps old, now 1.39 s per lap slower than a new set. He had one new hard set left and no new softs or mediums. There was a green flag and nobody close enough behind to threaten an undercut (stopping first to gain the place on fresh tyres).",
+     "why": "The simulator prefers boxing on lap 44 for the last new hard set, which means moving his real lap-51 stop seven laps earlier. That preference holds in all 18 model versions. In the version kindest to the team, the gain is only about 0.30 points and 0.08 places on average, and the evidence is weak (e_robust 0.79; 1 or less means no evidence). The case for boxing: his tyres were losing time, and a fresh set from lap 44 covers the final 27 laps, exactly the longest hard stint the data supports. The case for staying out: boxing now would drop him two places, behind Russell and Norris, while staying out kept him clear in second. Running longer also leaves fresher tyres for the closing laps, against Verstappen ahead and Norris, who was on older hards. Both plans are defensible.",
+     "alternatives": [
+      {
+       "action": "PIT_HARD",
+       "plan": "Box at the end of lap 44 for the last new hard set and run it to the finish (27 laps).",
+       "note": "The simulator's preference: 38.53 expected points for the two Mercedes cars combined (ANT+RUS), against 37.78 for staying out."
+      },
+      {
+       "action": "STAY",
+       "plan": "Stay out on the 19-lap-old hards and box on lap 51 for hards (what the team did).",
+       "note": "The team's call. It keeps track position on the road and gives fresher tyres at the end."
+      }
+     ],
+     "context": "Hindsight, from post-race sources, and not used to judge the call. Antonelli stopped on lap 51 for hards, was given permission to push, and closed on Verstappen late in the race. He finished third behind Russell and Verstappen, and Crash.net says he 'nearly' caught Verstappen at the line. Mercedes trackside engineering director Andrew Shovlin said the team 'reacted well to cover the undercut threat from Verstappen'. He said Antonelli's pace let them 'offset his strategy' for fresher tyres late, and that 'End of stint performance was a key factor today.' Russell said the team 'timed [the stops] to perfection.' Speedweek was critical, saying the longer stint cost Antonelli time. The hidden-information check found no damage, penalty, team orders, pit-crew limit or plan to wait for a safety car. Antonelli's early-race brake complaint is not linked to this call.",
+     "expert_note": "Sent to the expert: by the simulator's own grading rule (a loss under 0.5 points and under 0.25 places counts as 'fine'), a robust loss of 0.30 points and 0.08 places points to 'fine', not 'alternative'. The locked grade stays as 'alternative'.",
+     "sources": [
+      "mcp__pace__get_decision(2026, 8, ANT, 44)",
+      "mcp__pace__simulate(2026, 8, ANT, 44)",
+      "mcp__pace__circuit_card(2026, 8)",
+      "rival-scout (race_timeline, get_decision)",
+      "tyre-scout (tyre_inventory, circuit_card, simulate)",
+      "mcp__pace__expert_note",
+      "https://www.mercedesamgf1.com/reports/race-report-victory-in-spielberg",
+      "https://www.speedweek.com/en/a/formula-1/kimi-antonelli-s-chance-of-victory-in-austria-gone-because-mercedes-got-their-calculations-wrong",
+      "https://www.motorsport.com/f1/news/live-f1-austrian-gp-updates/10834432/",
+      "https://www.grandprix.com/races/austrian-gp-2026-sunday-team-quotes.html",
+      "https://www.crash.net/f1/race-report/1099883/1/george-russell-holds-max-verstappen-claim-austrian-gp-win-boosts-f1-title"
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.6316833000000001,
+    "turns": 3,
+    "seconds": 102.9
+   },
+   "checker": {
+    "check": {
+     "decision": "revise",
+     "issues": [
+      {
+       "claim": "expert_note: \"Sent to the expert: by the simulator's own grading rule ... a robust loss of 0.30 points and 0.08 places points to 'fine', not 'alternative'.\"",
+       "problem": "No expert_note call or result appears in the tool results, so the claim that a note was sent is unsupported. The tool output says only that the grade is locked and that expert_note can be used to send the case on. The card also argues against the locked grade, and the tool results show no basis for doing that."
+      }
+     ]
+    },
+    "error": null,
+    "cost_usd": 0.0509794
+   }
+  }
+ ]
+}

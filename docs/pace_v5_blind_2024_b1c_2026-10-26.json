@@ -1,0 +1,90 @@
+{
+ "schema": "pace_v5_blind_review/1",
+ "batch": "pace_v5_blind_2024_b1c",
+ "exported_at": "2026-10-26T03:49:52.124Z",
+ "items": [
+  "B1c-01",
+  "B1c-02",
+  "B1c-03",
+  "B1c-04",
+  "B1c-05",
+  "B1c-06",
+  "B1c-07",
+  "B1c-08",
+  "B1c-09"
+ ],
+ "answers": {
+  "B1c-01": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "partly",
+   "notes": "",
+   "saved_at": "2026-10-26T01:59:05.808Z"
+  },
+  "B1c-02": {
+   "verdict": "defensible",
+   "call": "PIT_HARD",
+   "conf": "high",
+   "remember": "yes",
+   "notes": "if model call another decision, for example stay, it need to give a suggestion when to pit and why. current model view did not tell.",
+   "saved_at": "2026-10-26T02:11:12.981Z"
+  },
+  "B1c-03": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "partly",
+   "notes": "Hulk has contact in lap1, so forced to pit with 2 hard tyres, and first hard tyre stint has to be long. ",
+   "saved_at": "2026-10-26T02:29:07.565Z"
+  },
+  "B1c-08": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "partly",
+   "notes": "i do not mind model call but we need to have justification of early call and estimation of degradation. ",
+   "saved_at": "2026-10-26T02:29:56.624Z"
+  },
+  "B1c-04": {
+   "verdict": "defensible",
+   "call": "PIT_HARD",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "Wrong capture of the model, ALO box for hard in this race. and maybe STAY is better. is model decided based on existing knowledge or based on live situation. the stay looks super correct. ",
+   "saved_at": "2026-10-26T03:42:49.234Z"
+  },
+  "B1c-05": {
+   "verdict": "defensible",
+   "call": "PIT_HARD",
+   "conf": "high",
+   "remember": "yes",
+   "notes": "the model needs to recognize when is a good undercut strategy",
+   "saved_at": "2026-10-26T03:44:45.595Z"
+  },
+  "B1c-06": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "check if the model can estimate the traffic jam behind TSU. if pit earlier might get involved into the traffic jam.",
+   "saved_at": "2026-10-26T03:46:53.879Z"
+  },
+  "B1c-07": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "medium",
+   "remember": "yes",
+   "notes": "HAM needs one more stop. neither medium or soft can last for 28 laps in abu dubai.",
+   "saved_at": "2026-10-26T03:49:06.857Z"
+  },
+  "B1c-09": {
+   "verdict": "defensible",
+   "call": "STAY",
+   "conf": "high",
+   "remember": "yes",
+   "notes": "no need to pit soft at that moment of the race. ",
+   "saved_at": "2026-10-26T03:49:37.072Z"
+  }
+ }
+}
