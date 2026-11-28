@@ -156,7 +156,7 @@ If you use PACE-F1, its locked 2024–2025 verdicts, or the interactive benchmar
 ```bibtex
 @misc{liu2026pacef1,
   author       = {Liu, Zelong},
-  title        = {{PACE-F1}: An Open Harness for In-Race {Formula 1} Strategy},
+  title        = {{PACE-F1}: Simulator-Grounded Multi-Agent Framework for In-Race {Formula 1} Strategy},
   year         = {2026},
   eprint       = {2611.XXXXX},
   archivePrefix = {arXiv},

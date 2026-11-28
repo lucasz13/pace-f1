@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its data, please cite it as below."
-title: "PACE-F1: an open harness for reviewing in-race Formula 1 strategy calls"
+title: "PACE-F1: Simulator-Grounded Multi-Agent Framework for In-Race Formula 1 Strategy"
 authors:
   - family-names: Liu
     given-names: Zelong
