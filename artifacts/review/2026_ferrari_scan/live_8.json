@@ -1,0 +1,347 @@
+{
+ "limit": {
+  "SOFT": 19,
+  "MEDIUM": 43,
+  "HARD": 46
+ },
+ "HAM": [
+  {
+   "lap": 10,
+   "driver": "HAM",
+   "flag": null,
+   "n_worlds": 128,
+   "far_past_data": false,
+   "main": {
+    "call": "Stay out, then stop on lap 16 for hards, then lap 43 for hards",
+    "kind": "wait",
+    "stops": [
+     [
+      16,
+      "HARD"
+     ],
+     [
+      43,
+      "HARD"
+     ]
+    ],
+    "points": 13.55,
+    "places": 6.0,
+    "about_equal_laps": [
+     10,
+     19
+    ],
+    "past_data": []
+   },
+   "second": {
+    "call": "Stay out, then stop on lap 18 for hards and run to the finish",
+    "kind": "wait",
+    "stops": [
+     [
+      18,
+      "HARD"
+     ]
+    ],
+    "points": 15.15,
+    "places": 5.61,
+    "about_equal_laps": [
+     16,
+     18
+    ],
+    "past_data": [
+     {
+      "tyre": "hard",
+      "laps": 53,
+      "supported": 46
+     }
+    ]
+   },
+   "second_vs_main": 1.6,
+   "second_vs_main_se": 0.49,
+   "second_vs_main_faster_wear": -0.1,
+   "summary": "Main call: stay out, then stop on lap 16 for hards, then lap 43 for hards. Stopping on laps 10 to 19 scores about the same. Second call: stay out, then stop on lap 18 for hards and run to the finish, 1.6 points more than the main call (0.1 less if tyres wear 25% faster). Thin data: the hard would run 53 laps and the data supports 46, so the strategist must judge the tyre.",
+   "seconds": 44.3
+  },
+  {
+   "lap": 11,
+   "driver": "HAM",
+   "flag": null,
+   "n_worlds": 128,
+   "far_past_data": false,
+   "main": {
+    "call": "Stay out, then stop on lap 19 for hards, then lap 45 for hards",
+    "kind": "wait",
+    "stops": [
+     [
+      19,
+      "HARD"
+     ],
+     [
+      45,
+      "HARD"
+     ]
+    ],
+    "points": 16.09,
+    "places": 4.19,
+    "about_equal_laps": [
+     11,
+     20
+    ],
+    "past_data": []
+   },
+   "second": {
+    "call": "Stay out, then stop on lap 19 for hards and run to the finish",
+    "kind": "wait",
+    "stops": [
+     [
+      19,
+      "HARD"
+     ]
+    ],
+    "points": 18.23,
+    "places": 3.74,
+    "about_equal_laps": [
+     17,
+     19
+    ],
+    "past_data": [
+     {
+      "tyre": "hard",
+      "laps": 52,
+      "supported": 46
+     }
+    ]
+   },
+   "second_vs_main": 2.14,
+   "second_vs_main_se": 0.49,
+   "second_vs_main_faster_wear": 0.71,
+   "summary": "Main call: stay out, then stop on lap 19 for hards, then lap 45 for hards. Stopping on laps 11 to 20 scores about the same. Second call: stay out, then stop on lap 19 for hards and run to the finish, 2.1 points more than the main call (0.7 more if tyres wear 25% faster). Thin data: the hard would run 52 laps and the data supports 46, so the strategist must judge the tyre.",
+   "seconds": 42.8
+  },
+  {
+   "lap": 12,
+   "driver": "HAM",
+   "flag": null,
+   "n_worlds": 128,
+   "far_past_data": false,
+   "main": {
+    "call": "Stay out, then stop on lap 15 for hards, then lap 43 for hards",
+    "kind": "wait",
+    "stops": [
+     [
+      15,
+      "HARD"
+     ],
+     [
+      43,
+      "HARD"
+     ]
+    ],
+    "points": 15.78,
+    "places": 4.66,
+    "about_equal_laps": [
+     12,
+     21
+    ],
+    "past_data": []
+   },
+   "second": {
+    "call": "Stay out, then stop on lap 17 for hards and run to the finish",
+    "kind": "wait",
+    "stops": [
+     [
+      17,
+      "HARD"
+     ]
+    ],
+    "points": 17.54,
+    "places": 4.27,
+    "about_equal_laps": [
+     15,
+     20
+    ],
+    "past_data": [
+     {
+      "tyre": "hard",
+      "laps": 54,
+      "supported": 46
+     }
+    ]
+   },
+   "second_vs_main": 1.76,
+   "second_vs_main_se": 0.5,
+   "second_vs_main_faster_wear": 0.23,
+   "summary": "Main call: stay out, then stop on lap 15 for hards, then lap 43 for hards. Stopping on laps 12 to 21 scores about the same. Second call: stay out, then stop on lap 17 for hards and run to the finish, 1.8 points more than the main call (0.2 more if tyres wear 25% faster). Thin data: the hard would run 54 laps and the data supports 46, so the strategist must judge the tyre.",
+   "seconds": 43.6
+  }
+ ],
+ "LEC": [
+  {
+   "lap": 11,
+   "driver": "LEC",
+   "flag": null,
+   "n_worlds": 128,
+   "far_past_data": false,
+   "main": {
+    "call": "Stay out, then stop on lap 16 for hards, then lap 43 for hards",
+    "kind": "wait",
+    "stops": [
+     [
+      16,
+      "HARD"
+     ],
+     [
+      43,
+      "HARD"
+     ]
+    ],
+    "points": 13.3,
+    "places": 5.06,
+    "about_equal_laps": [
+     11,
+     20
+    ],
+    "past_data": []
+   },
+   "second": {
+    "call": "Stay out, then stop on lap 17 for hards and run to the finish",
+    "kind": "wait",
+    "stops": [
+     [
+      17,
+      "HARD"
+     ]
+    ],
+    "points": 14.48,
+    "places": 4.63,
+    "about_equal_laps": [
+     14,
+     19
+    ],
+    "past_data": [
+     {
+      "tyre": "hard",
+      "laps": 54,
+      "supported": 46
+     }
+    ]
+   },
+   "second_vs_main": 1.17,
+   "second_vs_main_se": 0.52,
+   "second_vs_main_faster_wear": 0.34,
+   "summary": "Main call: stay out, then stop on lap 16 for hards, then lap 43 for hards. Stopping on laps 11 to 20 scores about the same. Second call: stay out, then stop on lap 17 for hards and run to the finish, 1.2 points more than the main call (0.3 more if tyres wear 25% faster). Thin data: the hard would run 54 laps and the data supports 46, so the strategist must judge the tyre.",
+   "seconds": 42.4
+  },
+  {
+   "lap": 12,
+   "driver": "LEC",
+   "flag": null,
+   "n_worlds": 128,
+   "far_past_data": false,
+   "main": {
+    "call": "Stay out, then stop on lap 13 for hards, then lap 42 for hards",
+    "kind": "wait",
+    "stops": [
+     [
+      13,
+      "HARD"
+     ],
+     [
+      42,
+      "HARD"
+     ]
+    ],
+    "points": 13.23,
+    "places": 5.91,
+    "about_equal_laps": [
+     12,
+     18
+    ],
+    "past_data": []
+   },
+   "second": {
+    "call": "Stay out, then stop on lap 20 for hards and run to the finish",
+    "kind": "wait",
+    "stops": [
+     [
+      20,
+      "HARD"
+     ]
+    ],
+    "points": 13.26,
+    "places": 5.83,
+    "about_equal_laps": [
+     14,
+     20
+    ],
+    "past_data": [
+     {
+      "tyre": "hard",
+      "laps": 51,
+      "supported": 46
+     }
+    ]
+   },
+   "second_vs_main": 0.02,
+   "second_vs_main_se": 0.53,
+   "second_vs_main_faster_wear": -0.31,
+   "summary": "Main call: stay out, then stop on lap 13 for hards, then lap 42 for hards. Stopping on laps 12 to 18 scores about the same. Second call: stay out, then stop on lap 20 for hards and run to the finish, 0.0 points more than the main call (0.3 less if tyres wear 25% faster). Thin data: the hard would run 51 laps and the data supports 46, so the strategist must judge the tyre.",
+   "seconds": 43.8
+  },
+  {
+   "lap": 13,
+   "driver": "LEC",
+   "flag": null,
+   "n_worlds": 128,
+   "far_past_data": false,
+   "main": {
+    "call": "Stay out, then stop on lap 17 for hards, then lap 44 for hards",
+    "kind": "wait",
+    "stops": [
+     [
+      17,
+      "HARD"
+     ],
+     [
+      44,
+      "HARD"
+     ]
+    ],
+    "points": 13.08,
+    "places": 5.73,
+    "about_equal_laps": [
+     13,
+     20
+    ],
+    "past_data": []
+   },
+   "second": {
+    "call": "Stay out, then stop on lap 20 for hards and run to the finish",
+    "kind": "wait",
+    "stops": [
+     [
+      20,
+      "HARD"
+     ]
+    ],
+    "points": 13.66,
+    "places": 5.47,
+    "about_equal_laps": [
+     15,
+     21
+    ],
+    "past_data": [
+     {
+      "tyre": "hard",
+      "laps": 51,
+      "supported": 46
+     }
+    ]
+   },
+   "second_vs_main": 0.58,
+   "second_vs_main_se": 0.52,
+   "second_vs_main_faster_wear": -0.26,
+   "summary": "Main call: stay out, then stop on lap 17 for hards, then lap 44 for hards. Stopping on laps 13 to 20 scores about the same. Second call: stay out, then stop on lap 20 for hards and run to the finish, 0.6 points more than the main call (0.3 less if tyres wear 25% faster). Thin data: the hard would run 51 laps and the data supports 46, so the strategist must judge the tyre.",
+   "seconds": 45.0
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 """When to pit: PACE's live advice next to F1 StratLab, lap by lap (D-112).
 
-    python scripts/bench_when_to_pit.py --runs C:/Users/lucas/projects/F1-StratLab/pace_compare/runs
+    python scripts/bench_when_to_pit.py --runs <path/to/F1-StratLab>/pace_compare/runs
 
 Reads PACE's live replay (`artifacts/bench/live/<year>_R<rr>_<DRV>.jsonl`, from
 `scripts/live_replay.py`) and StratLab's per-lap runs (`R<rr>_<DRV>_<mode>.jsonl`).
@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -128,7 +129,7 @@ def vs_team(d: pd.DataFrame) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", required=True)
-    ap.add_argument("--stratlab-data", default="C:/Users/lucas/projects/F1-StratLab/data")
+    ap.add_argument("--stratlab-data", default=os.environ.get("STRATLAB_DATA", "F1-StratLab/data"))
     a = ap.parse_args()
     runs, data = Path(a.runs), Path(a.stratlab_data)
     frames = []

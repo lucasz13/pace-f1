@@ -1,6 +1,6 @@
 """Head-to-head with F1 StratLab on 2025 decision points (comparison study, not a grader).
 
-    python scripts/bench_stratlab.py --runs C:/Users/lucas/projects/F1-StratLab/pace_compare/runs
+    python scripts/bench_stratlab.py --runs <path/to/F1-StratLab>/pace_compare/runs
 
 StratLab (github.com/VforVitorio/F1-StratLab, Apache-2.0; models trained on
 2023-24, tested on 2025) replays a race lap by lap and recommends an action

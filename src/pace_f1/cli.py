@@ -1,17 +1,15 @@
 """pace-f1 command-line interface.
 
-Every command consumes a YAML config (README §6). Currently implemented:
+Implemented commands:
 
     pace-f1 data list-events --years 2018:2026
     pace-f1 data download --config configs/data/pilot.yaml [--no-resume]
     pace-f1 data normalize | clean | build-snapshots | validate
-    pace-f1 sim calibrate --years 2024 --scenarios 500
-    pace-f1 sim backtest --years 2025,2026
     pace-f1 sim parity
     pace-f1 plan enumerate --year 2025 --round 4 --driver PIA
     pace-f1 plan mcts --year 2025 --round 4 --driver PIA
-    pace-f1 plan baselines --year 2025 --round 4
-    pace-f1 rl train --config configs/rl/ppo.yaml [--seed 3]
+    pace-f1 rl train --config <path/to/rl_config.yaml> [--seed 3]
+    pace-f1 rl plot
 """
 
 from __future__ import annotations
@@ -142,35 +140,6 @@ def validate():
     raise typer.Exit(1 if failed else 0)
 
 
-@sim_app.command("calibrate")
-def sim_calibrate(
-    years: str = typer.Option("2024", help="Year list, e.g. '2024' or '2025,2026'."),
-    scenarios: int = typer.Option(500, help="Stochastic worlds per race."),
-    tag: str = typer.Option("", help="Artifact subdirectory name."),
-    bins: int = typer.Option(10, help="Reliability bins."),
-):
-    """Score simulator win/podium/points/head-to-head calibration (README §10.5)."""
-    import subprocess
-    import sys
-
-    cmd = [
-        sys.executable, "scripts/calibrate_simulator.py",
-        "--years", years, "--scenarios", str(scenarios), "--bins", str(bins),
-    ]
-    if tag:
-        cmd += ["--tag", tag]
-    raise typer.Exit(subprocess.call(cmd))
-
-
-@sim_app.command("backtest")
-def sim_backtest(
-    years: str = typer.Option("2025,2026", help="Held-out test seasons."),
-    scenarios: int = typer.Option(500, help="Stochastic worlds per race."),
-):
-    """Run the held-out backtest on the test split (README §19 Gate C)."""
-    sim_calibrate(years=years, scenarios=scenarios, tag="backtest", bins=10)
-
-
 @sim_app.command("parity")
 def sim_parity():
     """Run the scalar/vector parity suite (README §10.4)."""
@@ -261,24 +230,6 @@ def plan_mcts(
     typer.echo("\ncontingent path (most-visited at each depth):")
     for d in res.principal_variation:
         typer.echo(f"  {d['action']:<14} visits={d['visits']:4d}  meanP={d['mean_position']:.2f}")
-
-
-@plan_app.command("baselines")
-def plan_baselines(
-    year: int = typer.Option(..., help="Season."),
-    rnd: int = typer.Option(..., "--round", help="Round number."),
-    drivers: int = typer.Option(3, help="How many focal drivers across the grid."),
-):
-    """Run every §11 planner on one race and cross-check them (Gate D)."""
-    import subprocess
-    import sys
-
-    raise typer.Exit(
-        subprocess.call([
-            sys.executable, "scripts/plan_baselines.py",
-            "--year", str(year), "--round", str(rnd), "--drivers", str(drivers),
-        ])
-    )
 
 
 @rl_app.command("train")

@@ -1,0 +1,458 @@
+{
+ "driver": "NOR",
+ "stop_lap": 15,
+ "limit": {
+  "MEDIUM": 21,
+  "HARD": 57,
+  "SOFT": 57
+ },
+ "n_worlds": 256,
+ "fit": "race",
+ "real_points": 15.0,
+ "best": {
+  "first_stop": 14,
+  "plan": "L14 hard",
+  "stops": [
+   [
+    14,
+    "HARD"
+   ]
+  ],
+  "from_lap": 14,
+  "gain": 6.5703125,
+  "se": 0.2034752589126829,
+  "points": 24.97265625,
+  "win": 0.99609375
+ },
+ "team_baselines": [
+  {
+   "from_lap": 2,
+   "team_points": 17.30859375,
+   "team_win": 0.22265625
+  },
+  {
+   "from_lap": 3,
+   "team_points": 17.51953125,
+   "team_win": 0.22265625
+  },
+  {
+   "from_lap": 4,
+   "team_points": 17.16796875,
+   "team_win": 0.1875
+  },
+  {
+   "from_lap": 5,
+   "team_points": 17.765625,
+   "team_win": 0.1171875
+  },
+  {
+   "from_lap": 6,
+   "team_points": 17.55078125,
+   "team_win": 0.1015625
+  },
+  {
+   "from_lap": 7,
+   "team_points": 18.0,
+   "team_win": 0.15234375
+  },
+  {
+   "from_lap": 8,
+   "team_points": 18.203125,
+   "team_win": 0.15625
+  },
+  {
+   "from_lap": 9,
+   "team_points": 18.234375,
+   "team_win": 0.15234375
+  },
+  {
+   "from_lap": 10,
+   "team_points": 18.41796875,
+   "team_win": 0.16015625
+  },
+  {
+   "from_lap": 11,
+   "team_points": 18.5390625,
+   "team_win": 0.17578125
+  },
+  {
+   "from_lap": 12,
+   "team_points": 18.38671875,
+   "team_win": 0.1640625
+  },
+  {
+   "from_lap": 13,
+   "team_points": 18.578125,
+   "team_win": 0.1796875
+  },
+  {
+   "from_lap": 14,
+   "team_points": 18.40234375,
+   "team_win": 0.16796875
+  },
+  {
+   "from_lap": 15,
+   "team_points": 15.8828125,
+   "team_win": 0.02734375
+  }
+ ],
+ "best_by_stop_lap": [
+  {
+   "first_stop": 2,
+   "plan": "L2 hard",
+   "gain": -6.13671875,
+   "se": 0.31681372787521367,
+   "win": 0.0
+  },
+  {
+   "first_stop": 3,
+   "plan": "L3 hard",
+   "gain": -5.98828125,
+   "se": 0.30405160437197226,
+   "win": 0.0
+  },
+  {
+   "first_stop": 4,
+   "plan": "L4 hard",
+   "gain": -5.20703125,
+   "se": 0.28256168378467234,
+   "win": 0.0
+  },
+  {
+   "first_stop": 5,
+   "plan": "L5 hard",
+   "gain": -4.69921875,
+   "se": 0.2370364362630108,
+   "win": 0.0078125
+  },
+  {
+   "first_stop": 6,
+   "plan": "L6 hard",
+   "gain": -3.7734375,
+   "se": 0.2419304059191626,
+   "win": 0.015625
+  },
+  {
+   "first_stop": 7,
+   "plan": "L7 hard",
+   "gain": -3.21484375,
+   "se": 0.2713659053033769,
+   "win": 0.0625
+  },
+  {
+   "first_stop": 8,
+   "plan": "L8 hard",
+   "gain": -1.9140625,
+   "se": 0.32923590830590566,
+   "win": 0.1484375
+  },
+  {
+   "first_stop": 9,
+   "plan": "L9 hard",
+   "gain": 0.1171875,
+   "se": 0.3399575641905437,
+   "win": 0.29296875
+  },
+  {
+   "first_stop": 10,
+   "plan": "L10 hard",
+   "gain": 1.38671875,
+   "se": 0.29742344448118524,
+   "win": 0.36328125
+  },
+  {
+   "first_stop": 11,
+   "plan": "L11 hard",
+   "gain": 1.82421875,
+   "se": 0.28356454604398473,
+   "win": 0.3828125
+  },
+  {
+   "first_stop": 12,
+   "plan": "L12 hard",
+   "gain": 0.7734375,
+   "se": 0.2560200239839841,
+   "win": 0.234375
+  },
+  {
+   "first_stop": 13,
+   "plan": "L13 hard",
+   "gain": 0.6640625,
+   "se": 0.27645308431598054,
+   "win": 0.234375
+  },
+  {
+   "first_stop": 14,
+   "plan": "L14 hard",
+   "gain": 6.5703125,
+   "se": 0.2034752589126829,
+   "win": 0.99609375
+  },
+  {
+   "first_stop": 15,
+   "plan": "L15 hard, L36 hard",
+   "gain": -2.1484375,
+   "se": 0.14211071779472634,
+   "win": 0.0
+  },
+  {
+   "first_stop": 16,
+   "plan": "L16 hard",
+   "gain": -0.05078125,
+   "se": 0.1327464783277705,
+   "win": 0.03515625
+  },
+  {
+   "first_stop": 17,
+   "plan": "L17 hard",
+   "gain": -0.13671875,
+   "se": 0.14036753902995952,
+   "win": 0.01953125
+  },
+  {
+   "first_stop": 18,
+   "plan": "L18 hard",
+   "gain": -0.13671875,
+   "se": 0.13761218928851537,
+   "win": 0.03125
+  },
+  {
+   "first_stop": 19,
+   "plan": "L19 hard",
+   "gain": -0.3359375,
+   "se": 0.13788434335175304,
+   "win": 0.01953125
+  },
+  {
+   "first_stop": 20,
+   "plan": "L20 hard",
+   "gain": -0.1953125,
+   "se": 0.12476904982208088,
+   "win": 0.01953125
+  },
+  {
+   "first_stop": 21,
+   "plan": "L21 hard",
+   "gain": -0.22265625,
+   "se": 0.1313525855950079,
+   "win": 0.02734375
+  }
+ ],
+ "top": [
+  {
+   "first_stop": 14,
+   "plan": "L14 hard",
+   "stops": [
+    [
+     14,
+     "HARD"
+    ]
+   ],
+   "from_lap": 14,
+   "gain": 6.5703125,
+   "se": 0.2034752589126829,
+   "points": 24.97265625,
+   "win": 0.99609375
+  },
+  {
+   "first_stop": 11,
+   "plan": "L11 hard",
+   "stops": [
+    [
+     11,
+     "HARD"
+    ]
+   ],
+   "from_lap": 11,
+   "gain": 1.82421875,
+   "se": 0.28356454604398473,
+   "points": 20.36328125,
+   "win": 0.3828125
+  },
+  {
+   "first_stop": 10,
+   "plan": "L10 hard",
+   "stops": [
+    [
+     10,
+     "HARD"
+    ]
+   ],
+   "from_lap": 10,
+   "gain": 1.38671875,
+   "se": 0.29742344448118524,
+   "points": 19.8046875,
+   "win": 0.36328125
+  },
+  {
+   "first_stop": 12,
+   "plan": "L12 hard",
+   "stops": [
+    [
+     12,
+     "HARD"
+    ]
+   ],
+   "from_lap": 12,
+   "gain": 0.7734375,
+   "se": 0.2560200239839841,
+   "points": 19.16015625,
+   "win": 0.234375
+  },
+  {
+   "first_stop": 13,
+   "plan": "L13 hard",
+   "stops": [
+    [
+     13,
+     "HARD"
+    ]
+   ],
+   "from_lap": 13,
+   "gain": 0.6640625,
+   "se": 0.27645308431598054,
+   "points": 19.2421875,
+   "win": 0.234375
+  },
+  {
+   "first_stop": 9,
+   "plan": "L9 hard",
+   "stops": [
+    [
+     9,
+     "HARD"
+    ]
+   ],
+   "from_lap": 9,
+   "gain": 0.1171875,
+   "se": 0.3399575641905437,
+   "points": 18.3515625,
+   "win": 0.29296875
+  },
+  {
+   "first_stop": 16,
+   "plan": "L16 hard",
+   "stops": [
+    [
+     16,
+     "HARD"
+    ]
+   ],
+   "from_lap": 15,
+   "gain": -0.05078125,
+   "se": 0.1327464783277705,
+   "points": 15.83203125,
+   "win": 0.03515625
+  },
+  {
+   "first_stop": 18,
+   "plan": "L18 hard",
+   "stops": [
+    [
+     18,
+     "HARD"
+    ]
+   ],
+   "from_lap": 15,
+   "gain": -0.13671875,
+   "se": 0.13761218928851537,
+   "points": 15.74609375,
+   "win": 0.03125
+  }
+ ],
+ "seconds": 35.7,
+ "versions": [
+  {
+   "model": "snapshot",
+   "gain": 6.5703125,
+   "se": 0.2034752589126829,
+   "team_win": 0.16796875,
+   "best_win": 0.99609375
+  },
+  {
+   "model": "wear-25",
+   "gain": 6.62109375,
+   "se": 0.20270256200157827,
+   "team_win": 0.1640625,
+   "best_win": 0.99609375
+  },
+  {
+   "model": "wear+25",
+   "gain": 6.45703125,
+   "se": 0.2127783407682556,
+   "team_win": 0.1875,
+   "best_win": 0.99609375
+  },
+  {
+   "model": "prior-wear",
+   "gain": 6.0234375,
+   "se": 0.2435396709125862,
+   "team_win": 0.24609375,
+   "best_win": 0.98828125
+  },
+  {
+   "model": "overtake-x0.5",
+   "gain": 6.8359375,
+   "se": 0.1912256238069774,
+   "team_win": 0.13671875,
+   "best_win": 0.99609375
+  },
+  {
+   "model": "overtake-x2",
+   "gain": 6.15234375,
+   "se": 0.21491058452419948,
+   "team_win": 0.2109375,
+   "best_win": 0.99609375
+  },
+  {
+   "model": "rivals-react-x3",
+   "gain": 6.5703125,
+   "se": 0.2034752589126829,
+   "team_win": 0.16796875,
+   "best_win": 0.99609375
+  },
+  {
+   "model": "pitloss-2",
+   "gain": 6.00390625,
+   "se": 0.2133344377227321,
+   "team_win": 0.21875,
+   "best_win": 0.99609375
+  },
+  {
+   "model": "pitloss+2",
+   "gain": 7.06640625,
+   "se": 0.1936440686754442,
+   "team_win": 0.12890625,
+   "best_win": 0.99609375
+  },
+  {
+   "model": "vsc-disc-0.7",
+   "gain": 7.765625,
+   "se": 0.16779356316821656,
+   "team_win": 0.078125,
+   "best_win": 1.0
+  },
+  {
+   "model": "vsc-disc-0.9",
+   "gain": 5.17578125,
+   "se": 0.2264350290069238,
+   "team_win": 0.3046875,
+   "best_win": 0.9921875
+  }
+ ],
+ "real_gap": {
+  "rival": "ANT",
+  "gap_before_s": 6.2,
+  "gap_after_stops_s": -15.7,
+  "gap_at_finish_s": -5.1,
+  "lost_in_the_stops_s": 21.9,
+  "gained_after_s": 10.6,
+  "laps": [
+   13,
+   16,
+   57
+  ]
+ },
+ "case_lap": 15,
+ "case_stop": 15
+}

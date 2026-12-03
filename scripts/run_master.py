@@ -134,10 +134,11 @@ def run_master(year: int, rnd: int, driver: str, lap: int, model: str, timeout_s
                packs: list[Path] | tuple = (), helpers: bool = True) -> dict:
     """One master run. `helpers=False` is the single-agent ablation: no sub-agents, no web."""
     SANDBOX.mkdir(parents=True, exist_ok=True)
-    mcp = SANDBOX / f"mcp_{year}_{rnd}.json"
+    mcp = SANDBOX / f"mcp_{year}_{rnd}_L{lap}.json"
     mcp.write_text(json.dumps({"mcpServers": {"pace": {
         "command": sys.executable,
-        "args": ["-m", "pace_f1.agent.mcp_server", "--year", str(year), "--round", str(rnd)],
+        "args": ["-m", "pace_f1.agent.mcp_server", "--year", str(year), "--round", str(rnd),
+                 "--max-lap", str(lap)],
         "cwd": str(PROJECT_ROOT)}}}), encoding="utf-8")
     system = (PROJECT_ROOT / "src" / "pace_f1" / "agent" / "prompts" / "master.md").read_text(encoding="utf-8")
     task = (f"Review the call by {driver} at lap {lap} of the {year} race, round {rnd}. "

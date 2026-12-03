@@ -1,6 +1,6 @@
 """E5 numbers: PACE live advice against F1 StratLab and the teams (D-112 to D-114).
 
-    python scripts/e5_numbers.py --runs C:/Users/lucas/projects/F1-StratLab/pace_compare/runs
+    python scripts/e5_numbers.py --runs <path/to/F1-StratLab>/pace_compare/runs
 
 Run after scripts/bench_stratlab.py and scripts/bench_when_to_pit.py. Writes
 docs/results/e5_live.{json,md}: the points table on the same free calls (mean,

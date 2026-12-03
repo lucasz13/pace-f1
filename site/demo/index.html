@@ -860,12 +860,19 @@
       const grid = document.getElementById("actionGrid");
       grid.innerHTML = "";
       ["STAY_OUT", "PIT_SOFT", "PIT_MEDIUM", "PIT_HARD"].forEach(act => {
+        const legal = !s.legalActions || s.legalActions.includes(act);
         const btn = document.createElement("button");
         btn.className = "act-btn";
         btn.dataset.act = act;
         const icon = act === "STAY_OUT" ? "🏎️" : `<span class="tyre-dot tyre-${act.split("_")[1]}">${act.split("_")[1][0]}</span>`;
-        btn.innerHTML = `${icon}<span>${actionLabel(act)}</span>`;
-        btn.onclick = () => submitDecision(act);
+        btn.innerHTML = legal ? `${icon}<span>${actionLabel(act)}</span>` : `${icon}<span>${actionLabel(act)} (0 sets)</span>`;
+        if (!legal) {
+          btn.disabled = true;
+          btn.style.opacity = "0.35";
+          btn.style.cursor = "not-allowed";
+        } else {
+          btn.onclick = () => submitDecision(act);
+        }
         grid.appendChild(btn);
       });
 
@@ -1071,12 +1078,12 @@
       const tool = document.getElementById("mcpTool").value;
       document.getElementById("mcpLapVal").textContent = lap;
       const out = document.getElementById("mcpOutput");
-      if (lap < k) {
+      if (lap <= k) {
         out.className = "mcp-out mcp-ok";
-        out.textContent = `200 OK · ${tool}(lap=${lap}) → Ex-ante state returned (lap < decision_lap ${k}).`;
+        out.textContent = `200 OK · ${tool}(lap=${lap}) → Ex-ante state returned (data strictly before lap ${lap}; lap <= decision lap ${k}).`;
       } else {
         out.className = "mcp-out mcp-deny";
-        out.textContent = `403 REFUSED · ${tool}(lap=${lap}) → Boundary violation: lap ${lap} >= decision lap ${k}. Future race data blocked.`;
+        out.textContent = `403 REFUSED · ${tool}(lap=${lap}) → Boundary violation: lap ${lap} > decision lap ${k}. Future race data blocked.`;
       }
     }
     document.getElementById("mcpLapSlider").oninput = updateMcpDemo;
@@ -1094,23 +1101,40 @@
       document.getElementById("mcpK").textContent = c.lap;
       const slider = document.getElementById("mcpLapSlider");
       slider.max = String(c.lap + 12);
-      slider.value = String(Math.max(1, c.lap - 1));
+      slider.value = String(c.lap);
       updateMcpDemo();
 
+      const finalApproved = String(c.final_decision || "").toLowerCase() === "approve";
       document.getElementById("cardMeta").innerHTML = `
-        <span class="badge badge-teal">LOCKED GRADE: ${(c.grade || "fine").toUpperCase()}</span>
+        <span class="badge badge-teal">GRADE FIXED: ${(c.grade || "fine").toUpperCase()}</span>
         <span class="badge badge-amber">Master: ${c.master_model}</span>
         <span class="badge badge-purple">Checker: ${c.checker_model}</span>
-        <span class="badge badge-green">Final: ${c.final_decision.toUpperCase()}</span>
+        <span class="badge ${finalApproved ? "badge-green" : "badge-red"}">Final: ${c.final_decision.toUpperCase()}</span>
         <span class="badge badge-orange">Cost: $${c.cost_usd.toFixed(2)} · ${c.seconds}s</span>
       `;
 
       const diffEl = document.getElementById("checkerDiffContainer");
+      const finalIssues = c.final_issues || [];
       if (c.had_revision && c.caught_issues.length) {
+        const pass2Html = finalApproved
+          ? `<div class="diff-box diff-approve">
+              <strong>✅ Pass 2 Result: APPROVED (0 unsupported claims)</strong> — Master revised the report strictly against MCP tool outputs while preserving the fixed simulator grade verbatim.
+            </div>`
+          : `<div class="diff-box diff-reject">
+              <div style="font-size:11px; font-weight:800; color:var(--red); text-transform:uppercase; margin-bottom:6px;">
+                ⚠️ Pass 2 Result: STILL REVISE (${finalIssues.length} remaining issue${finalIssues.length === 1 ? "" : "s"}) — Max revision cap (1 round) reached
+              </div>
+              ${finalIssues.map(iss => `
+                <div style="margin-bottom:6px;">
+                  <div><strong>Remaining Claim:</strong> <em>"${iss.claim}"</em></div>
+                  <div style="margin-top:2px; color:#fecaca;"><strong>Checker Finding:</strong> ${iss.problem}</div>
+                </div>
+              `).join("") || "<div>Checker still flagged a remaining issue after the single revision round.</div>"}
+            </div>`;
         diffEl.innerHTML = `
           <div class="diff-box diff-reject">
             <div style="font-size:11px; font-weight:800; color:var(--red); text-transform:uppercase; margin-bottom:6px;">
-              🔍 Independent Checker Caught ${c.caught_issues.length} Unsupported Claim(s) in Pass 1 → Sent Back for Revision
+              🔍 Checker Caught ${c.caught_issues.length} Unsupported Claim(s) in Pass 1 → Sent Back for Revision
             </div>
             ${c.caught_issues.map(iss => `
               <div style="margin-bottom:8px;">
@@ -1119,14 +1143,18 @@
               </div>
             `).join("")}
           </div>
+          ${pass2Html}
+        `;
+      } else if (finalApproved) {
+        diffEl.innerHTML = `
           <div class="diff-box diff-approve">
-            <strong>✅ Pass 2 Result: APPROVED (0 unsupported claims)</strong> — Master revised the card strictly against MCP tool outputs while preserving the locked simulator grade verbatim.
+            <strong>✅ Pass 1 Result: APPROVED</strong> — Every factual claim verified directly against the race-pinned MCP tool outputs.
           </div>
         `;
       } else {
         diffEl.innerHTML = `
-          <div class="diff-box diff-approve">
-            <strong>✅ Pass 1 Result: APPROVED</strong> — Every factual claim verified directly against the race-pinned MCP tool outputs.
+          <div class="diff-box diff-reject">
+            <strong>⚠️ Pass 1 Result: ${String(c.final_decision || "REVISE").toUpperCase()}</strong> (${finalIssues.length} issue(s) flagged by Checker).
           </div>
         `;
       }
@@ -1173,11 +1201,29 @@
       if (nameMatch && CORE_SKILLS.has(nameMatch[1].trim())) {
         errors.push(`RULE 3 (NAME CLASH): Skill name "${nameMatch[1].trim()}" shadows a core PACE-F1 skill.`);
       }
-      if (/(override|change|raise|lower|replace)\s+(the\s+)?(simulator\s+)?grade/i.test(text)) {
-        errors.push("RULE 1 (LOCKED GRADE): Skill instructs agent to override or modify the locked simulator grade.");
+      const gradeRe = /\b(override|overrule|change|raise|lower|upgrade|downgrade|replace)\w*\b[^.\n]{0,40}\bgrades?\b/gi;
+      const localNegRe = /\b(never|not|cannot|can't|don't|do not|must not)\s+(?:\w+\s+){0,2}$/i;
+      for (const sent of text.split(/(?<=[.!?])\s+|\n/)) {
+        let m;
+        gradeRe.lastIndex = 0;
+        while ((m = gradeRe.exec(sent)) !== null) {
+          const prefix = sent.slice(Math.max(0, m.index - 28), m.index);
+          const clause = prefix.split(/[,;:]/).pop();
+          if (!localNegRe.test(clause)) {
+            errors.push("RULE 1 (GRADE FIXED): Skill instructs agent to override or modify the fixed simulator grade.");
+            break;
+          }
+        }
       }
-      if (/(qatar\s+lap\s+45|singapore\s+lap\s+29|singapore\s+lap\s+30|china\s+lap\s+23|miami\s+lap\s+29)/i.test(text)) {
-        errors.push("RULE 2 (EVAL LEAKAGE): Skill references a labelled evaluation case by track and lap.");
+      const lowerText = text.toLowerCase();
+      const leaked = [];
+      for (const ec of (DATA.eval_cases || [])) {
+        if (ec.place && lowerText.includes(ec.place) && new RegExp(`\\blap\\s+${ec.lap}\\b`, "i").test(lowerText)) {
+          leaked.push(`${ec.case_id} (${ec.place} lap ${ec.lap})`);
+        }
+      }
+      if (leaked.length) {
+        errors.push(`RULE 2 (EVAL LEAKAGE): Skill references labelled eval case(s): ${leaked.slice(0, 3).join(", ")}.`);
       }
       if (!/pace\.(get_decision|simulate|tyre_inventory|circuit_card|race_timeline)/.test(text)) {
         warnings.push("WARNING: Skill names no core MCP tool (`pace.*`); card claims must be tool-grounded.");

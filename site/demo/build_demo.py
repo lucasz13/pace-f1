@@ -76,6 +76,7 @@ def _extract_card(rel: str, label: str, tag: str) -> dict:
         "caught_issues": caught_issues,
         "draft_headline": draft_card.get("headline") if draft_card else None,
         "final_decision": final_chk.get("decision", "approve"),
+        "final_issues": final_chk.get("issues", []),
         "card": {
             "headline": final_card.get("headline", ""),
             "situation": final_card.get("situation", ""),
@@ -124,7 +125,7 @@ def build() -> None:
             "p_flag": round(float(r["p_flag"]), 3),
             "m_to_commit": round(float(r["m_to_commit"]), 0),
             "call": r["call"],
-            "ev_gain": round(float(r.get("ev_gain", 0.0)), 2),
+            "ev_gain": round(float(r.get("gain", r.get("ev_gain", 0.0))), 2),
         }
         for r in mad_inst["rows"]
     ]
@@ -345,61 +346,75 @@ def build() -> None:
             "badgeColor": "purple",
             "driver": "ANT",
             "driverName": "Kimi Antonelli",
-            "position": "P1",
+            "position": "P3",
             "lap": 44,
             "totalLaps": 71,
             "compound": "HARD",
             "tyreAge": 19,
-            "gapAhead": "Fighting for the race win",
-            "gapBehind": "Rivals pitting for fresh rubber to undercut",
+            "gapAhead": "+5.6 s to VER (P1); teammate RUS pitting from P2",
+            "gapBehind": "+15.5 s to NOR (P4); RUS rejoining 14.4 s behind",
             "flagStatus": "GREEN FLAG (Late-race stint decision)",
-            "setsLeft": {"SOFT": 1, "MEDIUM": 1, "HARD": 1},
-            "legalActions": ["STAY_OUT", "PIT_MEDIUM", "PIT_HARD", "PIT_SOFT"],
+            "setsLeft": {"SOFT": 0, "MEDIUM": 0, "HARD": 1},
+            "legalActions": ["STAY_OUT", "PIT_HARD"],
             "situationPrompt": (
-                "Lap 44 of 71 on 19-lap-old hards. Rivals are stopping for fresh tyres while you hold track position. "
-                "Do you box now to cover and attack on fresh rubber, or extend the stint on aging hards?"
+                "Lap 44 of 71 (28 laps to go) on 19-lap-old hards, P3 on the timing board (+5.6 s to leader Verstappen) "
+                "with teammate Russell pitting from P2. You have only one new HARD set left (0 soft, 0 medium). "
+                "Do you box now for fresh hards to run to the flag, or stay out to keep track position and pit later?"
             ),
-            "paceAction": "PIT_MEDIUM",
-            "paceAltActions": ["PIT_HARD"],
-            "paceHeadline": "Simulator prefers stopping now; staying out graded 'alternative' (robust loss 0.30 pts, escalated to human).",
+            "paceAction": "PIT_HARD",
+            "paceAltActions": [],
+            "paceHeadline": "All 18 simulator variants prefer PIT_HARD (38.53 vs 37.78 team pts); staying out graded 'alternative' (robust loss 0.30 pts).",
             "paceBrief": [
-                "PACE simulator favors pitting on Lap 44, while staying out loses 0.30 pts robust (most model versions see a clear loss).",
-                "Not flagged as a mistake: graded 'alternative' (a different fair strategy) because evidence does not pass e-BH.",
-                "Independent Checker caught an unsupported claim in the Master's first draft and forced a revision.",
-                "Master agent preserved the locked grade verbatim and filed an Expert Note escalating the threshold edge case to a human.",
+                "All 18 simulator variants prefer boxing on Lap 44 for the last new HARD set (38.53 vs 37.78 combined Mercedes expected points).",
+                "Staying out loses only 0.30 pts robust (e_robust = 0.79, below 1.0), so the call is NOT flagged — graded 'alternative' (a fair strategy).",
+                "Independent Checker caught an unsupported expert_note claim in the Master's Pass 1 draft and triggered a revision.",
+                "Master revised strictly against MCP tool outputs, kept the fixed grade verbatim, and filed a structured Annotation for a human reviewer.",
             ],
-            "paceLatency": "108 s full multi-version grade + 6-agent audited card",
+            "paceLatency": f"{ant_card['seconds']} s multi-agent audited report",
             "rankedOptions": [
-                {"label": "BOX L44 MEDIUM (Sim)", "points": 21.40, "loss": 0.0, "se": 0.19},
-                {"label": "STAY OUT (Mercedes)", "points": 21.10, "loss": 0.30, "se": 0.21},
-                {"label": "BOX L44 HARD", "points": 20.85, "loss": 0.55, "se": 0.22},
-                {"label": "BOX L44 SOFT", "points": 18.20, "loss": 3.20, "se": 0.28},
+                {"label": "BOX L44 HARD (Sim, 18/18 variants)", "points": 38.53, "loss": 0.0, "se": 0.19},
+                {"label": "STAY OUT → L51 HARD (Mercedes)", "points": 37.78, "loss": 0.30, "se": 0.21},
             ],
             "teamAction": "STAY_OUT",
-            "teamLabel": "Mercedes kept Antonelli out longer before final stop",
+            "teamLabel": "Mercedes kept Antonelli out until Lap 51 for hards",
             "stratlabAction": "STAY_OUT",
             "stratlabLabel": "Close call (extended stint)",
             "pointsByAction": {
-                "PIT_MEDIUM": 0.0,
-                "STAY_OUT": 0.3,
-                "PIT_HARD": 0.6,
-                "PIT_SOFT": 3.2,
+                "PIT_HARD": 0.0,
+                "STAY_OUT": 0.30,
             },
             "realitySummary": (
-                "This case showcases PACE's epistemic humility: staying out is NOT automatically slammed as a blunder. "
-                "Even more importantly, click 'Inspect Multi-Agent Audit' below to see the exact claim our Independent Checker "
-                "caught and fixed, plus the agent's human-escalation Expert Note."
+                "Antonelli stayed out until Lap 51 for hards and finished P3 (~2 s behind Verstappen, behind winning teammate Russell). "
+                "Click 'Inspect Multi-Agent Audit' below to see the exact claim our Checker caught and fixed in Pass 1, plus the human Annotation."
             ),
             "media": "media/harness.png",
-            "mediaCaption": "PACE-F1's locked-grade + independent-checker + human-escalation loop in action on Austria L44.",
+            "mediaCaption": "PACE-F1's fixed-grade + Checker + human Annotation loop on Austria 2026 L44 (sourced directly from 2026_8_ANT_44.json).",
             "linkedCardId": "2026_8_ANT_44",
         },
     ]
+
+    # Load full eval case list for the browser Skill-Gate leak detector
+    eval_cases_list = []
+    eval_dir = ROOT / "data" / "eval"
+    if eval_dir.exists():
+        for ef in sorted(eval_dir.glob("*.jsonl")):
+            for ln in ef.read_text(encoding="utf-8").splitlines():
+                if not ln.strip():
+                    continue
+                ec = json.loads(ln)
+                place = str(ec.get("event", "")).lower().replace(" grand prix", "").strip()
+                if place and ec.get("lap") is not None:
+                    eval_cases_list.append({
+                        "case_id": ec.get("case_id", ""),
+                        "place": place,
+                        "lap": int(ec["lap"]),
+                    })
 
     payload = {
         "generated_note": "Built from real PACE-F1 artifacts (zero synthetic numbers).",
         "scenarios": scenarios,
         "cards": cards,
+        "eval_cases": eval_cases_list,
         "e4_gate": e4_gate,
         "benchmarks": {
             "e1": {"points_total": 6533, "pace_flags": 2, "pace_fa": "0/24", "outcome_flag_pct": 32.5, "outcome_fa": "8/24"},

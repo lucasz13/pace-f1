@@ -180,21 +180,21 @@ window.PACE_DEMO_DATA = {
           "p_flag": 0.133,
           "m_to_commit": 1748.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.01
         },
         {
           "since_onset_s": 2.5,
           "p_flag": 0.14,
           "m_to_commit": 1734.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.01
         },
         {
           "since_onset_s": 3.0,
           "p_flag": 0.149,
           "m_to_commit": 1708.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.01
         },
         {
           "since_onset_s": 3.5,
@@ -236,455 +236,455 @@ window.PACE_DEMO_DATA = {
           "p_flag": 0.452,
           "m_to_commit": 1523.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 6.5,
           "p_flag": 0.455,
           "m_to_commit": 1504.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 7.0,
           "p_flag": 0.456,
           "m_to_commit": 1473.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 7.5,
           "p_flag": 0.459,
           "m_to_commit": 1443.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 8.0,
           "p_flag": 0.46,
           "m_to_commit": 1398.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 8.5,
           "p_flag": 0.46,
           "m_to_commit": 1368.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 9.0,
           "p_flag": 0.485,
           "m_to_commit": 1324.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 9.5,
           "p_flag": 0.487,
           "m_to_commit": 1308.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 10.0,
           "p_flag": 0.488,
           "m_to_commit": 1250.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 10.5,
           "p_flag": 0.492,
           "m_to_commit": 1223.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 11.0,
           "p_flag": 0.493,
           "m_to_commit": 1194.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 11.5,
           "p_flag": 0.494,
           "m_to_commit": 1170.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.07
         },
         {
           "since_onset_s": 12.0,
           "p_flag": 0.498,
           "m_to_commit": 1148.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 12.5,
           "p_flag": 0.499,
           "m_to_commit": 1125.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 13.0,
           "p_flag": 0.5,
           "m_to_commit": 1111.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 13.5,
           "p_flag": 0.504,
           "m_to_commit": 1095.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 14.0,
           "p_flag": 0.505,
           "m_to_commit": 1066.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 14.5,
           "p_flag": 0.509,
           "m_to_commit": 1066.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 15.0,
           "p_flag": 0.51,
           "m_to_commit": 1052.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 15.5,
           "p_flag": 0.511,
           "m_to_commit": 1038.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 16.0,
           "p_flag": 0.512,
           "m_to_commit": 1014.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 16.5,
           "p_flag": 0.513,
           "m_to_commit": 995.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 17.0,
           "p_flag": 0.515,
           "m_to_commit": 972.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 17.5,
           "p_flag": 0.516,
           "m_to_commit": 936.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 18.0,
           "p_flag": 0.517,
           "m_to_commit": 903.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 18.5,
           "p_flag": 0.518,
           "m_to_commit": 878.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 19.0,
           "p_flag": 0.52,
           "m_to_commit": 851.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 19.5,
           "p_flag": 0.521,
           "m_to_commit": 823.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 20.0,
           "p_flag": 0.522,
           "m_to_commit": 795.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 20.5,
           "p_flag": 0.523,
           "m_to_commit": 756.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 21.0,
           "p_flag": 0.524,
           "m_to_commit": 736.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 21.5,
           "p_flag": 0.526,
           "m_to_commit": 706.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 22.0,
           "p_flag": 0.527,
           "m_to_commit": 671.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 22.5,
           "p_flag": 0.528,
           "m_to_commit": 658.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 23.0,
           "p_flag": 0.529,
           "m_to_commit": 626.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 23.5,
           "p_flag": 0.531,
           "m_to_commit": 597.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 24.0,
           "p_flag": 0.532,
           "m_to_commit": 585.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 24.5,
           "p_flag": 0.533,
           "m_to_commit": 552.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 25.0,
           "p_flag": 0.534,
           "m_to_commit": 516.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 25.5,
           "p_flag": 0.535,
           "m_to_commit": 494.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 26.0,
           "p_flag": 0.537,
           "m_to_commit": 467.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 26.5,
           "p_flag": 0.538,
           "m_to_commit": 427.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 27.0,
           "p_flag": 0.539,
           "m_to_commit": 405.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 27.5,
           "p_flag": 0.54,
           "m_to_commit": 378.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 28.0,
           "p_flag": 0.541,
           "m_to_commit": 362.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.08
         },
         {
           "since_onset_s": 28.5,
           "p_flag": 0.543,
           "m_to_commit": 341.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 29.0,
           "p_flag": 0.544,
           "m_to_commit": 332.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 29.5,
           "p_flag": 0.545,
           "m_to_commit": 315.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 30.0,
           "p_flag": 0.546,
           "m_to_commit": 310.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 30.5,
           "p_flag": 0.548,
           "m_to_commit": 295.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 31.0,
           "p_flag": 0.549,
           "m_to_commit": 280.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 31.5,
           "p_flag": 0.55,
           "m_to_commit": 273.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 32.0,
           "p_flag": 0.551,
           "m_to_commit": 257.0,
           "call": "WAIT",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 32.5,
           "p_flag": 0.552,
           "m_to_commit": 236.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 33.0,
           "p_flag": 0.554,
           "m_to_commit": 219.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 33.5,
           "p_flag": 0.555,
           "m_to_commit": 195.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 34.0,
           "p_flag": 0.556,
           "m_to_commit": 182.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 34.5,
           "p_flag": 0.557,
           "m_to_commit": 166.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 35.0,
           "p_flag": 0.558,
           "m_to_commit": 150.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 35.5,
           "p_flag": 0.56,
           "m_to_commit": 132.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 36.0,
           "p_flag": 0.561,
           "m_to_commit": 124.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 36.5,
           "p_flag": 0.562,
           "m_to_commit": 94.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 37.0,
           "p_flag": 0.563,
           "m_to_commit": 69.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 37.5,
           "p_flag": 0.564,
           "m_to_commit": 51.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         },
         {
           "since_onset_s": 38.0,
           "p_flag": 0.566,
           "m_to_commit": 24.0,
           "call": "BOX",
-          "ev_gain": 0.0
+          "ev_gain": 0.09
         }
       ],
       "linkedCardId": "2026_8_ANT_44"
@@ -777,77 +777,59 @@ window.PACE_DEMO_DATA = {
       "badgeColor": "purple",
       "driver": "ANT",
       "driverName": "Kimi Antonelli",
-      "position": "P1",
+      "position": "P3",
       "lap": 44,
       "totalLaps": 71,
       "compound": "HARD",
       "tyreAge": 19,
-      "gapAhead": "Fighting for the race win",
-      "gapBehind": "Rivals pitting for fresh rubber to undercut",
+      "gapAhead": "+5.6 s to VER (P1); teammate RUS pitting from P2",
+      "gapBehind": "+15.5 s to NOR (P4); RUS rejoining 14.4 s behind",
       "flagStatus": "GREEN FLAG (Late-race stint decision)",
       "setsLeft": {
-        "SOFT": 1,
-        "MEDIUM": 1,
+        "SOFT": 0,
+        "MEDIUM": 0,
         "HARD": 1
       },
       "legalActions": [
         "STAY_OUT",
-        "PIT_MEDIUM",
-        "PIT_HARD",
-        "PIT_SOFT"
-      ],
-      "situationPrompt": "Lap 44 of 71 on 19-lap-old hards. Rivals are stopping for fresh tyres while you hold track position. Do you box now to cover and attack on fresh rubber, or extend the stint on aging hards?",
-      "paceAction": "PIT_MEDIUM",
-      "paceAltActions": [
         "PIT_HARD"
       ],
-      "paceHeadline": "Simulator prefers stopping now; staying out graded 'alternative' (robust loss 0.30 pts, escalated to human).",
+      "situationPrompt": "Lap 44 of 71 (28 laps to go) on 19-lap-old hards, P3 on the timing board (+5.6 s to leader Verstappen) with teammate Russell pitting from P2. You have only one new HARD set left (0 soft, 0 medium). Do you box now for fresh hards to run to the flag, or stay out to keep track position and pit later?",
+      "paceAction": "PIT_HARD",
+      "paceAltActions": [],
+      "paceHeadline": "All 18 simulator variants prefer PIT_HARD (38.53 vs 37.78 team pts); staying out graded 'alternative' (robust loss 0.30 pts).",
       "paceBrief": [
-        "PACE simulator favors pitting on Lap 44, while staying out loses 0.30 pts robust (most model versions see a clear loss).",
-        "Not flagged as a mistake: graded 'alternative' (a different fair strategy) because evidence does not pass e-BH.",
-        "Independent Checker caught an unsupported claim in the Master's first draft and forced a revision.",
-        "Master agent preserved the locked grade verbatim and filed an Expert Note escalating the threshold edge case to a human."
+        "All 18 simulator variants prefer boxing on Lap 44 for the last new HARD set (38.53 vs 37.78 combined Mercedes expected points).",
+        "Staying out loses only 0.30 pts robust (e_robust = 0.79, below 1.0), so the call is NOT flagged — graded 'alternative' (a fair strategy).",
+        "Independent Checker caught an unsupported expert_note claim in the Master's Pass 1 draft and triggered a revision.",
+        "Master revised strictly against MCP tool outputs, kept the fixed grade verbatim, and filed a structured Annotation for a human reviewer."
       ],
-      "paceLatency": "108 s full multi-version grade + 6-agent audited card",
+      "paceLatency": "89.9 s multi-agent audited report",
       "rankedOptions": [
         {
-          "label": "BOX L44 MEDIUM (Sim)",
-          "points": 21.4,
+          "label": "BOX L44 HARD (Sim, 18/18 variants)",
+          "points": 38.53,
           "loss": 0.0,
           "se": 0.19
         },
         {
-          "label": "STAY OUT (Mercedes)",
-          "points": 21.1,
+          "label": "STAY OUT → L51 HARD (Mercedes)",
+          "points": 37.78,
           "loss": 0.3,
           "se": 0.21
-        },
-        {
-          "label": "BOX L44 HARD",
-          "points": 20.85,
-          "loss": 0.55,
-          "se": 0.22
-        },
-        {
-          "label": "BOX L44 SOFT",
-          "points": 18.2,
-          "loss": 3.2,
-          "se": 0.28
         }
       ],
       "teamAction": "STAY_OUT",
-      "teamLabel": "Mercedes kept Antonelli out longer before final stop",
+      "teamLabel": "Mercedes kept Antonelli out until Lap 51 for hards",
       "stratlabAction": "STAY_OUT",
       "stratlabLabel": "Close call (extended stint)",
       "pointsByAction": {
-        "PIT_MEDIUM": 0.0,
-        "STAY_OUT": 0.3,
-        "PIT_HARD": 0.6,
-        "PIT_SOFT": 3.2
+        "PIT_HARD": 0.0,
+        "STAY_OUT": 0.3
       },
-      "realitySummary": "This case showcases PACE's epistemic humility: staying out is NOT automatically slammed as a blunder. Even more importantly, click 'Inspect Multi-Agent Audit' below to see the exact claim our Independent Checker caught and fixed, plus the agent's human-escalation Expert Note.",
+      "realitySummary": "Antonelli stayed out until Lap 51 for hards and finished P3 (~2 s behind Verstappen, behind winning teammate Russell). Click 'Inspect Multi-Agent Audit' below to see the exact claim our Checker caught and fixed in Pass 1, plus the human Annotation.",
       "media": "media/harness.png",
-      "mediaCaption": "PACE-F1's locked-grade + independent-checker + human-escalation loop in action on Austria L44.",
+      "mediaCaption": "PACE-F1's fixed-grade + Checker + human Annotation loop on Austria 2026 L44 (sourced directly from 2026_8_ANT_44.json).",
       "linkedCardId": "2026_8_ANT_44"
     }
   ],
@@ -877,6 +859,7 @@ window.PACE_DEMO_DATA = {
       ],
       "draft_headline": "Mercedes kept Antonelli out on lap 44 on 19-lap-old hards. That was a fair alternative: the simulator would rather have brought his lap-51 stop forward to lap 44, but only by about 0.3 points, and there is no evidence of a real loss.",
       "final_decision": "approve",
+      "final_issues": [],
       "card": {
         "headline": "Antonelli stays out on old hards at lap 44: the simulator would have stopped now, but staying out was a defensible choice",
         "situation": "Austrian Grand Prix, lap 44 of the race, 28 laps to go including this one. Antonelli was third on the timing board. His teammate Russell, running second, was in the pit lane fitting new hards on this lap and would rejoin about 14.4 s behind him. Antonelli's hard tyres were 19 laps old, and he had made one stop. Verstappen led by 5.6 s on hards that were 25 laps old. Norris was 15.5 s behind on hards that were 22 laps old. Leclerc (hards, 6 laps old) and Piastri (hards, 1 lap old) were further back. Antonelli had one new hard set left and no new softs or mediums. A green-flag stop cost about 21.2 s and would have dropped him two places, rejoining about 5.6 s ahead of the next car. The flag was green. The team kept him out. The simulator has his next real stop at lap 51, for hards.",
@@ -938,6 +921,12 @@ window.PACE_DEMO_DATA = {
       ],
       "draft_headline": "Staying out on 35-lap-old mediums at the start of lap 36 was a fair choice. The simulator would have boxed for softs two laps earlier, but the gain is only about half a point, and the evidence that staying out cost anything is nil (e = 1.0).",
       "final_decision": "revise",
+      "final_issues": [
+        {
+          "claim": "In the least damning model version (wear-25, tyre wear 25% higher)",
+          "problem": "No tool result says what wear-25 means. simulate.method only says wear is fitted on this race's laps, and the version is listed only as the name \"wear-25\". The \"25% higher\" description is invented."
+        }
+      ],
       "card": {
         "headline": "Staying out on lap 36 was a fair choice. The simulator slightly prefers bringing the planned soft-tyre stop forward two laps, but the evidence is weak.",
         "situation": "At the start of lap 36 Piastri led by 11.2 s from teammate Norris, who was on softs 8 laps old. Piastri had made no stops. His mediums were 35 laps old and about 2.06 s a lap slower than a new set, with 36 laps to go. He had one new hard set left, plus used sets: softs aged 2 laps and mediums aged 9 laps. A stop under green cost about 21.6 s, so boxing would drop him 2 places and he would rejoin about 5.0 s ahead of the next car. Russell and Verstappen had stopped on lap 34 and Albon on lap 35. No other car was close to him, and the flag was green.",
@@ -1005,6 +994,7 @@ window.PACE_DEMO_DATA = {
       "caught_issues": [],
       "draft_headline": null,
       "final_decision": "approve",
+      "final_issues": [],
       "card": {
         "headline": "Norris boxing for hards on lap 45 in Qatar, to serve a 10-second stop/go penalty, was graded fine. The simulator slightly prefers waiting until lap 49, but the gap is tiny, there is no evidence of a loss, and the rules likely did not allow waiting that long.",
         "situation": "At the start of lap 45 Norris was P2 with 13 laps left, 0.6 s behind Verstappen and 2.1 s ahead of Leclerc. The whole lead group (VER, NOR, LEC, PIA, RUS) was on hard tyres 9 to 10 laps old. He had one new hard set and one used hard (10 laps old) left. A safety car had just ended. Race control had then given Norris a 10-second stop/go penalty for failing to slow under yellow flags. A green-flag stop costs about 28.2 s, enough on its own to drop him 13 places.",
@@ -1084,6 +1074,7 @@ window.PACE_DEMO_DATA = {
       ],
       "draft_headline": "Boxing Russell for mediums under the lap-29 VSC was graded best: the stop was cheaper than under green, and independent scoring runs rated it no worse than waiting.",
       "final_decision": "approve",
+      "final_issues": [],
       "card": {
         "headline": "Boxing Russell for mediums at the end of lap 29, with a VSC shown in the pit-wall state, gets the grade \"best\": the simulator's scoring runs rate the stop no worse than any option for staying out.",
         "situation": "At the start of lap 29 Russell was P3, 13.4 s behind Norris and 7.1 s ahead of Leclerc. He was on hards that were 28 laps old and had not stopped yet, with 29 laps to go. A weekend reconstruction gives him one new medium and one new hard (no softs). The pit-wall state marks a VSC (Virtual Safety Car, a slow-down period that makes a stop cheaper) as out and just declared (flag kind VSC, known for 0.0 s, could still commit to the pits). The race-control log in the timeline has no matching message: its only VSC lines are on laps 2 and 3, and its last entry is on lap 21. Hamilton, Alonso and Lawson had boxed for mediums on lap 28.",
@@ -1147,6 +1138,12 @@ window.PACE_DEMO_DATA = {
       ],
       "draft_headline": "Alonso's stop for softs under the lap-23 safety car in China was fine: the simulator leans slightly towards mediums or a few more laps on the hards, but the gap is small, about 0.2 points, and there is no evidence it was a worse call.",
       "final_decision": "revise",
+      "final_issues": [
+        {
+          "claim": "Race control's last message in the window was a virtual safety car",
+          "problem": "The last race control message was R4, DOUBLE YELLOW IN TRACK SECTOR 13. The VSC DEPLOYED message (R3) came before it. The card gets the order wrong."
+        }
+      ],
       "card": {
         "headline": "Boxing Alonso for softs under the lap-23 neutralisation was a fine call: the simulator's best options differ by only 0.20 points in its least damning version, and the evidence against the team's choice is nil.",
         "situation": "At the start of lap 23 of 57, Alonso was P4, 17.9 s behind Pérez and 0.6 s ahead of Leclerc, who was on hards only 1 lap old. Alonso's hards were 11 laps old with one stop made, and he had one new soft and one new medium left (no new hards). There were 34 laps to go, counting this one. The fact sheet says a safety car was out. Race control's last message in the window was a virtual safety car (VSC: everyone must slow to a set speed), so a cheap stop was on offer. Norris had just pitted for hards.",
@@ -1174,6 +1171,223 @@ window.PACE_DEMO_DATA = {
           "outcome(2024, 5, ALO) - hindsight only"
         ]
       }
+    }
+  ],
+  "eval_cases": [
+    {
+      "case_id": "B1-01",
+      "place": "chinese",
+      "lap": 21
+    },
+    {
+      "case_id": "B1-02",
+      "place": "belgian",
+      "lap": 12
+    },
+    {
+      "case_id": "B1-03",
+      "place": "bahrain",
+      "lap": 10
+    },
+    {
+      "case_id": "B1-04",
+      "place": "hungarian",
+      "lap": 14
+    },
+    {
+      "case_id": "B1-06",
+      "place": "chinese",
+      "lap": 21
+    },
+    {
+      "case_id": "B1-08",
+      "place": "chinese",
+      "lap": 23
+    },
+    {
+      "case_id": "B1-11",
+      "place": "saudi arabian",
+      "lap": 7
+    },
+    {
+      "case_id": "B1-19",
+      "place": "saudi arabian",
+      "lap": 7
+    },
+    {
+      "case_id": "B1-24",
+      "place": "qatar",
+      "lap": 45
+    },
+    {
+      "case_id": "B1-25",
+      "place": "spanish",
+      "lap": 14
+    },
+    {
+      "case_id": "B1-26",
+      "place": "austrian",
+      "lap": 64
+    },
+    {
+      "case_id": "B1-27",
+      "place": "saudi arabian",
+      "lap": 7
+    },
+    {
+      "case_id": "B1-28",
+      "place": "chinese",
+      "lap": 23
+    },
+    {
+      "case_id": "B1b-01",
+      "place": "emilia romagna",
+      "lap": 17
+    },
+    {
+      "case_id": "B1b-10",
+      "place": "singapore",
+      "lap": 29
+    },
+    {
+      "case_id": "B1b-11",
+      "place": "italian",
+      "lap": 14
+    },
+    {
+      "case_id": "B1b-12",
+      "place": "emilia romagna",
+      "lap": 18
+    },
+    {
+      "case_id": "B1b-13",
+      "place": "austrian",
+      "lap": 45
+    },
+    {
+      "case_id": "B1c-01",
+      "place": "united states",
+      "lap": 24
+    },
+    {
+      "case_id": "B1c-02",
+      "place": "mexico city",
+      "lap": 39
+    },
+    {
+      "case_id": "B1c-03",
+      "place": "bahrain",
+      "lap": 10
+    },
+    {
+      "case_id": "B1c-04",
+      "place": "belgian",
+      "lap": 13
+    },
+    {
+      "case_id": "B1c-05",
+      "place": "dutch",
+      "lap": 29
+    },
+    {
+      "case_id": "B1c-06",
+      "place": "miami",
+      "lap": 23
+    },
+    {
+      "case_id": "B1c-07",
+      "place": "abu dhabi",
+      "lap": 31
+    },
+    {
+      "case_id": "B1c-08",
+      "place": "bahrain",
+      "lap": 10
+    },
+    {
+      "case_id": "B1c-09",
+      "place": "hungarian",
+      "lap": 62
+    },
+    {
+      "case_id": "B2-01",
+      "place": "miami",
+      "lap": 23
+    },
+    {
+      "case_id": "B2-06",
+      "place": "azerbaijan",
+      "lap": 36
+    },
+    {
+      "case_id": "B2-08",
+      "place": "singapore",
+      "lap": 30
+    },
+    {
+      "case_id": "B2-13",
+      "place": "belgian",
+      "lap": 25
+    },
+    {
+      "case_id": "B2-20",
+      "place": "miami",
+      "lap": 23
+    },
+    {
+      "case_id": "B1-01",
+      "place": "miami",
+      "lap": 29
+    },
+    {
+      "case_id": "B1-02",
+      "place": "miami",
+      "lap": 31
+    },
+    {
+      "case_id": "B1-03",
+      "place": "bahrain",
+      "lap": 30
+    },
+    {
+      "case_id": "B1-04",
+      "place": "canadian",
+      "lap": 47
+    },
+    {
+      "case_id": "B1-05",
+      "place": "bahrain",
+      "lap": 30
+    },
+    {
+      "case_id": "B1-06",
+      "place": "austrian",
+      "lap": 24
+    },
+    {
+      "case_id": "B1-07",
+      "place": "spanish",
+      "lap": 21
+    },
+    {
+      "case_id": "B1-08",
+      "place": "azerbaijan",
+      "lap": 27
+    },
+    {
+      "case_id": "B1-09",
+      "place": "são paulo",
+      "lap": 36
+    },
+    {
+      "case_id": "B1-10",
+      "place": "las vegas",
+      "lap": 27
+    },
+    {
+      "case_id": "B1-11",
+      "place": "miami",
+      "lap": 28
     }
   ],
   "e4_gate": {

@@ -414,6 +414,7 @@ def test_uct_prefers_an_unvisited_child_instead_of_dividing_by_zero():
 
 
 def test_usable_focals_excludes_cars_whose_actual_plan_is_illegal():
+    pytest.importorskip("gymnasium")
     from pace_f1.rl.sampler import usable_focals
 
     race = _race()

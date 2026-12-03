@@ -5,14 +5,16 @@ Uses the live rerun (artifacts/bench/live) when it covers the race, else the fir
 """
 import base64
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
 
 HERE = Path(__file__).parent          # site/pitwall/: template, tower data; writes pitwall.html here
-REPO = Path(r"C:\Users\lucas\projects\pace\pace_20261011\pace")
-RUNS = Path(r"C:\Users\lucas\projects\F1-StratLab\pace_compare\runs")
-SL_LAPS = Path(r"C:\Users\lucas\projects\F1-StratLab\data\raw\2025\Lusail\laps.parquet")
+REPO = Path(__file__).resolve().parents[2]
+_SL_ROOT = Path(os.environ.get("STRATLAB_DIR", "../F1-StratLab"))
+RUNS = _SL_ROOT / "pace_compare" / "runs"
+SL_LAPS = _SL_ROOT / "data" / "raw" / "2025" / "Lusail" / "laps.parquet"
 
 
 def jl(f):

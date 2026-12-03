@@ -17,7 +17,7 @@ Try the full offline interactive booth demo directly in your browser ([`site/dem
 | Madrid 2026, Lap 14 — Instant Incident Call (Norris) | Austria 2026, Lap 12 — Over-Early Green Stop (Hamilton) |
 |---|---|
 | ![Madrid 2026 lap 14 call](assets/madrid_call.gif) | ![Austria 2026 lap 12 call](assets/austria_call.gif) |
-| Stroll slows on track 42 s before VSC; PACE detects it in 1.5 s and calls **BOX** 5.8 s before Norris's last chance to pit (updates in <30 ms, 0 LLM calls). | PACE keeps Hamilton out from P2 (optimal stops L18 / L44, +6.2 pts across all 11 model versions) while reality boxes early on L12. |
+| Reconstructed case study: Stroll slows on track 42 s before VSC; PACE detects it in 1.5 s and calls **BOX** 5.8 s before Norris's pit-entry commit point (<30 ms online lookup over a pre-computed per-lap table, 0 LLM calls). | PACE keeps Hamilton out from P2 (optimal stops L18 / L44, +6.2 pts across all 11 model versions) while reality boxes early on L12. |
 
 ---
 
@@ -30,10 +30,10 @@ Try the full offline interactive booth demo directly in your browser ([`site/dem
 
 ```bash
 # Recommended (uv)
-uv sync --extra bayes-cpu --extra agent --extra dev
+uv sync --extra bayes-cpu --extra agent --extra rl --extra dev
 
 # Or with pip
-pip install -e ".[bayes-cpu,agent,dev]"
+pip install -e ".[bayes-cpu,agent,rl,dev]"
 ```
 
 *(On Linux with CUDA, replace `bayes-cpu` with `bayes` for GPU-accelerated JAX/NumPyro pace fits.)*
@@ -51,9 +51,9 @@ pip install -e ".[bayes-cpu,agent,dev]"
 
 ### Framework Components Powering These Scenarios
 
-- **20-Car Decision-Time Simulator & Statistical Grading Engine (`src/pace_f1/sim/`, `src/pace_f1/review/`):** At each candidate pit lap $k$, refits driver pace and monotone compound wear on laps $<k$ only (with prior-season hyperparameters), models stochastic rival undercut-cover and safety-car pit behaviour, per-circuit passing odds (learned from 31,286 close-following pairs), tyre allocations, and stint limits. Grades use common random numbers (CRN), select-then-score estimation across a model-version ambiguity set, betting e-values, and season-wide e-value Benjamini–Hochberg (e-BH) false discovery rate control ($q=0.1$), locked with SHA-256 fingerprints before any agent runs.
-- **Model Context Protocol (MCP) Temporal Wall & Six-Agent Team (`src/pace_f1/agent/`, `plugin/pace-f1/`):** Agents access race state exclusively through five race-pinned MCP tools (`get_decision`, `simulate`, `tyre_inventory`, `circuit_card`, `race_timeline`) that programmatically refuse queries for laps $\ge k$. Two parallel pre-lock scouts (Rival & Tyre Scouts, Claude Sonnet) summarize decision-time state; the Master agent (Claude Opus) reads primary simulator outputs directly and drafts the card using seven core playbooks; two post-lock researchers (Race & Hidden-Information, Claude Sonnet) add quarantined hindsight context on contested calls; and an **Independent Checker** (separate model, Claude Sonnet) verifies every claim against the same MCP tool results with one revision round. Agents can never change a locked grade—their only disagreement channel is a structured `expert_note` escalating the case to a human.
-- **Two-Stage Skill-Pack Gate (`pace_f1.agent.packs`, `packs/`):** External playbooks in Claude Code's plugin format must pass a static rule validator (blocking grade overrides, evaluation-case leakage, and core name clashes) and a paired empirical regression gate against the core agent before shipping.
+- **Full-Grid Decision-Time Simulator & Statistical Grading Engine (`src/pace_f1/sim/`, `src/pace_f1/review/`):** At each candidate pit lap $k$, refits driver pace and monotone compound wear on laps $<k$ only (with prior-season hyperparameters), models stochastic rival undercut-cover and safety-car pit behaviour, per-circuit passing odds (learned from 31,286 close-following pairs), tyre allocations, and stint limits across the full grid (20 cars in 2024–2025; 22 cars from 2026). Grades use common random numbers (CRN), select-then-score estimation across a model-version ambiguity set, betting e-values, and season-wide e-value Benjamini–Hochberg (e-BH) false discovery rate control ($q=0.1$), fixed with SHA-256 fingerprints before any agent runs.
+- **Model Context Protocol (MCP) Wall & Multi-Agent Analysis (`src/pace_f1/agent/`, `plugin/pace-f1/`):** Agents access race state exclusively through five race-pinned MCP tools (`get_decision`, `simulate`, `tyre_inventory`, `circuit_card`, `race_timeline`) scoped to the current lap (`--max-lap <k>`), programmatically refusing queries for future laps (`> k`). Two parallel pre-lock agents (Rival Gaps & Tyre State, Claude Sonnet) summarize current-lap state; the Master Agent (Claude Opus) reads primary simulator outputs directly and drafts the report using seven core skills (four workflow skills + three domain-defined F1 skills); two post-lock agents (Race Result & Hidden Info, Claude Sonnet) add quarantined hindsight context on contested calls; and a **Checker** (separate model tier, Claude Sonnet) audits every claim against the same MCP tool results with one revision round. Agents can never alter a fixed grade—their only escalation channel is a structured annotation (`expert_note`) sent to a human reviewer.
+- **Human-in-the-Loop Governance & Skill Gate (`pace_f1.agent.packs`, `packs/`):** External skill packs in Claude Code's plugin format must pass a static validator (blocking grade overrides, eval-case leakage, core name clashes, and external `.mcp.json` servers) and a paired empirical regression test before shipping.
 - **Decision Explorer & Interactive Booth UI (`site/`):** Zero-setup static web interfaces for inspecting every graded race (`site/index.html`) and playing the live *Box or Stay Out?* pit-wall challenge (`site/demo/index.html`).
 
 ---
@@ -61,7 +61,7 @@ pip install -e ".[bayes-cpu,agent,dev]"
 ## Quick Start
 
 ### 1. Try the Interactive Demo & Decision Explorer (No Install / No API Key)
-- **Interactive Pit-Wall Demo (*Box or Stay Out?*):** Open [`site/demo/index.html`](site/demo/index.html) directly in your browser (works offline over `file://`) to play the 10-second challenge, probe the MCP wall (`403 REFUSED` for laps $\ge k$), inspect real checker catches, and test the skill-pack validator.
+- **Interactive Pit-Wall Demo (*Box or Stay Out?*):** Open [`site/demo/index.html`](site/demo/index.html) directly in your browser (works offline over `file://`) to play the 10-second challenge, probe the MCP Wall (`403 REFUSED` for future laps $> k$), inspect real Checker catches, and test the Skill Gate validator.
 - **Decision Explorer (6,533 graded calls):** Open [`site/index.html`](site/index.html) (or serve locally with `python -m http.server -d site 8000`).
 
 ### 2. Verify Locked Verdicts Offline (No API Key)
@@ -70,7 +70,8 @@ python -m pace_f1.agent.verdict --year 2024 --verify
 python -m pace_f1.agent.verdict --year 2025 --verify
 ```
 
-### 3. Rebuild Local Timing Data (Optional — Required to Re-Run Simulations)
+### 3. Rebuild Local Timing Data (Optional — Required to Re-Run Simulations or MCP Server)
+Because raw Formula 1 timing feeds are not redistributed, running the live simulator or `pace_f1.agent.mcp_server` locally requires first downloading public timing data and building local silver tables and pace models:
 ```bash
 pace-f1 data download --config configs/data/default.yaml --resume
 pace-f1 data normalize
@@ -78,12 +79,12 @@ pace-f1 data clean
 pace-f1 data validate
 ```
 
-### 4. Run the Multi-Agent Reviewer (Requires Anthropic API Key)
+### 4. Run the Multi-Agent Reviewer (Requires Local Silver Data + Anthropic API Key)
 ```bash
 cp .env.example .env
-# Add ANTHROPIC_API_KEY=sk-ant-... to .env (never commit .env)
+# Add ANTHROPIC_API_KEY=<your-anthropic-api-key> to .env (never commit .env)
 
-# Review one call with Master + Scouts/Researchers + Independent Checker
+# Review one call with Master + Specialists + Checker (enforces --max-lap automatically)
 python scripts/run_master.py --year 2024 --round 18 --driver LEC --lap 30
 
 # Or launch Claude Code interactively with the core plugin (+ optional skill pack)
@@ -107,27 +108,28 @@ pytest -q tests/agents tests/unit \
   --ignore=tests/unit/test_sim_calibration.py \
   --ignore=tests/unit/test_wrappers.py
 ```
-*(The full suite—including `tests/review`, `tests/data_contracts`, and `tests/simulator_parity` on real races—passes once local silver tables and pace models are rebuilt.)*
+*(108 offline tests pass out of the box. The full suite—including `tests/review`, `tests/data_contracts`, and `tests/simulator_parity` on real races—passes once local silver tables and pace models are rebuilt.)*
 
 ---
 
 ## Key Results
 
-### Data Split Protocol (Strictly Leak-Free)
-- **Model Training & Priors (2018–2023):** Hierarchical pace/wear priors, per-circuit passing model (31,286 close-following pairs), rival undercut/flag behaviour, and SC/VSC rates and durations.
-- **Development Season (2024):** Grading thresholds, simulator realism checks, core playbooks, and 32 blind expert-labelled calls (half-distance replay calibration: Spearman **0.91**, MAE **1.32** places).
-- **Frozen Test Season (2025):** Evaluated once with everything frozen, including 11 held-out blind expert calls and 15 live-advice race–car cases (calibration: Spearman **0.81–0.82**, MAE **1.92** places).
-- **Out-of-Scope Exploratory Cases (2026):** New technical regulations; used outside the formal benchmark for the Madrid L14 / Austria L12 live and instant demonstrations (calibration on R1–17: Spearman **0.86**, MAE **1.70** places).
+### Evaluation Protocol & Transparency Notes
+- **Model Priors (2018–2023):** Hierarchical pace/wear priors, per-circuit passing model (31,286 close-following pairs), rival undercut/flag behaviour, and SC/VSC durations.
+- **2024–2025 Benchmark (6,533 candidate points):** Evaluated across 2024 (3,183 points, half-distance calibration Spearman **0.91**, MAE **1.32** places) and 2025 (3,350 points, calibration Spearman **0.81–0.82**, MAE **1.92** places), plus 43 **author-annotated** blind human-reviewer labels (`data/eval/`). All iterative rule refinements—including 2025 inventory/e-BH confirmation settings (`D-108`, `D-109`) and live-mode updates (`D-114`, `D-115`)—are documented transparently in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+- **2026 Reconstructed Case Studies:** New technical regulations (22-car grid); used outside the formal benchmark for the Madrid L14 (`D-119`, `D-120`) and Austria L12 / L44 interactive demonstrations (calibration on R1–17: Spearman **0.86**, MAE **1.70** places).
+- **Selective Grading (53.6% Abstention on Public Feeds):** PACE deliberately abstains on **3,504 / 6,533 (53.6%)** candidate points rather than extrapolating unsupported counterfactuals—primarily early-race laps where no alternative satisfies conservative public-data stint caps (`36.5%`), unknown pre-race used-tyre wear (`10.3%`), the unmodelled 2025 Monaco two-stop rule (`2.9%`), and missing/conflicting public feeds (`4.0%`). Over **92%** of these abstentions stem from observability limits that real F1 pit walls already possess (Friday long-run stint limits, exact used-set mileage, race-specific rules) and can supply via `configs/team_info.yaml`.
 
 > [!IMPORTANT]
-> **Main Conclusion:** Separating decision authority (calibrated ex-ante simulator) from explanation (bounded multi-agent team + independent cross-model checker) eliminates outcome-bias false alarms (**0/24** vs. **8/24** for outcome review, $p=0.008$), cuts unsupported LLM claims **6×** (**1.2 → 0.2/card**), catches skill-pack regressions before deployment (**11/12 → 8/12** blocked), and roughly halves points lost per call in live replay (**0.18** vs. **0.30** for F1 StratLab and **0.35** for real teams, simulator-scored).
+> **Main Conclusion:** Separating decision authority (calibrated ex-ante simulator) from explanation (bounded multi-agent analysis + Checker audit) eliminates outcome-bias false alarms on valid calls (**0/24** vs. **8/24** for outcome review, $p=0.008$), cuts factual errors **6×** (**1.2 → 0.2/report** on 2024 dev calls), catches skill-pack regressions before deployment (**11/12 → 8/12** blocked), and achieves lower point-estimate loss in live replay (**0.18** vs. **0.30** for F1 StratLab and **0.35** for real teams, simulator-scored).
 
 ### Summary Across Experiments (E1–E5)
 
-- **E1 — Judging Decisions vs. Outcomes (6,533 calls across 2024–2025):** PACE flags **0** mistakes in 2024 and **2** in 2025 (both McLaren cars at the Qatar 2025 safety car) with **0/24 false alarms** on expert-defensible calls. Outcome-based review flags **32.5%** of all calls, including **8/24** defensible calls (exact McNemar $p=0.008$).
-- **E2 — Independent Checker & Hindsight Leakage:** Without the simulator, an LLM judge recalls real race outcomes on **61%** of 28 labelled 2024 calls, agrees with simulator grades on only **46%**, and makes **5.0** unsupported claims/card. Adding the Independent Checker + 1 revision round cuts unsupported claims from **1.2 → 0.2/card** on 2024 development calls (10/12 clean), rising to **0.8/card** on frozen 2025 held-out calls (coverage 0.73 → 0.56).
-- **E4 — Regression-Gated Skill Packs:** Adding a sensible, rule-compliant **pit-exit traffic** playbook (`packs/pace-example-pack`) forced extra multi-car factual synthesis and introduced subtle comparison slips—dropping checker approval from **11/12 → 8/12** and coverage from **0.73 → 0.68**. The empirical gate automatically **blocked** it.
-- **E5 — Live Advice vs. F1 StratLab & Real Teams (15 race–car cases of 2025, 901 laps, 64 scored free calls, simulator-scored):**
+- **E1 — Judging Decisions vs. Outcomes (6,533 candidate points, 3,029 judged across 2024–2025):** PACE flags **0** mistakes in 2024 and **2** in 2025 (both McLaren cars at the Qatar 2025 safety car) with **0/24 false alarms** on author-annotated valid calls. Outcome-based review flags **32.5%** of calls, including **8/24** valid calls (exact McNemar $p=0.008$).
+- **E2 — Checker Audit & Hindsight Leakage:** Without the simulator, an LLM judge recalls real race outcomes on **61%** of 28 labelled 2024 calls, agrees with simulator grades on only **46%**, and averages **5.0** factual errors/review. Adding a separate-tier Checker (`Claude Sonnet` auditing `Claude Opus`) + 1 revision round cuts factual errors from **1.2 → 0.2/report** on 2024 dev calls (10/12 clean), rising to **0.8/report** on 2025 held-out calls (coverage 0.73 → 0.56).
+- **E4 — Regression-Gated Skill Packs:** Adding a sensible, rule-compliant **pit-exit traffic** skill pack (`packs/pace-example-pack`) forced extra multi-car comparisons and caused subtle factual slips—dropping Checker approval from **11/12 → 8/12** and coverage from **0.73 → 0.68** ($n=12$). The Skill Gate automatically **blocked** it.
+- **E5 — Live Advice vs. F1 StratLab & Real Teams (15 race–car cases of 2025, 901 laps, 64 scored free calls, scored by PACE's snapshot simulator):** PACE live achieves the lowest point-estimate loss (**0.18** vs. **0.30** / **0.35** pts/call) and calls SC stops on the exact flag lap; given the small 15-case sample, paired 95% CIs vs. StratLab (LLM) (`[-0.03, +0.30]`) and real teams (`[-0.003, +0.37]`) cross zero, making E5 a directional demonstration.
+- **Instant Telemetry Flag Alert (Madrid 2026 L14):** Pre-computes a per-lap continuation table offline (~171 s/car/lap) so online telemetry-hazard updates run in **<30 ms per tick** (0 LLM calls).
 
 | Caller | Points lost / call | 95% CI | Best option | Misses > 1 pt | Time / lap | API cost |
 |---|---:|---|---:|---:|---|---|
