@@ -39,8 +39,16 @@ from functools import lru_cache
 import pandas as pd
 
 from pace_f1.review.neutral import PrecursorSpec
-from pace_f1.review.oracle import (DELTA_POINTS, DELTA_POSITIONS, POINTS, RaceContext,
-                                   decision_world, evaluate_arm, value_curve, world_set)
+from pace_f1.review.oracle import (
+    DELTA_POINTS,
+    DELTA_POSITIONS,
+    POINTS,
+    RaceContext,
+    decision_world,
+    evaluate_arm,
+    value_curve,
+    world_set,
+)
 from pace_f1.review.points import DecisionPoint
 from pace_f1.settings import SILVER_DIR
 
@@ -373,8 +381,12 @@ def build_card(ctx: RaceContext, p: DecisionPoint, arms: pd.DataFrame, flagged: 
 
     # hindsight: real rival plans, season-fit pace
     dw = decision_world(ctx, p.lap, p.flag)
-    from pace_f1.review.snapshot_pace import (ENGINE_REJOIN_CORRECTION_S, PIT_PRIOR_BIAS_S,
-                                              observed_pit_losses, pit_loss_posterior)
+    from pace_f1.review.snapshot_pace import (
+        ENGINE_REJOIN_CORRECTION_S,
+        PIT_PRIOR_BIAS_S,
+        observed_pit_losses,
+        pit_loss_posterior,
+    )
     pit_all, _ = pit_loss_posterior(ctx.race.pit_loss_mean_s - PIT_PRIOR_BIAS_S,
                                     observed_pit_losses(ctx.year, ctx.rnd, ctx.race.total_laps))
     dw_h = dataclasses.replace(dw, models={"hindsight": dataclasses.replace(

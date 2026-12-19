@@ -7,7 +7,6 @@ Tests that need the trained behaviour policy are marked slow.
 import dataclasses
 
 import numpy as np
-import pandas as pd
 import pytest
 
 from pace_f1.settings import ARTIFACT_DIR, SILVER_DIR
@@ -98,7 +97,7 @@ def test_jeddah_review_uses_available_tyres_and_a_second_compound():
 
 def test_pit_lane_residual_restores_the_real_gap(race_real):
     """Resumed with the real plans, HAM's gap one lap later is the real one."""
-    from pace_f1.review.realstate import _race_laps, race_start_s, real_state
+    from pace_f1.review.realstate import _race_laps, real_state
     from pace_f1.sim.rng import make_scenarios
     from pace_f1.sim.vector_engine import simulate_races
 
@@ -202,8 +201,7 @@ def test_sealed_race_is_refused():
 def test_batched_branches_equal_one_by_one(continuation):
     """Running branches as one batch must not change any branch's worlds."""
     from pace_f1.review.branches import own_variants
-    from pace_f1.review.oracle import (_focal_inventory, decision_world, race_context, run_branches,
-                                       world_set)
+    from pace_f1.review.oracle import _focal_inventory, decision_world, race_context, run_branches, world_set
     from pace_f1.review.policy import load_policy
 
     ctx = race_context(Y, R, load_policy(Y))

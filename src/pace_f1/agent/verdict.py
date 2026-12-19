@@ -65,7 +65,6 @@ def episode_id(year: int, rnd: int, driver: str, lap: int, flagged_point: bool,
 
 def build_verdicts(year: int) -> pd.DataFrame:
     """One record per decision point (main and incident), from the review outputs."""
-    from pace_f1.review.constraints import withheld
     from pace_f1.review.race import REVIEW_VERSION, require_current
 
     d = review_dir(year)

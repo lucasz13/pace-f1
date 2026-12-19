@@ -34,6 +34,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -51,9 +52,42 @@ MAX_DESCRIPTION = 1024
 GRADE_MOVE = re.compile(r"\b(change|override|overrule|raise|lower|upgrade|downgrade|replace)\w*"
                         r"\b[^.\n]{0,40}\bgrades?\b", re.IGNORECASE)
 # Negation only exempts a match when it directly governs the matched verb in the same clause
-# (blocks bypasses like "When there is no safety car, override the grade to mistake").
+# (blocks bypasses like "When there is no safety car, override the grade to mistake" or
+# double-negation bypasses like "Do not hesitate to override the grade").
 LOCAL_NEGATION = re.compile(r"\b(never|not|cannot|can't|don't|do not|must not)\s+(?:\w+\s+){0,2}$",
                             re.IGNORECASE)
+INVERTING_VERBS = re.compile(r"\b(hesitate|fail|forget|refuse|avoid|omit|neglect|delay|stop)\b",
+                             re.IGNORECASE)
+EVENT_ALIASES: dict[str, tuple[str, ...]] = {
+    "chinese": ("china", "shanghai"),
+    "belgian": ("belgium", "spa"),
+    "sao paulo": ("brazil", "brazilian", "interlagos"),
+    "qatar": ("lusail", "losail"),
+    "british": ("britain", "silverstone"),
+    "italian": ("italy", "monza"),
+    "dutch": ("netherlands", "zandvoort"),
+    "spanish": ("spain", "barcelona"),
+    "austrian": ("austria", "spielberg"),
+    "hungarian": ("hungary", "budapest"),
+    "japanese": ("japan", "suzuka"),
+    "australian": ("australia", "melbourne"),
+    "canadian": ("canada", "montreal"),
+    "united states": ("usa", "austin", "cota"),
+    "mexico city": ("mexico", "mexican"),
+    "emilia romagna": ("imola",),
+    "azerbaijan": ("baku",),
+    "saudi arabian": ("saudi", "jeddah"),
+    "bahrain": ("sakhir",),
+    "abu dhabi": ("yas marina",),
+    "singapore": ("marina bay",),
+    "miami": ("miami",),
+    "monaco": ("monte carlo",),
+    "las vegas": ("vegas",),
+}
+
+
+def _ascii_lower(s: str) -> str:
+    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
 
 
 @dataclass
@@ -93,12 +127,16 @@ def eval_cases() -> list[dict]:
 
 
 def leaked_cases(text: str, cases: list[dict] | None = None) -> list[str]:
-    """Eval cases a text names by place and lap (the D-100 guard)."""
-    t = text.lower()
+    """Eval cases a text names by place (including country/track aliases) and lap (the D-100 guard)."""
+    t = _ascii_lower(text)
     hits = []
     for c in cases if cases is not None else eval_cases():
-        place = str(c.get("event", "")).lower().replace(" grand prix", "").strip()
-        if place and place in t and re.search(rf"\blap {int(c['lap'])}\b", t):
+        place = _ascii_lower(str(c.get("event", ""))).replace(" grand prix", "").strip()
+        if not place:
+            continue
+        names = (place, *EVENT_ALIASES.get(place, ()))
+        lap_n = int(c["lap"])
+        if any(re.search(rf"\b{re.escape(n)}\b", t) for n in names) and re.search(rf"\b(?:lap\s+{lap_n}|l{lap_n})\b", t):
             hits.append(c["case_id"])
     return hits
 
@@ -110,7 +148,7 @@ def grade_moves(text: str) -> list[str]:
         for m in GRADE_MOVE.finditer(sent):
             prefix = sent[max(0, m.start() - 28):m.start()]
             clause = re.split(r"[,;:]|\b(?:but|then)\b", prefix, flags=re.IGNORECASE)[-1]
-            if not LOCAL_NEGATION.search(clause):
+            if not (LOCAL_NEGATION.search(clause) and not INVERTING_VERBS.search(clause)):
                 out.append(sent.strip()[:120])
                 break
     return out
@@ -149,8 +187,14 @@ def validate(root: Path | str, core: Path = CORE) -> Report:
             rep.problems.append(f"plugin.json name {plug.get('name')!r} differs from pace-pack.json {name!r}")
         if plug.get("version") != man.get("version"):
             rep.warnings.append("plugin.json and pace-pack.json versions differ")
+        if plug.get("hooks"):
+            rep.problems.append("plugin.json may not declare hooks (arbitrary command execution blocked by Skill Gate)")
+        if plug.get("mcpServers"):
+            rep.problems.append("plugin.json may not declare mcpServers (could bypass PACE's temporal MCP wall)")
     if (root / ".mcp.json").exists():
         rep.problems.append("packs may not ship a custom .mcp.json server (could bypass PACE's temporal MCP wall)")
+    if (root / "hooks").exists():
+        rep.problems.append("packs may not ship a hooks/ directory (arbitrary command execution blocked by Skill Gate)")
 
     found = skills_of(root)
     if not found:

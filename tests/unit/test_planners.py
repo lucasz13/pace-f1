@@ -1,7 +1,7 @@
 """Tests for the baseline planners (README §11, Gate D)."""
 
-from itertools import pairwise
 from dataclasses import replace
+from itertools import pairwise
 
 import numpy as np
 import pytest

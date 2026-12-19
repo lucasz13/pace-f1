@@ -30,10 +30,16 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
-import pandas as pd
 
-from pace_f1.review.neutral import (FlagSpec, PrecursorSpec, _geometry, flag_decision,
-                                    precursor_onsets, precursor_pool, race_events)
+from pace_f1.review.neutral import (
+    FlagSpec,
+    PrecursorSpec,
+    _geometry,
+    flag_decision,
+    precursor_onsets,
+    precursor_pool,
+    race_events,
+)
 from pace_f1.review.realstate import _race_laps, race_start_s
 from pace_f1.sim.state import Strategy
 

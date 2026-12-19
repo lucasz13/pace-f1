@@ -1,342 +1,364 @@
 {
- "year": 2025,
- "review_version": "sets_d109",
- "races": [
-  {
-   "round": 2,
-   "event": "Chinese Grand Prix",
-   "points": 126,
-   "grades": {
-    "best": 34,
-    "fine": 9,
-    "alternative": 7,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 76
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 3,
-   "event": "Japanese Grand Prix",
-   "points": 95,
-   "grades": {
-    "best": 18,
-    "fine": 14,
-    "alternative": 1,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 62
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 4,
-   "event": "Bahrain Grand Prix",
-   "points": 212,
-   "grades": {
-    "best": 64,
-    "fine": 26,
-    "alternative": 13,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 109
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 5,
-   "event": "Saudi Arabian Grand Prix",
-   "points": 65,
-   "grades": {
-    "best": 29,
-    "fine": 7,
-    "alternative": 0,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 29
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 6,
-   "event": "Miami Grand Prix",
-   "points": 140,
-   "grades": {
-    "best": 56,
-    "fine": 5,
-    "alternative": 1,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 78
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 7,
-   "event": "Emilia Romagna Grand Prix",
-   "points": 185,
-   "grades": {
-    "best": 71,
-    "fine": 25,
-    "alternative": 2,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 87
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 8,
-   "event": "Monaco Grand Prix",
-   "points": 187,
-   "grades": {
-    "best": 0,
-    "fine": 0,
-    "alternative": 0,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 187
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 9,
-   "event": "Spanish Grand Prix",
-   "points": 236,
-   "grades": {
-    "best": 80,
-    "fine": 41,
-    "alternative": 10,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 105
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 10,
-   "event": "Canadian Grand Prix",
-   "points": 262,
-   "grades": {
-    "best": 62,
-    "fine": 24,
-    "alternative": 3,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 173
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 11,
-   "event": "Austrian Grand Prix",
-   "points": 158,
-   "grades": {
-    "best": 56,
-    "fine": 17,
-    "alternative": 2,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 83
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 14,
-   "event": "Hungarian Grand Prix",
-   "points": 141,
-   "grades": {
-    "best": 54,
-    "fine": 15,
-    "alternative": 1,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 71
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 15,
-   "event": "Dutch Grand Prix",
-   "points": 251,
-   "grades": {
-    "best": 72,
-    "fine": 29,
-    "alternative": 3,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 147
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 16,
-   "event": "Italian Grand Prix",
-   "points": 123,
-   "grades": {
-    "best": 35,
-    "fine": 26,
-    "alternative": 4,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 58
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 17,
-   "event": "Azerbaijan Grand Prix",
-   "points": 121,
-   "grades": {
-    "best": 42,
-    "fine": 7,
-    "alternative": 2,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 70
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 18,
-   "event": "Singapore Grand Prix",
-   "points": 125,
-   "grades": {
-    "best": 48,
-    "fine": 15,
-    "alternative": 1,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 61
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 19,
-   "event": "United States Grand Prix",
-   "points": 157,
-   "grades": {
-    "best": 47,
-    "fine": 12,
-    "alternative": 0,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 98
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 20,
-   "event": "Mexico City Grand Prix",
-   "points": 131,
-   "grades": {
-    "best": 26,
-    "fine": 19,
-    "alternative": 0,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 86
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 21,
-   "event": "São Paulo Grand Prix",
-   "points": 224,
-   "grades": {
-    "best": 66,
-    "fine": 22,
-    "alternative": 4,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 132
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 22,
-   "event": "Las Vegas Grand Prix",
-   "points": 105,
-   "grades": {
-    "best": 37,
-    "fine": 9,
-    "alternative": 0,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 59
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 23,
-   "event": "Qatar Grand Prix",
-   "points": 171,
-   "grades": {
-    "best": 54,
-    "fine": 15,
-    "alternative": 2,
-    "mistake": 2,
-    "blunder": 0,
-    "abstained": 98
-   },
-   "flagged": 2,
-   "agent_cards": 0,
-   "expert_notes": 0
-  },
-  {
-   "round": 24,
-   "event": "Abu Dhabi Grand Prix",
-   "points": 135,
-   "grades": {
-    "best": 39,
-    "fine": 10,
-    "alternative": 1,
-    "mistake": 0,
-    "blunder": 0,
-    "abstained": 85
-   },
-   "flagged": 0,
-   "agent_cards": 0,
-   "expert_notes": 0
-  }
- ]
+  "year": 2025,
+  "review_version": "sets_d109",
+  "races": [
+    {
+      "round": 2,
+      "event": "Chinese Grand Prix",
+      "points": 126,
+      "grades": {
+        "best": 34,
+        "fine": 9,
+        "alternative": 7,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 76
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 3,
+      "event": "Japanese Grand Prix",
+      "points": 95,
+      "grades": {
+        "best": 18,
+        "fine": 14,
+        "alternative": 1,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 62
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 4,
+      "event": "Bahrain Grand Prix",
+      "points": 212,
+      "grades": {
+        "best": 64,
+        "fine": 26,
+        "alternative": 13,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 109
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 2
+    },
+    {
+      "round": 5,
+      "event": "Saudi Arabian Grand Prix",
+      "points": 65,
+      "grades": {
+        "best": 29,
+        "fine": 7,
+        "alternative": 0,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 29
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 6,
+      "event": "Miami Grand Prix",
+      "points": 140,
+      "grades": {
+        "best": 56,
+        "fine": 5,
+        "alternative": 1,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 78
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 2
+    },
+    {
+      "round": 7,
+      "event": "Emilia Romagna Grand Prix",
+      "points": 185,
+      "grades": {
+        "best": 71,
+        "fine": 25,
+        "alternative": 2,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 87
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 8,
+      "event": "Monaco Grand Prix",
+      "points": 187,
+      "grades": {
+        "best": 0,
+        "fine": 0,
+        "alternative": 0,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 187
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 9,
+      "event": "Spanish Grand Prix",
+      "points": 236,
+      "grades": {
+        "best": 80,
+        "fine": 41,
+        "alternative": 10,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 105
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 1
+    },
+    {
+      "round": 10,
+      "event": "Canadian Grand Prix",
+      "points": 262,
+      "grades": {
+        "best": 62,
+        "fine": 24,
+        "alternative": 3,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 173
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 1
+    },
+    {
+      "round": 11,
+      "event": "Austrian Grand Prix",
+      "points": 158,
+      "grades": {
+        "best": 56,
+        "fine": 17,
+        "alternative": 2,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 83
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 1
+    },
+    {
+      "round": 14,
+      "event": "Hungarian Grand Prix",
+      "points": 141,
+      "grades": {
+        "best": 54,
+        "fine": 15,
+        "alternative": 1,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 71
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 15,
+      "event": "Dutch Grand Prix",
+      "points": 251,
+      "grades": {
+        "best": 72,
+        "fine": 29,
+        "alternative": 3,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 147
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 16,
+      "event": "Italian Grand Prix",
+      "points": 123,
+      "grades": {
+        "best": 35,
+        "fine": 26,
+        "alternative": 4,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 58
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 17,
+      "event": "Azerbaijan Grand Prix",
+      "points": 121,
+      "grades": {
+        "best": 42,
+        "fine": 7,
+        "alternative": 2,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 70
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 18,
+      "event": "Singapore Grand Prix",
+      "points": 125,
+      "grades": {
+        "best": 48,
+        "fine": 15,
+        "alternative": 1,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 61
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 19,
+      "event": "United States Grand Prix",
+      "points": 157,
+      "grades": {
+        "best": 47,
+        "fine": 12,
+        "alternative": 0,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 98
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 20,
+      "event": "Mexico City Grand Prix",
+      "points": 131,
+      "grades": {
+        "best": 26,
+        "fine": 19,
+        "alternative": 0,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 86
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 21,
+      "event": "São Paulo Grand Prix",
+      "points": 224,
+      "grades": {
+        "best": 66,
+        "fine": 22,
+        "alternative": 4,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 132
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 1
+    },
+    {
+      "round": 22,
+      "event": "Las Vegas Grand Prix",
+      "points": 105,
+      "grades": {
+        "best": 37,
+        "fine": 9,
+        "alternative": 0,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 59
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 1
+    },
+    {
+      "round": 23,
+      "event": "Qatar Grand Prix",
+      "points": 171,
+      "grades": {
+        "best": 54,
+        "fine": 15,
+        "alternative": 2,
+        "mistake": 2,
+        "blunder": 0,
+        "abstained": 98
+      },
+      "flagged": 2,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    },
+    {
+      "round": 24,
+      "event": "Abu Dhabi Grand Prix",
+      "points": 135,
+      "grades": {
+        "best": 39,
+        "fine": 10,
+        "alternative": 1,
+        "mistake": 0,
+        "blunder": 0,
+        "abstained": 85
+      },
+      "flagged": 0,
+      "agent_cards": 0,
+      "expert_notes": 0,
+      "agents": 0
+    }
+  ],
+  "agents": 9
 }

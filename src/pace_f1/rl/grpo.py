@@ -29,13 +29,11 @@ import json
 import os
 import time
 from multiprocessing import get_context
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 
 from pace_f1.envs.gym_env import PitStopEnv
 from pace_f1.rl.sampler import Pool, build_pool, usable_focals

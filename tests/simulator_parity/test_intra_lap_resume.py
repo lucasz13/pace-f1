@@ -17,13 +17,12 @@ import dataclasses
 
 import numpy as np
 import pytest
+from test_scalar_vector_parity import _race, _staggered
 
 from pace_f1.sim.rng import make_scenarios
 from pace_f1.sim.scalar_engine import simulate_race
-from pace_f1.sim.state import CarInputs, RaceInputs, Strategy
+from pace_f1.sim.state import Strategy
 from pace_f1.sim.vector_engine import simulate_races
-
-from test_scalar_vector_parity import _race, _staggered
 
 
 def _split(race, strategies, scen, at_lap):
@@ -376,7 +375,7 @@ def test_no_plan_can_exceed_the_stop_bound():
     best-responding to a race that could not occur. The bound is enforced in the
     action space so the iteration never leaves the valid region.
     """
-    from pace_f1.envs.gym_env import PitStopEnv, STAY_OUT
+    from pace_f1.envs.gym_env import STAY_OUT, PitStopEnv
 
     race = _race(n_cars=6, total_laps=60, sc_prob_per_lap=0.0,
                  retire_prob_per_lap=0.0, event_id="2024_1")
@@ -396,7 +395,7 @@ def test_no_plan_can_exceed_the_stop_bound():
 
 def test_the_default_stop_bound_does_not_bind_on_a_normal_plan():
     """A two-stop plan must be unaffected by the plausibility limit of 4."""
-    from pace_f1.envs.gym_env import PitStopEnv, STAY_OUT, ACTION_COMPOUND
+    from pace_f1.envs.gym_env import ACTION_COMPOUND, STAY_OUT, PitStopEnv
 
     race = _race(sc_prob_per_lap=0.0, retire_prob_per_lap=0.0, event_id="2024_1")
     strat = {c.driver_id: Strategy(stops=((14, "HARD"), (28, "MEDIUM"))) for c in race.cars}

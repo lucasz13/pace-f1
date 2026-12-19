@@ -26,16 +26,15 @@ tyre age of the cars within two positions. Nothing here is future information.
 from __future__ import annotations
 
 from dataclasses import replace
-
 from typing import Any, ClassVar
 
 import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
+from pace_f1.rewards.peers import peers_behind
 from pace_f1.sim.rng import ScenarioRandomness, make_scenarios
 from pace_f1.sim.scalar_engine import legal_strategy
-from pace_f1.rewards.peers import peers_behind
 from pace_f1.sim.state import COMPOUNDS, RaceInputs, RivalRule, Strategy, VectorRaceState
 from pace_f1.sim.vector_engine import simulate_races
 

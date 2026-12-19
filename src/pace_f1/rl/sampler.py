@@ -42,9 +42,7 @@ def usable_focals(race: RaceInputs, strat: dict[str, Strategy]) -> list:
 
 def build_pool(years: list[int], rounds: list[int] | None = None, use_cache: bool = True) -> Pool:
     """Every buildable dry race in `years` (optionally restricted to `rounds`)."""
-    from pace_f1.sim.inputs import PACE_MODEL_VERSION, actual_strategies, build_race_inputs
-
-    from pace_f1.sim.inputs import traffic_calibration
+    from pace_f1.sim.inputs import PACE_MODEL_VERSION, actual_strategies, build_race_inputs, traffic_calibration
     cal_v = traffic_calibration().get("version", "v2")   # RaceInputs carry traffic params: new calibration = new pool
     key = hashlib.md5(f"{sorted(years)}|{rounds}|{PACE_MODEL_VERSION}|{cal_v}".encode()).hexdigest()[:12]
     cache = ARTIFACT_DIR / "policies" / "_pool_cache" / f"pool_{key}.pkl"

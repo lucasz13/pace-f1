@@ -1,8 +1,6 @@
 """Random VSC only where neutralisations are common, or after rain (D-97)."""
 
-import dataclasses
 
-import numpy as np
 import pytest
 
 from pace_f1.review.snapshot_pace import rain_seen

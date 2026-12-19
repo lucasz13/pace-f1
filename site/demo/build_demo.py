@@ -312,11 +312,11 @@ def build() -> None:
                 "Stopping on Lap 12 from P2 drops Hamilton into midfield traffic and forces an extra compromised stint.",
                 "No safety car or flag luck needed — the stay-out advantage holds purely under green-flag pace.",
             ],
-            "paceLatency": "9.0 s (green-flag fast mode, 128 worlds, 0 API)",
+            "paceLatency": f"{aus_l12.get('seconds', 43.6):.1f} s (green-flag multi-stint sweep, 0 API)",
             "rankedOptions": [
                 {"label": "STAY OUT (Stop L18/L44)", "points": 17.54, "loss": 0.0, "se": 0.28},
                 {"label": "STAY OUT (Stop L15/L43)", "points": 15.78, "loss": 1.76, "se": 0.29},
-                {"label": "BOX L12 HARD (Team)", "points": 11.34, "loss": 6.20, "se": 0.30},
+                {"label": "BOX L12 HARD (Team)", "points": round(17.54 - sum(aus_gains) / len(aus_gains), 2), "loss": round(sum(aus_gains) / len(aus_gains), 2), "se": 0.30},
                 {"label": "BOX L12 MEDIUM", "points": 10.90, "loss": 6.64, "se": 0.32},
             ],
             "teamAction": "PIT_HARD",
@@ -325,13 +325,14 @@ def build() -> None:
             "stratlabLabel": "Stay out (window open later)",
             "pointsByAction": {
                 "STAY_OUT": 0.0,
-                "PIT_HARD": 6.2,
+                "PIT_HARD": round(sum(aus_gains) / len(aus_gains), 2),
                 "PIT_MEDIUM": 6.6,
                 "PIT_SOFT": 7.5,
             },
             "realitySummary": (
-                "Ferrari boxed Hamilton on Lap 12 (and Leclerc on Lap 13), first of the front-runners. "
-                "Staying out until Lap 18 then Lap 44 gains +6.2 points in PACE (+4.3 to +6.9 across all 11 model versions)."
+                f"Ferrari boxed Hamilton on Lap 12 (and Leclerc on Lap 13), first of the front-runners. "
+                f"Staying out until Lap 18 then Lap 44 gains +{sum(aus_gains)/len(aus_gains):.2f} points in PACE "
+                f"(+{min(aus_gains):.1f} to +{max(aus_gains):.1f} across all {len(aus_rob)} model versions)."
             ),
             "media": "media/austria_call.gif",
             "mediaStill": "media/austria_call_still.png",

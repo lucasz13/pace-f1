@@ -232,7 +232,7 @@ footer { font-size: .84rem; color: var(--muted); display: grid; gap: 4px; }
       (opts ? '<div class="tablewrap"><table><thead><tr><th>Option</th><th class="num">Exp. points</th><th class="num">Exp. finish</th></tr></thead><tbody>' + opts + "</tbody></table></div>" +
         '<div class="small muted">' + esc(p.options_basis || "") + ". These are averages over simulated races from the runs that chose the option; the grade uses separate scoring runs.</div>" : '<div class="muted">No options were scored for this call.</div>') +
       kv([["Loss of the team's call", p.loss_points != null ? p.loss_points + " points, " + p.loss_positions + " places (smallest over the model versions)" : null],
-          ["Evidence it lost ≥ 2 points", p.e != null ? p.e + (p.e <= 1 ? " (1 or less: no evidence)" : "") : null],
+          ["Evidence it lost ≥ 1 point", p.e != null ? p.e + (p.e <= 1 ? " (1 or less: no evidence)" : "") : null],
           ["Flagged", p.flagged ? "yes" : "no"], ["Not judged because", esc(p.abstain_reason)],
           ["Review depth", p.stage === "full" ? "full review, " + p.model_versions + " runs" : "screen only"]]) +
       (p.why ? '<div class="small">' + esc(p.why) + "</div>" : "") + "</div>";

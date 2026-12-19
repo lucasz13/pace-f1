@@ -1,6 +1,5 @@
 """The model versions a verdict must survive (D-94, D-98)."""
 
-import dataclasses
 
 import numpy as np
 

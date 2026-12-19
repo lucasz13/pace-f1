@@ -21,9 +21,9 @@ description: How to read the simulator's locked verdict - grades, robust loss, e
 - **robust_loss_points**: expected championship points the team's call gives up,
   in the model version least critical of the team. It is an average over many
   simulated races, not what happened.
-- **e_robust**: the strength of the evidence that the loss is at least 2 points.
-  Below 1 means no evidence at all; around 20 or more is strong; a flag also
-  needs to survive the season-wide check for false alarms.
+- **e_robust**: the strength of the evidence that the loss is at least 1 point
+  (2 points for a blunder). Below 1 means no evidence at all; around 20 or more
+  is strong; a flag also needs to survive the season-wide check for false alarms.
 - **model_variants**: the same question under different assumptions (tyre wear
   25% higher or lower, previous season's wear, passing half or twice as likely,
   stop cost 2 s higher or lower). If they disagree, the verdict is fragile.

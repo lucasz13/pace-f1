@@ -127,7 +127,7 @@ def _feed_ok(t: np.ndarray, step: np.ndarray, dt: np.ndarray, onset: float) -> b
     m = (t >= onset - FEED_CHECK_S) & (t < onset)
     if m.sum() < 4:
         return False
-    return float((step[m] == 0).mean()) <= MAX_FROZEN or float((step[m] * XY_SCALE / dt[m] * 3.6).max()) <= MAX_KMH
+    return float((step[m] == 0).mean()) <= MAX_FROZEN and float((step[m] * XY_SCALE / dt[m] * 3.6).max()) <= MAX_KMH
 
 
 def _spells(t: np.ndarray, on: np.ndarray, min_s: float) -> list[tuple[float, float, float]]:

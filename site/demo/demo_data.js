@@ -726,7 +726,7 @@ window.PACE_DEMO_DATA = {
         "Stopping on Lap 12 from P2 drops Hamilton into midfield traffic and forces an extra compromised stint.",
         "No safety car or flag luck needed — the stay-out advantage holds purely under green-flag pace."
       ],
-      "paceLatency": "9.0 s (green-flag fast mode, 128 worlds, 0 API)",
+      "paceLatency": "43.6 s (green-flag multi-stint sweep, 0 API)",
       "rankedOptions": [
         {
           "label": "STAY OUT (Stop L18/L44)",
@@ -742,8 +742,8 @@ window.PACE_DEMO_DATA = {
         },
         {
           "label": "BOX L12 HARD (Team)",
-          "points": 11.34,
-          "loss": 6.2,
+          "points": 11.63,
+          "loss": 5.91,
           "se": 0.3
         },
         {
@@ -759,11 +759,11 @@ window.PACE_DEMO_DATA = {
       "stratlabLabel": "Stay out (window open later)",
       "pointsByAction": {
         "STAY_OUT": 0.0,
-        "PIT_HARD": 6.2,
+        "PIT_HARD": 5.91,
         "PIT_MEDIUM": 6.6,
         "PIT_SOFT": 7.5
       },
-      "realitySummary": "Ferrari boxed Hamilton on Lap 12 (and Leclerc on Lap 13), first of the front-runners. Staying out until Lap 18 then Lap 44 gains +6.2 points in PACE (+4.3 to +6.9 across all 11 model versions).",
+      "realitySummary": "Ferrari boxed Hamilton on Lap 12 (and Leclerc on Lap 13), first of the front-runners. Staying out until Lap 18 then Lap 44 gains +5.91 points in PACE (+4.3 to +6.9 across all 11 model versions).",
       "media": "media/austria_call.gif",
       "mediaStill": "media/austria_call_still.png",
       "mediaCaption": "Animated replay: PACE (left) keeps Hamilton out in P2 vs. Ferrari's early Lap 12 stop (right).",

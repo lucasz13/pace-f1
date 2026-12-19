@@ -39,8 +39,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from pace_f1.settings import SILVER_DIR
 from pace_f1.data.streams import CACHE_DIR, _round_lookup, discover
+from pace_f1.settings import SILVER_DIR
 
 _GAP = re.compile(r"^[+-]?\d+(\.\d+)?$")
 _LAPPED = re.compile(r"^(?:LAP\s*(\d+)|(\d+)\s*L)$", re.I)

@@ -8,13 +8,12 @@ import dataclasses
 
 import numpy as np
 import pytest
+from test_scalar_vector_parity import _race  # rootdir-relative (no package __init__)
 
 from pace_f1.sim.rng import make_scenarios
 from pace_f1.sim.scalar_engine import simulate_race
 from pace_f1.sim.state import RivalRule, Strategy
 from pace_f1.sim.vector_engine import simulate_races
-
-from test_scalar_vector_parity import _race  # rootdir-relative (no package __init__)
 
 
 def _plan_sets(race, n_worlds, seed=0):

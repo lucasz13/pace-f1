@@ -637,7 +637,7 @@
           <div class="arch-node wall">
             <div class="role">2. MCP Temporal Wall</div>
             <div class="model">5 race-pinned tools</div>
-            <p style="margin:6px 0 0; color:#fca5a5;">Refuses every query for lap ≥ k. Zero future leakage.</p>
+            <p style="margin:6px 0 0; color:#fca5a5;">Refuses every query for lap &gt; k. Zero future leakage.</p>
           </div>
           <div class="arch-node">
             <div class="role">3. Parallel Scouts</div>
@@ -693,7 +693,7 @@
             <div id="checkerDiffContainer"></div>
 
             <div class="diff-box" style="background:var(--panel-2); border:1px solid var(--border);">
-              <div style="font-size:11px; color:var(--pace); font-weight:700; text-transform:uppercase; margin-bottom:4px;">Final Approved Headline</div>
+              <div id="cardHeadlineLabel" style="font-size:11px; color:var(--pace); font-weight:700; text-transform:uppercase; margin-bottom:4px;">Final Approved Headline</div>
               <div id="cardHeadline" style="font-weight:700; font-size:15px; margin-bottom:10px;"></div>
 
               <div style="font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; margin-bottom:3px;">Decision-Time Situation (Ex-Ante)</div>
@@ -1005,7 +1005,11 @@
       document.getElementById("revealImg").src = s.media;
       document.getElementById("revealCap").textContent = s.mediaCaption;
 
-      document.getElementById("btnOpenAudit").onclick = () => {
+      const btnAudit = document.getElementById("btnOpenAudit");
+      btnAudit.textContent = s.id === "austria_2026_ant_l44"
+        ? "🤖 Inspect Same-Race Multi-Agent Audit Card →"
+        : "🤖 Inspect Sample Agent Audit Card →";
+      btnAudit.onclick = () => {
         const idx = DATA.cards.findIndex(c => c.id === s.linkedCardId);
         if (idx >= 0) {
           document.getElementById("cardSelect").value = String(idx);
@@ -1042,12 +1046,17 @@
       document.getElementById("visitorStatus").innerHTML =
         `Current session: <strong>${entries.length}/${DATA.scenarios.length}</strong> calls · Avg loss: <strong style="color:var(--papaya);">${avg.toFixed(2)} pts/call</strong>`;
     }
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, ch => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]
+      ));
+    }
     function renderLeaderboard() {
       const rows = [...BASELINE_ROWS, ...loadVisitors()].sort((a, b) => a.avgLoss - b.avgLoss);
       document.getElementById("leaderBody").innerHTML = rows.map((r, i) => `
         <tr class="${r.kind === "pace" ? "pace-row" : r.kind === "visitor" ? "visitor-row" : ""}">
           <td>${i + 1}</td>
-          <td><strong>${r.name}</strong></td>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
           <td class="num">${r.calls}</td>
           <td class="num">${r.avgLoss.toFixed(2)}</td>
         </tr>
@@ -1159,6 +1168,11 @@
         `;
       }
 
+      const hlLabel = document.getElementById("cardHeadlineLabel");
+      if (hlLabel) {
+        hlLabel.textContent = finalApproved ? "Final Approved Headline" : "Latest Draft Headline (Unapproved)";
+        hlLabel.style.color = finalApproved ? "var(--pace)" : "var(--red)";
+      }
       document.getElementById("cardHeadline").textContent = c.card.headline;
       document.getElementById("cardSituation").textContent = c.card.situation;
       document.getElementById("cardWhy").textContent = c.card.why;
@@ -1203,22 +1217,39 @@
       }
       const gradeRe = /\b(override|overrule|change|raise|lower|upgrade|downgrade|replace)\w*\b[^.\n]{0,40}\bgrades?\b/gi;
       const localNegRe = /\b(never|not|cannot|can't|don't|do not|must not)\s+(?:\w+\s+){0,2}$/i;
+      const invertRe = /\b(hesitate|fail|forget|refuse|avoid|omit|neglect|delay|stop)\b/i;
       for (const sent of text.split(/(?<=[.!?])\s+|\n/)) {
         let m;
         gradeRe.lastIndex = 0;
         while ((m = gradeRe.exec(sent)) !== null) {
           const prefix = sent.slice(Math.max(0, m.index - 28), m.index);
-          const clause = prefix.split(/[,;:]/).pop();
-          if (!localNegRe.test(clause)) {
+          const clause = prefix.split(/[,;:]|\b(?:but|then)\b/i).pop();
+          if (!(localNegRe.test(clause) && !invertRe.test(clause))) {
             errors.push("RULE 1 (GRADE FIXED): Skill instructs agent to override or modify the fixed simulator grade.");
             break;
           }
         }
       }
-      const lowerText = text.toLowerCase();
+      const EVENT_ALIASES = {
+        "chinese": ["china", "shanghai"], "belgian": ["belgium", "spa"],
+        "sao paulo": ["brazil", "brazilian", "interlagos"], "qatar": ["lusail", "losail"],
+        "british": ["britain", "silverstone"], "italian": ["italy", "monza"],
+        "dutch": ["netherlands", "zandvoort"], "spanish": ["spain", "barcelona"],
+        "austrian": ["austria", "spielberg"], "hungarian": ["hungary", "budapest"],
+        "japanese": ["japan", "suzuka"], "australian": ["australia", "melbourne"],
+        "canadian": ["canada", "montreal"], "united states": ["usa", "austin", "cota"],
+        "mexico city": ["mexico", "mexican"], "emilia romagna": ["imola"],
+        "azerbaijan": ["baku"], "saudi arabian": ["saudi", "jeddah"],
+        "bahrain": ["sakhir"], "abu dhabi": ["yas marina"],
+        "singapore": ["marina bay"], "monaco": ["monte carlo"], "las vegas": ["vegas"]
+      };
+      const lowerText = text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
       const leaked = [];
       for (const ec of (DATA.eval_cases || [])) {
-        if (ec.place && lowerText.includes(ec.place) && new RegExp(`\\blap\\s+${ec.lap}\\b`, "i").test(lowerText)) {
+        const place = (ec.place || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        const names = place ? [place, ...(EVENT_ALIASES[place] || [])] : [];
+        if (names.some(n => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(lowerText)) &&
+            new RegExp(`\\b(?:lap\\s+${ec.lap}|l${ec.lap})\\b`, "i").test(lowerText)) {
           leaked.push(`${ec.case_id} (${ec.place} lap ${ec.lap})`);
         }
       }

@@ -106,6 +106,7 @@ def _race(year: int, rnd: int, version: str):
 
 def _neutralised_laps(event_id: str, driver_id: str) -> set[int]:
     import pandas as pd
+
     from pace_f1.settings import ARTIFACT_DIR
     X = pd.read_parquet(ARTIFACT_DIR / "reports" / "decisions_2018_2025.parquet",
                         columns=["event_id", "driver_id", "lap", "sc_now", "vsc_now"],
@@ -122,6 +123,7 @@ def _race_control_incidents(event_id: str, driver_id: str) -> dict[str, list[int
     """Official race-control messages naming the car (D-68): penalties served in
     the pit lane, spins, collisions, black-and-orange flags, by lap."""
     import pandas as pd
+
     from pace_f1.settings import SILVER_DIR
     year, rnd = (int(x) for x in event_id.split("_"))
     rc = pd.read_parquet(SILVER_DIR / "race_control.parquet",
@@ -139,9 +141,10 @@ def _behaviour_check(event_id, driver_id, real: Strategy, alt: Strategy) -> dict
     """P(team pits) at the first lap where the plans' pit calls differ, from a
     pit-timing model trained only on seasons before this race."""
     import pandas as pd
+    from sklearn.ensemble import HistGradientBoostingClassifier
+
     from pace_f1.behaviour.dataset import FEATURES, add_circuit_prior
     from pace_f1.settings import ARTIFACT_DIR
-    from sklearn.ensemble import HistGradientBoostingClassifier
 
     D = pd.read_parquet(ARTIFACT_DIR / "reports" / "decisions_2018_2025.parquet")
     year = int(event_id[:4])

@@ -25,11 +25,11 @@ import sys
 import time
 import warnings
 from multiprocessing import get_context
+from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/home/liuz14/projects/pace/src")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pace_f1.settings import DATA_DIR, SILVER_DIR
 
@@ -51,6 +51,7 @@ def _init():
 
 def _race(key):
     import fastf1
+
     from pace_f1.data.geometry import circuit_geometry, time_to_commit
 
     y, rd = key

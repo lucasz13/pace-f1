@@ -1,7 +1,6 @@
 """Property tests for the scalar race engine (README §16)."""
 
 import numpy as np
-import pytest
 
 from pace_f1.sim.rng import make_scenarios
 from pace_f1.sim.scalar_engine import legal_strategy, simulate_race

@@ -136,6 +136,35 @@ def get_decision(s: Session, driver: str, lap: int, incident: bool = False) -> d
                    "state": state})
 
 
+def _redact_future_stops(text: object, max_lap: int) -> object:
+    """Strip future lap numbers (> max_lap) from simulator notes when a session is capped at max_lap."""
+    if not isinstance(text, str) or not text:
+        return text
+    import re
+
+    out = re.sub(
+        r"\bnext real stop \(L(\d+),[^)]*\)",
+        lambda m: "a later planned stop" if int(m.group(1)) > max_lap else m.group(0),
+        text,
+    )
+    out = re.sub(
+        r"\blater stops re-spaced to L\d+(?:/L\d+)*",
+        "later stops re-spaced",
+        out,
+    )
+    out = re.sub(
+        r"\bfuture actual [A-Z]+ fit at L(\d+)",
+        lambda m: "a later unverified tyre fit" if int(m.group(1)) > max_lap else m.group(0),
+        out,
+    )
+    out = re.sub(
+        r"\bL(\d+)\b",
+        lambda m: "a later lap" if int(m.group(1)) > max_lap else m.group(0),
+        out,
+    )
+    return out
+
+
 def simulate(s: Session, driver: str, lap: int, incident: bool = False) -> dict:
     """The locked verdict and the simulator's evidence behind it (no new simulation)."""
     from pace_f1.review.card import model_view
@@ -154,9 +183,14 @@ def simulate(s: Session, driver: str, lap: int, incident: bool = False) -> dict:
                   "loss_positions", "e"]].to_dict("records")
     view = model_view(_context(s.year, s.rnd), _point(s.year, s.rnd, driver, lap, incident), g)
     r = rec.iloc[0]
-    return _clean({"verdict": {k: r[k] for k in ("grade", "grade_final", "flagged", "withheld", "team_call",
-                                                 "simulator_call", "robust_loss_points", "robust_loss_positions",
-                                                 "e_robust", "stage", "episode", "abstain_reason", "fingerprint")},
+    verdict = {k: r[k] for k in ("grade", "grade_final", "flagged", "withheld", "team_call",
+                                 "simulator_call", "robust_loss_points", "robust_loss_positions",
+                                 "e_robust", "stage", "episode", "abstain_reason", "fingerprint")}
+    if s.max_lap is not None:
+        for var in variants:
+            var["selected_note"] = _redact_future_stops(var.get("selected_note"), s.max_lap)
+        verdict["abstain_reason"] = _redact_future_stops(verdict.get("abstain_reason"), s.max_lap)
+    return _clean({"verdict": verdict,
                    "model_variants": variants, "view": view, "method": method(set(g.model), s.year),
                    "note": "The grade is locked. Explain it; do not change it. Use expert_note to send the case on."})
 
@@ -210,7 +244,8 @@ def method(models: set[str], year: int | None = None) -> dict:
             "best": "no loss: the team's call is the simulator's call",
             "fine": (f"loss under {FINE_SHARE * DELTA_POINTS:g} points and under "
                      f"{FINE_SHARE * DELTA_POSITIONS:g} positions"),
-            "alternative": "a larger loss without a flag: a different, defensible strategy, not an error",
+            "alternative": (f"a larger loss without a flag (including when a majority of model versions see a loss of "
+                            f"at least {0.25 * DELTA_POINTS:g} points, D-108): a different, defensible strategy, not an error"),
             "mistake": (f"flagged: the test shows a loss of at least {DELTA:g} championship point "
                         "in every model version (places are reported, never flagged)"),
             "blunder": (f"flagged at the larger threshold: at least {DELTA_BLUNDER:g} championship points "
@@ -308,6 +343,8 @@ def outcome(s: Session, driver: str) -> dict:
     """The race result. Post-race mode only, and only once this race's verdicts are locked."""
     if s.mode != "post_race":
         raise FutureAccess("the result is not available in live mode")
+    if s.max_lap is not None:
+        raise FutureAccess(f"the race outcome is blocked while the session is capped at lap {s.max_lap}")
     try:
         v = _verdicts(s.year)
     except FileNotFoundError:
@@ -328,8 +365,9 @@ def outcome(s: Session, driver: str) -> dict:
 
 def expert_note(s: Session, driver: str, lap: int, reason: str, incident: bool = False) -> dict:
     """Send a case to the expert with a written reason; the grade stays as locked."""
-    from pace_f1.settings import ARTIFACT_DIR
     from datetime import datetime, timezone
+
+    from pace_f1.settings import ARTIFACT_DIR
 
     if len(reason.strip()) < 20:
         raise ValueError("give the expert a reason of at least a sentence")

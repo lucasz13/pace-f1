@@ -83,7 +83,7 @@ def global_hazards(train_until: int = 2023) -> dict:
 
     results = pd.read_parquet(SILVER_DIR / "results.parquet")
     res = results[(results["session_id"] == "R") & (results["year"] <= train_until)]
-    dnf = res["status"].fillna("").str.contains("Finished|Lap", regex=True) == False
+    dnf = ~res["status"].fillna("").str.contains("Finished|Lap", regex=True)
     dnf_rate = dnf.mean()
 
     total_laps = float(n_laps.sum())
@@ -594,7 +594,7 @@ def build_race_inputs(
     hz = global_hazards()
     cal = traffic_calibration()
     difficulty = circuit_overtaking_prior(year, rnd)
-    from pace_f1.sim.pass_model import logit_terms   # local: pass_model builds inputs to fit
+    from pace_f1.sim.pass_model import logit_terms  # local: pass_model builds inputs to fit
 
     ev_name = sess[(sess["year"] == year) & (sess["round"] == rnd) & (sess["session_id"] == "R")]["event_name"]
     terms = logit_terms(year, str(ev_name.iat[0])) if len(ev_name) else None
