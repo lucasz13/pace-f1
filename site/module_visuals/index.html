@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>PACE-F1 · Pure-Visual Module Animations (1920x1080)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #F8FAFC;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif;
+  }
+  canvas { display: block; width: 1280px; height: 720px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const W = 1280, H = 720;
+
+  // High-DPI support for crisp 1.5x (1920x1080) capture
+  function setupDpr() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  setupDpr();
+
+  // Palette matching Figure 1 & white academic slides
+  const C = {
+    bg: "#F8FAFC",
+    card: "#FFFFFF",
+    border: "#CBD5E1",
+    slate: "#64748B",
+    ink: "#0F172A",
+    teal: "#0F766E",
+    tealBright: "#14B8A6",
+    tealBg: "#F0FDFA",
+    tealBd: "#5EEAD4",
+    blue: "#1D4ED8",
+    blueBright: "#3B82F6",
+    blueBg: "#EFF6FF",
+    blueBd: "#93C5FD",
+    red: "#DC2626",
+    redBright: "#EF4444",
+    redBg: "#FEF2F2",
+    redBd: "#FCA5A5",
+    amber: "#D97706",
+    amberBright: "#F59E0B",
+    amberBg: "#FFFBEB",
+    amberBd: "#FCD34D",
+    purple: "#6D28D9",
+    purpleBright: "#8B5CF6",
+    purpleBg: "#F5F3FF",
+    purpleBd: "#C4B5FD",
+    green: "#059669",
+    greenBright: "#10B981",
+  };
+
+  // Math helpers
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInOut = t => {
+    const x = clamp(t);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const lerp = (a, b, u) => a + (b - a) * u;
+
+  // Seeded PRNG for deterministic Monte Carlo trajectories
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Drawing helpers
+  function drawBg(accentHex = C.tealBright) {
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+    // Subtle corner radial glow
+    const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 40, W * 0.5, H * 0.45, 760);
+    g.addColorStop(0, accentHex + "10");
+    g.addColorStop(1, "rgba(248,250,252,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle engineering dot grid
+    ctx.fillStyle = "rgba(148,163,184,0.22)";
+    for (let x = 28; x < W; x += 36) {
+      for (let y = 28; y < H; y += 36) {
+        ctx.fillRect(x, y, 2, 2);
+      }
+    }
+
+    // Top thin gradient accent matching presentation theme
+    const bar = ctx.createLinearGradient(0, 0, W, 0);
+    bar.addColorStop(0, C.teal);
+    bar.addColorStop(0.55, C.blue);
+    bar.addColorStop(1, C.purple);
+    ctx.fillStyle = bar;
+    ctx.fillRect(0, 0, W, 5);
+  }
+
+  function roundRect(x, y, w, h, r, fill, stroke, lw = 2, shadow = false) {
+    ctx.save();
+    if (shadow) {
+      ctx.shadowColor = "rgba(15,23,42,0.09)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+    }
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function pill(x, y, text, bg, fg, bd = null, fontSize = 13) {
+    ctx.save();
+    ctx.font = `800 ${fontSize}px "Segoe UI", sans-serif`;
+    const tw = ctx.measureText(text).width;
+    const pw = tw + 22, ph = fontSize + 13;
+    roundRect(x - pw / 2, y - ph / 2, pw, ph, ph / 2, bg, bd, 1.5, false);
+    ctx.fillStyle = fg;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + 0.5);
+    ctx.restore();
+  }
+
+  function drawPadlock(cx, cy, s, color, lockedFrac = 1) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    // Shackle
+    const lift = (1 - easeOut(lockedFrac)) * 10 * s;
+    ctx.beginPath();
+    ctx.arc(0, -10 * s - lift, 11 * s, Math.PI, 0, false);
+    ctx.lineTo(11 * s, -2 * s - lift * 0.5);
+    ctx.moveTo(-11 * s, -10 * s - lift);
+    ctx.lineTo(-11 * s, -2 * s);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4 * s;
+    ctx.lineCap = "round";
+    ctx.stroke();
+    // Body
+    roundRect(-16 * s, -3 * s, 32 * s, 25 * s, 6 * s, color, null);
+    // Keyhole
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(0, 7 * s, 3.5 * s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(-1.8 * s, 8 * s, 3.6 * s, 7 * s);
+    ctx.restore();
+  }
+
+  function drawArrow(x1, y1, x2, y2, color, lw = 3, prog = 1, dashed = false) {
+    if (prog <= 0.01) return;
+    const ex = lerp(x1, x2, prog);
+    const ey = lerp(y1, y2, prog);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lw;
+    ctx.lineCap = "round";
+    if (dashed) ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(ex, ey);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (prog > 0.85) {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const hs = 9 + lw;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - hs * Math.cos(ang - 0.42), ey - hs * Math.sin(ang - 0.42));
+      ctx.lineTo(ex - hs * Math.cos(ang + 0.42), ey - hs * Math.sin(ang + 0.42));
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawTyreIcon(cx, cy, r, comp) {
+    const col = comp === "S" ? "#EF4444" : comp === "M" ? "#F59E0B" : "#E2E8F0";
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = "#1E293B"; ctx.fill();
+    ctx.lineWidth = r * 0.28; ctx.strokeStyle = col; ctx.stroke();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `800 ${Math.round(r * 0.95)}px "Segoe UI", sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(comp, cx, cy + 0.5);
+    ctx.restore();
+  }
+
+  function drawCheck(cx, cy, r, color) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
+    ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = r * 0.22;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - r * 0.42, cy + r * 0.02);
+    ctx.lineTo(cx - r * 0.10, cy + r * 0.36);
+    ctx.lineTo(cx + r * 0.45, cy - r * 0.30);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawCross(cx, cy, r, color) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
+    ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = r * 0.22; ctx.lineCap = "round";
+    const d = r * 0.34;
+    ctx.beginPath();
+    ctx.moveTo(cx - d, cy - d); ctx.lineTo(cx + d, cy + d);
+    ctx.moveTo(cx + d, cy - d); ctx.lineTo(cx - d, cy + d);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawShield(cx, cy, s, fill, stroke) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.beginPath();
+    ctx.moveTo(0, -24 * s);
+    ctx.lineTo(20 * s, -15 * s);
+    ctx.lineTo(20 * s, 2 * s);
+    ctx.bezierCurveTo(20 * s, 16 * s, 8 * s, 23 * s, 0, 27 * s);
+    ctx.bezierCurveTo(-8 * s, 23 * s, -20 * s, 16 * s, -20 * s, 2 * s);
+    ctx.lineTo(-20 * s, -15 * s);
+    ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill();
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2.5; ctx.stroke(); }
+    ctx.restore();
+  }
+
+  // Stylized Red Bull Ring circuit closed spline points (normalized 0..1)
+  const TRACK_PTS = [
+    [0.16, 0.78], [0.56, 0.80], [0.85, 0.72], [0.90, 0.56],
+    [0.72, 0.30], [0.52, 0.16], [0.38, 0.24], [0.46, 0.44],
+    [0.24, 0.48], [0.12, 0.58]
+  ];
+  function sampleTrack(u) {
+    const n = TRACK_PTS.length;
+    const x = ((u % 1) + 1) % 1 * n;
+    const i = Math.floor(x);
+    const f = x - i;
+    const p0 = TRACK_PTS[(i - 1 + n) % n];
+    const p1 = TRACK_PTS[i % n];
+    const p2 = TRACK_PTS[(i + 1) % n];
+    const p3 = TRACK_PTS[(i + 2) % n];
+    // Catmull-Rom
+    const f2 = f * f, f3 = f2 * f;
+    const px = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * f + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * f2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * f3);
+    const py = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * f + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * f2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * f3);
+    return [px, py];
+  }
+
+  // Precompute deterministic Monte Carlo trajectories for Module 1
+  const MC_BRANCHES = [
+    { name: "BOX · HARD", color: C.tealBright, solid: C.teal, yEnd: 235, mean: 18.9, std: 1.5, comp: "H" },
+    { name: "STAY OUT",   color: C.amberBright, solid: C.amber, yEnd: 380, mean: 16.4, std: 2.1, comp: "M" },
+    { name: "BOX · SOFT", color: C.blueBright, solid: C.blue, yEnd: 525, mean: 14.8, std: 2.3, comp: "S" },
+  ];
+  const MC_PATHS = [];
+  {
+    const rng = mulberry32(202705);
+    const N_PER = 36; // 108 vivid strands symbolizing 128 worlds
+    const STEPS = 28;
+    MC_BRANCHES.forEach((br, bi) => {
+      for (let k = 0; k < N_PER; k++) {
+        const pts = [];
+        let dy = 0;
+        const drift = (rng() - 0.5) * 95;
+        const scDip = rng() < 0.22 ? (rng() - 0.35) * 45 : 0;
+        for (let s = 0; s <= STEPS; s++) {
+          const u = s / STEPS;
+          const base = lerp(375, br.yEnd, easeOut(u));
+          dy = dy * 0.72 + (rng() - 0.5) * 26;
+          const scWave = (u > 0.35 && u < 0.65) ? scDip * Math.sin((u - 0.35) / 0.30 * Math.PI) : 0;
+          pts.push([u, base + drift * Math.pow(u, 0.85) + dy * Math.sin(u * Math.PI) + scWave]);
+        }
+        MC_PATHS.push({ bi, pts, alpha: 0.16 + rng() * 0.24, width: 1.1 + rng() * 1.1 });
+      }
+    });
+  }
+
+  // =========================================================================
+  // MODULE 1: STAGE 1 · FULL-GRID MONTE CARLO SIMULATOR (16.0 s)
+  // =========================================================================
+  function renderSimulator(t) {
+    drawBg(C.tealBright);
+
+    // 1) Left dark live-track radar box (appears 0..1.5s)
+    const a1 = easeOut(seg(t, 0.0, 1.4));
+    ctx.save();
+    ctx.globalAlpha = a1;
+    const tx = 44, ty = 88, tw = 310, th = 544;
+    roundRect(tx, ty, tw, th, 20, "#0F172A", "#1E293B", 2, true);
+
+    // Top mini-badge inside radar
+    pill(tx + tw / 2, ty + 34, "22-CAR GRID · LAP k", "#132A2E", "#2DD4BF", "#115E59", 12);
+
+    // Draw F1 circuit
+    const cx0 = tx + 24, cy0 = ty + 84, cw = tw - 48, ch = 260;
+    ctx.beginPath();
+    for (let s = 0; s <= 120; s++) {
+      const [nx, ny] = sampleTrack(s / 120);
+      const px = cx0 + nx * cw, py = cy0 + ny * ch;
+      if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = "rgba(45,212,191,0.18)"; ctx.lineWidth = 14; ctx.stroke();
+    ctx.strokeStyle = "#334155"; ctx.lineWidth = 6; ctx.stroke();
+    ctx.strokeStyle = "#64748B"; ctx.lineWidth = 1.5; ctx.stroke();
+
+    // 22 cars racing smoothly along circuit
+    const carColors = ["#27F4D2", "#3671C6", "#FF8000", "#E8002D", "#6692FF", "#F50537", "#FF87BC", "#B6BABD", "#64C4FF", "#229971", "#EAB308"];
+    let heroPos = [0, 0];
+    for (let i = 0; i < 22; i++) {
+      const u = (i / 22 + t * 0.055 + Math.sin(i * 1.7) * 0.012) % 1;
+      const [nx, ny] = sampleTrack(u);
+      const px = cx0 + nx * cw, py = cy0 + ny * ch;
+      if (i === 0) {
+        heroPos = [px, py];
+      } else {
+        ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = carColors[i % carColors.length]; ctx.fill();
+      }
+    }
+    // Hero pulsing car
+    const pulse = 12 + 4 * Math.sin(t * 5);
+    ctx.beginPath(); ctx.arc(heroPos[0], heroPos[1], pulse, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(45,212,191,0.22)"; ctx.fill();
+    ctx.beginPath(); ctx.arc(heroPos[0], heroPos[1], 7.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#2DD4BF"; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
+
+    // Pre-call visual telemetry icons at bottom of left panel
+    const icons = [
+      { y: ty + 382, lbl: "TYRE WEAR", col: C.amberBright, val: 0.72 },
+      { y: ty + 438, lbl: "RIVAL GAPS", col: C.blueBright, val: 0.58 },
+      { y: ty + 494, lbl: "SC / VSC ODDS", col: C.tealBright, val: 0.34 + 0.12 * Math.sin(t * 2.2) },
+    ];
+    icons.forEach((ic, idx) => {
+      const u = easeOut(seg(t, 0.8 + idx * 0.35, 2.0 + idx * 0.35));
+      roundRect(tx + 20, ic.y, tw - 40, 44, 10, "#172033", "#25344A", 1.2);
+      ctx.fillStyle = "#CBD5E1";
+      ctx.font = `700 11px "Segoe UI", sans-serif`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(ic.lbl, tx + 34, ic.y + 15);
+      // Animated bar
+      roundRect(tx + 34, ic.y + 26, tw - 68, 8, 4, "#0B1220", null);
+      roundRect(tx + 34, ic.y + 26, (tw - 68) * ic.val * u, 8, 4, ic.col, null);
+    });
+    ctx.restore();
+
+    // 2) Center Monte Carlo Rollout Fan (appears 2.2..11.5s)
+    const xStart = 396, xEnd = 905;
+    const fanProg = easeInOut(seg(t, 2.8, 8.8));
+
+    // Subtle rollout zone frame
+    const zoneAlpha = easeOut(seg(t, 1.8, 3.0));
+    ctx.save();
+    ctx.globalAlpha = zoneAlpha;
+    roundRect(378, 88, 548, 544, 20, "#FFFFFF", "#E2E8F0", 1.8, true);
+
+    // Horizontal lap grid lines inside rollout
+    ctx.strokeStyle = "#F1F5F9"; ctx.lineWidth = 1.5;
+    for (let gx = 440; gx <= 880; gx += 88) {
+      ctx.beginPath(); ctx.moveTo(gx, 145); ctx.lineTo(gx, 596); ctx.stroke();
+    }
+    pill(652, 122, "128 MONTE CARLO WORLDS", C.tealBg, C.teal, C.tealBd, 12.5);
+
+    // Random SC/VSC yellow wave band shimmering across mid-race (t = 6.2..11.5s)
+    const scAlpha = easeOut(seg(t, 5.8, 7.0)) * (0.65 + 0.35 * Math.sin(t * 4.5));
+    if (scAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = scAlpha * 0.22;
+      ctx.fillStyle = C.amberBright;
+      ctx.fillRect(598, 152, 118, 444);
+      ctx.globalAlpha = scAlpha;
+      pill(657, 580, "SC / VSC WAVE", C.amberBg, C.amber, C.amberBd, 10.5);
+      ctx.restore();
+    }
+
+    // Draw all 108 Monte Carlo paths up to fanProg
+    if (fanProg > 0.01) {
+      MC_PATHS.forEach(p => {
+        const br = MC_BRANCHES[p.bi];
+        const maxIdx = Math.floor(fanProg * (p.pts.length - 1));
+        const frac = fanProg * (p.pts.length - 1) - maxIdx;
+        ctx.beginPath();
+        for (let s = 0; s <= maxIdx; s++) {
+          const px = lerp(xStart + 28, xEnd, p.pts[s][0]);
+          const py = p.pts[s][1];
+          if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        if (maxIdx < p.pts.length - 1) {
+          const a = p.pts[maxIdx], b = p.pts[maxIdx + 1];
+          ctx.lineTo(lerp(xStart + 28, xEnd, lerp(a[0], b[0], frac)), lerp(a[1], b[1], frac));
+        }
+        ctx.strokeStyle = br.color;
+        ctx.globalAlpha = p.alpha * zoneAlpha;
+        ctx.lineWidth = p.width;
+        ctx.stroke();
+      });
+      ctx.globalAlpha = zoneAlpha;
+
+      // Bold mean trajectory line for each of the 3 pit options
+      MC_BRANCHES.forEach((br, bi) => {
+        ctx.beginPath();
+        for (let s = 0; s <= 40; s++) {
+          const u = (s / 40) * fanProg;
+          const px = lerp(xStart + 28, xEnd, u);
+          const py = lerp(375, br.yEnd, easeOut(u));
+          if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = br.solid;
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // Option pill + tyre icon along branch
+        if (fanProg > 0.25) {
+          const bx = lerp(xStart + 28, xEnd, Math.min(0.45, fanProg));
+          const by = lerp(375, br.yEnd, easeOut(Math.min(0.45, fanProg)));
+          drawTyreIcon(bx - 52, by, 13, br.comp);
+          pill(bx + 14, by, br.name, "#FFFFFF", br.solid, br.color, 11);
+        }
+      });
+    }
+
+    // Decision node at Lap k
+    ctx.beginPath(); ctx.arc(xStart + 28, 375, 16, 0, Math.PI * 2);
+    ctx.fillStyle = C.teal; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `800 12px "Segoe UI", sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("k", xStart + 28, 376);
+
+    // Arrow from radar -> Lap k node
+    drawArrow(tx + tw + 2, 375, xStart + 10, 375, C.teal, 3.5, easeOut(seg(t, 1.5, 2.5)));
+    ctx.restore();
+
+    // 3) Right Scoring & Locked Simulator Grade Panel (appears 8.5..16.0s)
+    const rAlpha = easeOut(seg(t, 8.2, 9.8));
+    ctx.save();
+    ctx.globalAlpha = rAlpha;
+    const rx = 950, ry = 88, rw = 286, rh = 544;
+    roundRect(rx, ry, rw, rh, 20, "#FFFFFF", C.tealBd, 2, true);
+    drawArrow(926, 375, rx - 4, 375, C.teal, 3.5, easeOut(seg(t, 8.2, 9.2)));
+
+    // 3 Gaussian expected-points distribution curves
+    pill(rx + rw / 2, ry + 34, "EXPECTED POINTS", C.blueBg, C.blue, C.blueBd, 12);
+    const distY = [ry + 118, ry + 188, ry + 258];
+    const distFill = [C.tealBright, C.amberBright, C.blueBright];
+    const distSolid = [C.teal, C.amber, C.blue];
+    const distShift = [0.68, 0.45, 0.30];
+    const curveProg = easeOut(seg(t, 9.0, 11.2));
+
+    MC_BRANCHES.forEach((br, bi) => {
+      const baseY = distY[bi];
+      const gx0 = rx + 26, gw = rw - 52;
+      // Baseline
+      ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(gx0, baseY); ctx.lineTo(gx0 + gw, baseY); ctx.stroke();
+      // Bell curve
+      const mu = gx0 + gw * distShift[bi];
+      const sig = 24 + bi * 5;
+      ctx.beginPath();
+      ctx.moveTo(gx0, baseY);
+      for (let px = gx0; px <= gx0 + gw; px += 3) {
+        const z = (px - mu) / sig;
+        const h = 44 * curveProg * Math.exp(-0.5 * z * z);
+        ctx.lineTo(px, baseY - h);
+      }
+      ctx.lineTo(gx0 + gw, baseY);
+      ctx.closePath();
+      ctx.fillStyle = distFill[bi] + "38"; ctx.fill();
+      ctx.strokeStyle = distSolid[bi]; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.fillStyle = distSolid[bi];
+      ctx.font = `800 10.5px "Segoe UI", sans-serif`;
+      ctx.textAlign = "left";
+      ctx.fillText(br.name, gx0, baseY - 46);
+    });
+
+    // Betting e-value gauge (animates 10.5..12.8s)
+    const eProg = easeOut(seg(t, 10.4, 12.6));
+    const gcx = rx + rw / 2, gcy = ry + 382, gr = 54;
+    ctx.beginPath(); ctx.arc(gcx, gcy, gr, Math.PI, 0, false);
+    ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(gcx, gcy, gr, Math.PI, Math.PI + Math.PI * 0.78 * eProg, false);
+    ctx.strokeStyle = C.tealBright; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.stroke();
+    // Needle
+    const ang = Math.PI + Math.PI * 0.78 * eProg;
+    ctx.beginPath(); ctx.moveTo(gcx, gcy);
+    ctx.lineTo(gcx + (gr - 10) * Math.cos(ang), gcy + (gr - 10) * Math.sin(ang));
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 3.2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(gcx, gcy, 5, 0, Math.PI * 2); ctx.fillStyle = C.ink; ctx.fill();
+    ctx.fillStyle = C.slate; ctx.font = `800 11px "Segoe UI", sans-serif`; ctx.textAlign = "center";
+    ctx.fillText("e-VALUE CONTROL", gcx, gcy + 20);
+
+    // Locked Simulator Grade card snapping shut (12.2..14.0s)
+    const lockP = easeOut(seg(t, 12.0, 13.6));
+    const cardY = ry + 430;
+    roundRect(rx + 22, cardY, rw - 44, 88, 14, C.teal, "#0D9488", 2, true);
+    drawPadlock(rx + 64, cardY + 45, 0.95, "#FFFFFF", lockP);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `800 15px "Segoe UI", sans-serif`;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("SIMULATOR", rx + 98, cardY + 34);
+    ctx.fillText("GRADE LOCKED", rx + 98, cardY + 55);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // MODULE 2: CURRENT-LAP MCP WALL (12.0 s)
+  // =========================================================================
+  function renderMcpWall(t) {
+    drawBg(C.redBright);
+
+    const wallX = 690;
+
+    // 1) Top Race Timeline Split at Lap k = 44 (appears 0..2.2s)
+    const tlAlpha = easeOut(seg(t, 0.0, 1.4));
+    ctx.save();
+    ctx.globalAlpha = tlAlpha;
+    roundRect(56, 56, 1168, 92, 16, "#FFFFFF", C.border, 1.8, true);
+
+    // Left pre-call timeline bar (teal)
+    roundRect(96, 94, wallX - 96, 16, 8, C.tealBg, C.tealBd, 1.5);
+    const fillL = easeOut(seg(t, 0.3, 1.8));
+    roundRect(96, 94, (wallX - 96) * fillL, 16, 8, C.tealBright, null);
+
+    // Right post-call timeline bar (sealed red hatched)
+    roundRect(wallX, 94, 1184 - wallX, 16, 8, C.redBg, C.redBd, 1.5);
+    ctx.fillStyle = C.teal; ctx.font = `800 13px "Segoe UI", sans-serif`; ctx.textAlign = "left";
+    ctx.fillText("LAPS 1 – 44  ·  PRE-CALL DATA", 98, 82);
+    ctx.fillStyle = C.red; ctx.textAlign = "right";
+    ctx.fillText("LAPS 45 – 71  ·  RECORDED OUTCOMES", 1182, 82);
+
+    // Moving F1 car dot arriving right at wallX
+    const carX = lerp(110, wallX - 10, fillL);
+    ctx.beginPath(); ctx.arc(carX, 102, 11, 0, Math.PI * 2);
+    ctx.fillStyle = C.teal; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
+    pill(wallX, 132, "CUTOFF · LAP 44", C.red, "#FFFFFF", null, 11.5);
+    ctx.restore();
+
+    // 2) Left Pre-Call Allowed Tools -> Agent Hub (appears 1.8..6.0s)
+    const leftAlpha = easeOut(seg(t, 1.5, 2.8));
+    ctx.save();
+    ctx.globalAlpha = leftAlpha;
+    roundRect(56, 180, 560, 488, 20, "#FFFFFF", C.tealBd, 2, true);
+    pill(226, 214, "ALLOWED · LAP ≤ 44", C.tealBg, C.teal, C.tealBd, 12);
+
+    const tools = [
+      { lbl: "Decision State", col: C.teal },
+      { lbl: "Pit Options", col: C.blue },
+      { lbl: "Tyre Sets", col: C.amber },
+      { lbl: "Track Profile", col: C.purple },
+      { lbl: "Past Laps (< 44)", col: C.teal },
+    ];
+    tools.forEach((tl, idx) => {
+      const y = 250 + idx * 64;
+      const u = easeOut(seg(t, 1.8 + idx * 0.25, 2.8 + idx * 0.25));
+      ctx.save();
+      ctx.globalAlpha = leftAlpha * u;
+      roundRect(84, y, 224, 48, 12, "#F8FAFC", C.border, 1.5);
+      ctx.beginPath(); ctx.arc(108, y + 24, 8, 0, Math.PI * 2);
+      ctx.fillStyle = tl.col; ctx.fill();
+      ctx.fillStyle = C.ink; ctx.font = `700 13.5px "Segoe UI", sans-serif`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(tl.lbl, 128, y + 24);
+
+      // Animated green data packet flowing to Agent Core inside pre-call side
+      const pFlow = (t * 0.85 + idx * 0.19) % 1;
+      const px = lerp(312, 434, pFlow);
+      ctx.strokeStyle = C.tealBd; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(312, y + 24); ctx.lineTo(436, 405); ctx.stroke();
+      const py = lerp(y + 24, 405, pFlow);
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = C.tealBright; ctx.fill();
+      ctx.restore();
+    });
+
+    // Locked Simulator Grade bar at bottom left
+    roundRect(84, 578, 224, 62, 14, C.teal, null, 0, true);
+    drawPadlock(116, 609, 0.72, "#FFFFFF", 1);
+    ctx.fillStyle = "#FFFFFF"; ctx.font = `800 13.5px "Segoe UI", sans-serif`;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("LOCKED GRADE", 142, 609);
+
+    // Central Agent Hub receiving 200 OK feeds
+    roundRect(438, 326, 152, 160, 18, C.blueBg, C.blueBright, 2.2, true);
+    ctx.fillStyle = C.blue; ctx.font = `800 15px "Segoe UI", sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("6 AGENTS", 514, 386);
+    pill(514, 428, "200 OK", C.teal, "#FFFFFF", null, 12);
+    ctx.restore();
+
+    // 3) Right Sealed Post-Call Archive Vault (appears 2.2..12.0s)
+    const vaultAlpha = easeOut(seg(t, 2.2, 3.6));
+    ctx.save();
+    ctx.globalAlpha = vaultAlpha;
+    roundRect(764, 180, 460, 488, 20, "#FFF5F5", C.redBd, 2, true);
+    pill(994, 214, "SEALED ARCHIVE · LAPS 45–71", C.redBg, C.red, C.redBd, 12);
+
+    const sealedItems = [
+      { y: 266, lbl: "RECORDED L45–71 STOPS", icon: "pit" },
+      { y: 382, lbl: "POST-CALL LAP TIMES", icon: "tel" },
+      { y: 498, lbl: "FINAL RACE STANDINGS", icon: "flag" },
+    ];
+    sealedItems.forEach((it) => {
+      roundRect(804, it.y, 380, 86, 14, "#FFFFFF", C.redBd, 1.8);
+      drawPadlock(844, it.y + 44, 0.85, C.red, 1);
+      ctx.fillStyle = C.red; ctx.font = `800 14.5px "Segoe UI", sans-serif`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(it.lbl, 882, it.y + 44);
+      // Red diagonal seal stripe
+      ctx.save();
+      ctx.strokeStyle = "rgba(220,38,38,0.16)"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(1140, it.y + 16); ctx.lineTo(1168, it.y + 70); ctx.stroke();
+      ctx.restore();
+    });
+    ctx.restore();
+
+    // 4) Glowing Red Vertical MCP Wall Barrier (drops in 1.2..2.5s)
+    const wallH = 516 * easeOut(seg(t, 1.2, 2.5));
+    ctx.save();
+    ctx.shadowColor = "rgba(220,38,38,0.35)";
+    ctx.shadowBlur = 20;
+    ctx.strokeStyle = C.red;
+    ctx.lineWidth = 6;
+    ctx.setLineDash([16, 10]);
+    ctx.beginPath();
+    ctx.moveTo(wallX, 166);
+    ctx.lineTo(wallX, 166 + wallH);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    // Shield emblem centered on wall
+    if (wallH > 220) {
+      drawShield(wallX, 412, 1.45, C.red, "#FFFFFF");
+      ctx.fillStyle = "#FFFFFF"; ctx.font = `900 13px "Segoe UI", sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("MCP", wallX, 412);
+    }
+
+    // 5) Animated Hindsight Probe Beams Bouncing Off Wall (4.5..12.0s)
+    const probes = [
+      { t0: 4.5, y: 310 },
+      { t0: 6.8, y: 425 },
+      { t0: 9.1, y: 540 },
+    ];
+    probes.forEach(pr => {
+      const dt = t - pr.t0;
+      if (dt < 0) return;
+      const hitTime = 0.65;
+      if (dt < hitTime) {
+        const u = easeOut(dt / hitTime);
+        const bx = lerp(594, wallX - 8, u);
+        ctx.save();
+        ctx.strokeStyle = C.redBright; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(594, 405); ctx.lineTo(bx, lerp(405, pr.y, u)); ctx.stroke();
+        ctx.beginPath(); ctx.arc(bx, lerp(405, pr.y, u), 7, 0, Math.PI * 2);
+        ctx.fillStyle = C.red; ctx.fill();
+        ctx.restore();
+      } else {
+        // Shockwave ripple at wall + 403 badge
+        const age = dt - hitTime;
+        const rip = clamp(age / 1.2);
+        ctx.save();
+        ctx.globalAlpha = (1 - rip) * 0.85;
+        ctx.beginPath(); ctx.arc(wallX, pr.y, 12 + rip * 48, 0, Math.PI * 2);
+        ctx.strokeStyle = C.redBright; ctx.lineWidth = 4 * (1 - rip); ctx.stroke();
+        ctx.restore();
+
+        // Persistent crisp 403 badge bouncing back slightly left of wall
+        const bPop = easeOut(clamp(age / 0.35));
+        ctx.save();
+        ctx.globalAlpha = bPop;
+        pill(wallX - 44, pr.y, "403", C.red, "#FFFFFF", "#FCA5A5", 13);
+        ctx.restore();
+      }
+    });
+  }
+
+  // =========================================================================
+  // MODULE 3: STAGE 2 · MULTI-AGENT ANALYSIS & FACT AUDIT (14.0 s)
+  // =========================================================================
+  function renderMultiAgent(t) {
+    drawBg(C.blueBright);
+
+    // Outer Stage 2 rounded frame
+    roundRect(44, 56, 1192, 608, 24, "#FFFFFF", C.blueBd, 2, true);
+
+    // 1) Left Context Helper Agents (0.0..3.5s)
+    const hAlpha = easeOut(seg(t, 0.2, 1.6));
+    ctx.save();
+    ctx.globalAlpha = hAlpha;
+    const helpers = [
+      { y: 120, name: "RIVAL GAPS", col: C.blueBright, icon: "gaps" },
+      { y: 265, name: "TYRE STATE", col: C.amberBright, icon: "tyre" },
+    ];
+    helpers.forEach((hp, i) => {
+      roundRect(86, hp.y, 232, 114, 16, C.blueBg, C.blueBd, 2, true);
+      if (hp.icon === "tyre") {
+        drawTyreIcon(130, hp.y + 57, 22, "H");
+      } else {
+        // Gap bars icon
+        ctx.fillStyle = C.blue;
+        roundRect(108, hp.y + 39, 44, 9, 4, C.blue, null);
+        roundRect(108, hp.y + 53, 30, 9, 4, C.tealBright, null);
+        roundRect(108, hp.y + 67, 38, 9, 4, C.amberBright, null);
+      }
+      ctx.fillStyle = C.ink; ctx.font = `800 14.5px "Segoe UI", sans-serif`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(hp.name, 168, hp.y + 48);
+      ctx.fillStyle = C.slate; ctx.font = `700 11px "Segoe UI", sans-serif`;
+      ctx.fillText("SONNET 5.5", 168, hp.y + 70);
+
+      // Animated flow into Master
+      const arrP = easeOut(seg(t, 1.4 + i * 0.3, 2.8 + i * 0.3));
+      drawArrow(322, hp.y + 57, 456, 250, C.blueBright, 3.2, arrP);
+      if (arrP > 0.95) {
+        const pulseU = (t * 0.9 + i * 0.4) % 1;
+        ctx.beginPath();
+        ctx.arc(lerp(322, 456, pulseU), lerp(hp.y + 57, 250, pulseU), 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = C.blueBright; ctx.fill();
+      }
+    });
+
+    // Locked Grade reminder badge bottom-left
+    roundRect(86, 424, 232, 74, 14, C.tealBg, C.tealBd, 2);
+    drawPadlock(124, 462, 0.72, C.teal, 1);
+    ctx.fillStyle = C.teal; ctx.font = `800 13px "Segoe UI", sans-serif`;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("LOCKED GRADE", 152, 452);
+    ctx.fillStyle = C.slate; ctx.font = `700 11px "Segoe UI", sans-serif`;
+    ctx.fillText("READ-ONLY INPUT", 152, 472);
+    ctx.restore();
+
+    // 2) Central Master Agent Hub (1.8..5.5s)
+    const mAlpha = easeOut(seg(t, 1.5, 2.8));
+    ctx.save();
+    ctx.globalAlpha = mAlpha;
+    const mx = 462, my = 128, mw = 232, mh = 244;
+    roundRect(mx, my, mw, mh, 22, "#FFFFFF", C.blue, 3, true);
+    pill(mx + mw / 2, my + 32, "MASTER · OPUS 5.5", C.blue, "#FFFFFF", null, 12);
+
+    // Animated rotating 6-node constellation inside Master
+    const ocx = mx + mw / 2, ocy = my + 136, orad = 42;
+    ctx.beginPath(); ctx.arc(ocx, ocy, 15, 0, Math.PI * 2);
+    ctx.fillStyle = C.blue; ctx.fill();
+    for (let k = 0; k < 5; k++) {
+      const ang = t * 0.8 + (k * Math.PI * 2) / 5;
+      const nx = ocx + orad * Math.cos(ang), ny = ocy + orad * Math.sin(ang);
+      ctx.strokeStyle = C.blueBd; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(ocx, ocy); ctx.lineTo(nx, ny); ctx.stroke();
+      ctx.beginPath(); ctx.arc(nx, ny, 8.5, 0, Math.PI * 2);
+      ctx.fillStyle = k % 2 === 0 ? C.tealBright : C.blueBright; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
+    }
+    ctx.restore();
+
+    // 3) Modular Skill Chips lighting up below Master (3.0..6.2s)
+    const skills = [
+      { lbl: "S1–S4 WORKFLOW", col: C.blue, bg: C.blueBg, bd: C.blueBd, x: 342, w: 152 },
+      { lbl: "S5 SC / VSC",    col: C.amber, bg: C.amberBg, bd: C.amberBd, x: 510, w: 122 },
+      { lbl: "S6 UNDERCUT",    col: C.teal, bg: C.tealBg, bd: C.tealBd, x: 648, w: 126 },
+      { lbl: "S7 TYRE",        col: C.teal, bg: C.tealBg, bd: C.tealBd, x: 790, w: 114 },
+      { lbl: "+ SKILL PACK",   col: C.purple, bg: C.purpleBg, bd: C.purpleBd, x: 920, w: 136 },
+    ];
+    skills.forEach((sk, idx) => {
+      const su = easeOut(seg(t, 2.8 + idx * 0.35, 3.8 + idx * 0.35));
+      if (su <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = su;
+      roundRect(sk.x, 550, sk.w, 52, 12, sk.bg, sk.bd, 2, true);
+      ctx.fillStyle = sk.col; ctx.font = `800 12px "Segoe UI", sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(sk.lbl, sk.x + sk.w / 2, 576);
+      // Upward glowing beam to Master
+      ctx.strokeStyle = sk.bd; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(sk.x + sk.w / 2, 550); ctx.lineTo(mx + mw / 2, my + mh + 2); ctx.stroke();
+      ctx.restore();
+    });
+
+    // 4) Checker Agent + Pass 1 REVISE -> Pass 2 PASS Animation (5.5..14.0s)
+    const chAlpha = easeOut(seg(t, 5.2, 6.4));
+    ctx.save();
+    ctx.globalAlpha = chAlpha;
+    const chx = 856, chy = 114, chw = 328, chh = 224;
+    roundRect(chx, chy, chw, chh, 20, "#FFFFFF", C.blueBright, 2.5, true);
+    drawArrow(mx + mw + 4, 224, chx - 6, 224, C.blue, 3.5, easeOut(seg(t, 5.4, 6.3)));
+
+    drawShield(chx + 48, chy + 42, 0.88, C.blue, null);
+    ctx.fillStyle = C.ink; ctx.font = `800 16px "Segoe UI", sans-serif`;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("CHECKER · FACT AUDIT", chx + 80, chy + 38);
+    ctx.fillStyle = C.slate; ctx.font = `700 11px "Segoe UI", sans-serif`;
+    ctx.fillText("SONNET 5.5", chx + 80, chy + 57);
+
+    // Visual draft bars being scanned inside Checker
+    const barsY = [chy + 96, chy + 128, chy + 160, chy + 192];
+    const barsW = [220, 185, 238, 165];
+    const pass1Fail = (t >= 7.0 && t < 10.6);
+    const pass2Ok = (t >= 10.8);
+
+    barsY.forEach((by, bi) => {
+      const isBad = (bi === 2 && pass1Fail);
+      const isChecked = (pass2Ok && t >= 10.8 + bi * 0.25) || (t >= 6.4 + bi * 0.22 && bi < 2);
+      const col = isBad ? C.redBright : (isChecked ? C.tealBright : "#CBD5E1");
+      roundRect(chx + 32, by, barsW[bi], 16, 8, col, null);
+      if (isBad) drawCross(chx + 286, by + 8, 11, C.red);
+      else if (isChecked) drawCheck(chx + 286, by + 8, 11, C.green);
+    });
+
+    // Scanning laser line (Pass 1: 6.2..7.6s, Pass 2: 10.6..12.0s)
+    if (t >= 6.2 && t <= 7.8) {
+      const ly = lerp(chy + 88, chy + 210, seg(t, 6.2, 7.6));
+      ctx.strokeStyle = C.blueBright; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(chx + 22, ly); ctx.lineTo(chx + chw - 22, ly); ctx.stroke();
+    } else if (t >= 10.5 && t <= 12.0) {
+      const ly = lerp(chy + 88, chy + 210, seg(t, 10.5, 11.9));
+      ctx.strokeStyle = C.greenBright; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(chx + 22, ly); ctx.lineTo(chx + chw - 22, ly); ctx.stroke();
+    }
+
+    // Pass 1 -> Red REVISE bounce loop back to Master (7.6..10.4s)
+    if (t >= 7.5 && t <= 10.6) {
+      const revP = easeInOut(seg(t, 7.6, 9.4));
+      ctx.save();
+      ctx.strokeStyle = C.red; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(chx + 60, chy + chh + 2);
+      ctx.quadraticCurveTo(780, 422, lerp(chx + 60, mx + mw - 18, revP), lerp(chy + chh + 2, my + mh + 2, revP));
+      ctx.stroke();
+      pill(775, 396, "PASS 1 · REVISE", C.red, "#FFFFFF", null, 11.5);
+      ctx.restore();
+    }
+
+    // Pass 2 -> Verified Report green card (11.6..14.0s)
+    const vrAlpha = easeOut(seg(t, 11.5, 12.7));
+    if (vrAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = vrAlpha;
+      drawArrow(chx + chw / 2, chy + chh + 4, chx + chw / 2, 386, C.green, 3.5, vrAlpha);
+      roundRect(chx + 24, 392, chw - 48, 110, 18, C.tealBg, C.teal, 2.5, true);
+      drawCheck(chx + 76, 447, 24, C.green);
+      ctx.fillStyle = C.teal; ctx.font = `800 18px "Segoe UI", sans-serif`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("VERIFIED REPORT", chx + 116, 436);
+      ctx.fillStyle = C.slate; ctx.font = `700 12px "Segoe UI", sans-serif`;
+      ctx.fillText("PASS 2 · FACT AUDITED", chx + 116, 462);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // MODULE 4: STAGE 3 · HUMAN GOVERNANCE & TWO-STAGE SKILL GATE (14.0 s)
+  // =========================================================================
+  function renderGovernance(t) {
+    drawBg(C.purpleBright);
+
+    // ─── TOP HALF: Human-in-the-Loop Annotation & Simulator Update (0..6.5s) ───
+    const topA = easeOut(seg(t, 0.0, 1.2));
+    ctx.save();
+    ctx.globalAlpha = topA;
+    roundRect(44, 52, 1192, 286, 22, "#FFFFFF", C.purpleBd, 2, true);
+
+    // 1. Verified Report node (left)
+    roundRect(92, 134, 244, 122, 16, C.tealBg, C.teal, 2, true);
+    drawCheck(136, 178, 18, C.green);
+    ctx.fillStyle = C.teal; ctx.font = `800 15px "Segoe UI", sans-serif`;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("VERIFIED REPORT", 164, 178);
+    // Locked padlock pill inside
+    drawPadlock(136, 224, 0.55, C.teal, 1);
+    ctx.fillStyle = C.slate; ctx.font = `700 11.5px "Segoe UI", sans-serif`;
+    ctx.fillText("GRADE LOCKED", 164, 225);
+
+    // 2. Annotation card gliding across (1.4..3.6s)
+    const annP = easeInOut(seg(t, 1.3, 3.2));
+    drawArrow(342, 195, 496, 195, C.purple, 3.5, annP);
+    if (annP > 0.2) {
+      ctx.save();
+      ctx.globalAlpha = topA * easeOut(seg(t, 1.8, 2.8));
+      roundRect(504, 146, 240, 98, 16, C.purpleBg, C.purple, 2.2, true);
+      ctx.fillStyle = C.purple; ctx.font = `800 16px "Segoe UI", sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("ANNOTATION", 624, 182);
+      ctx.fillStyle = C.slate; ctx.font = `700 11.5px "Segoe UI", sans-serif`;
+      ctx.fillText("BOUNDARY / TYRE MARGIN", 624, 210);
+      ctx.restore();
+    }
+
+    // 3. Human Reviewer node (right)
+    const revA = easeOut(seg(t, 2.6, 3.8));
+    drawArrow(750, 195, 900, 195, C.purple, 3.5, revA);
+    ctx.save();
+    ctx.globalAlpha = topA * revA;
+    roundRect(908, 134, 276, 122, 16, "#FFFFFF", C.ink, 2.5, true);
+    // Minimal human silhouette icon
+    ctx.fillStyle = C.ink;
+    ctx.beginPath(); ctx.arc(966, 176, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(966, 222, 24, Math.PI, 0, false); ctx.fill();
+    ctx.fillStyle = C.ink; ctx.font = `800 16px "Segoe UI", sans-serif`;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("HUMAN REVIEWER", 1004, 184);
+    ctx.fillStyle = C.purple; ctx.font = `700 11.5px "Segoe UI", sans-serif`;
+    ctx.fillText("OVERSIGHT LOOP", 1004, 210);
+    ctx.restore();
+
+    // 4. Return arc: Simulator Update (3.8..6.2s)
+    const updP = easeInOut(seg(t, 3.8, 5.8));
+    if (updP > 0.01) {
+      ctx.save();
+      ctx.strokeStyle = C.teal; ctx.lineWidth = 3.2; ctx.setLineDash([10, 7]);
+      ctx.beginPath();
+      const xA = 1046, yA = 132, xB = 214, yB = 132;
+      const curX = lerp(xA, xB, updP);
+      ctx.moveTo(xA, yA);
+      ctx.lineTo(xA, 82);
+      ctx.lineTo(curX, 82);
+      if (updP > 0.94) ctx.lineTo(xB, yB);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      pill(624, 82, "SIMULATOR UPDATE  ←", C.teal, "#FFFFFF", null, 11.5);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // ─── BOTTOM HALF: Two-Stage Skill Gate (5.0..14.0s) ───
+    const botA = easeOut(seg(t, 4.8, 6.0));
+    ctx.save();
+    ctx.globalAlpha = botA;
+    roundRect(44, 366, 1192, 302, 22, "#FFFFFF", C.border, 2, true);
+
+    // 1. Incoming Candidate Skill Pack Cube (left)
+    const packSlide = easeOut(seg(t, 5.2, 6.6));
+    const px = lerp(52, 86, packSlide);
+    roundRect(px, 446, 226, 134, 18, C.purpleBg, C.purple, 2.5, true);
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = C.purpleBright; ctx.lineWidth = 1.5;
+    ctx.strokeRect(px + 10, 456, 206, 114);
+    ctx.setLineDash([]);
+    pill(px + 113, 488, "+ NEW SKILL PACK", C.purple, "#FFFFFF", null, 11);
+    ctx.fillStyle = C.ink; ctx.font = `800 15px "Cascadia Code", Consolas, monospace`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("per-race-tyre-deg", px + 113, 536);
+
+    // 2. Gate 1: Static Rules Scanner (6.4..9.4s)
+    const g1A = easeOut(seg(t, 6.2, 7.2));
+    drawArrow(316, 513, 392, 513, C.purple, 3.5, g1A);
+    roundRect(400, 412, 294, 202, 18, "#F8FAFC", C.teal, 2.2, true);
+    pill(547, 442, "GATE 1 · STATIC RULES", C.tealBg, C.teal, C.tealBd, 12);
+
+    const rules = [
+      { y: 486, lbl: "NO GRADE OVERRIDE" },
+      { y: 530, lbl: "NO EVAL LEAK" },
+      { y: 574, lbl: "NO ROGUE TOOLS" },
+    ];
+    rules.forEach((rl, i) => {
+      const done = t >= 7.2 + i * 0.55;
+      roundRect(422, rl.y - 16, 250, 34, 8, done ? C.tealBg : "#FFFFFF", done ? C.tealBd : C.border, 1.4);
+      if (done) drawCheck(442, rl.y + 1, 10, C.green);
+      ctx.fillStyle = done ? C.teal : C.slate;
+      ctx.font = `800 12px "Segoe UI", sans-serif`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(rl.lbl, 462, rl.y + 1);
+    });
+    // Vertical scan beam on Gate 1 (7.0..8.9s)
+    if (t >= 7.0 && t <= 9.0) {
+      const sx = lerp(420, 672, seg(t, 7.0, 8.9));
+      ctx.strokeStyle = C.tealBright; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(sx, 464); ctx.lineTo(sx, 598); ctx.stroke();
+    }
+
+    // 3. Gate 2: Paired Empirical Eval & Auto-Block Meter (9.0..14.0s)
+    const g2A = easeOut(seg(t, 8.8, 9.8));
+    drawArrow(698, 513, 774, 513, C.teal, 3.5, g2A);
+    roundRect(782, 412, 416, 202, 18, "#FFFFFF", C.purple, 2.4, true);
+    pill(990, 442, "GATE 2 · PAIRED EVAL", C.purpleBg, C.purple, C.purpleBd, 12);
+
+    const barP = easeOut(seg(t, 9.6, 11.8));
+    const baseLineY = 576;
+
+    // Left pair: Baseline (11/12) vs Regression (8/12) -> BLOCKED
+    const hBase = 86 * barP;
+    const hDrop = 58 * barP;
+    roundRect(838, baseLineY - hBase, 46, hBase, 6, C.teal, null);
+    roundRect(896, baseLineY - hDrop, 46, hDrop, 6, C.redBright, null);
+    ctx.fillStyle = C.teal; ctx.font = `800 12px "Segoe UI", sans-serif`; ctx.textAlign = "center";
+    if (barP > 0.4) ctx.fillText("11/12", 861, baseLineY - hBase - 11);
+    ctx.fillStyle = C.red;
+    if (barP > 0.4) ctx.fillText("8/12", 919, baseLineY - hDrop - 11);
+    ctx.fillStyle = C.slate; ctx.font = `700 11px "Segoe UI", sans-serif`;
+    ctx.fillText("CHECKER PASS", 890, 596);
+
+    // Right pair: Coverage (0.73 vs 0.68)
+    const hC1 = 74 * barP;
+    const hC2 = 60 * barP;
+    roundRect(994, baseLineY - hC1, 46, hC1, 6, C.blueBright, null);
+    roundRect(1052, baseLineY - hC2, 46, hC2, 6, C.redBright, null);
+    ctx.fillStyle = C.blue; ctx.font = `800 12px "Segoe UI", sans-serif`;
+    if (barP > 0.4) ctx.fillText("0.73", 1017, baseLineY - hC1 - 11);
+    ctx.fillStyle = C.red;
+    if (barP > 0.4) ctx.fillText("0.68", 1075, baseLineY - hC2 - 11);
+    ctx.fillStyle = C.slate; ctx.font = `700 11px "Segoe UI", sans-serif`;
+    ctx.fillText("COVERAGE", 1046, 596);
+
+    // Gate verdict stamp (11.6..14.0s)
+    const vPop = easeOut(seg(t, 11.4, 12.4));
+    if (vPop > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = vPop;
+      drawCross(1148, 514, 24, C.red);
+      pill(1148, 558, "NO DROP", C.redBg, C.red, C.redBd, 10.5);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // Export deterministic hook for CDP recorder
+  window.renderModuleAt = (modName, tSec) => {
+    if (modName === "simulator") renderSimulator(tSec);
+    else if (modName === "mcp_wall") renderMcpWall(tSec);
+    else if (modName === "multi_agent") renderMultiAgent(tSec);
+    else if (modName === "governance") renderGovernance(tSec);
+    return true;
+  };
+
+  // Interactive preview if opened directly in browser (?mod=simulator)
+  const params = new URLSearchParams(location.search);
+  const capture = params.get("capture") === "1";
+  const mod = params.get("mod") || "simulator";
+  const durMap = { simulator: 16, mcp_wall: 12, multi_agent: 14, governance: 14 };
+  if (!capture) {
+    const start = performance.now();
+    const dur = durMap[mod] || 14;
+    function loop(now) {
+      const t = ((now - start) / 1000) % dur;
+      window.renderModuleAt(mod, t);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  } else {
+    window.renderModuleAt(mod, 0);
+  }
+})();
+</script>
+</body>
+</html>

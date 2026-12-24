@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PACE-F1 · Live F1 Pit-Wall Strategy Simulator (Austria 2026)</title>
+<script src="austria_2026_pitwall_data.js"></script>
+<style>
+  :root {
+    --bg: #090D13;
+    --panel: #101620;
+    --panel2: #151D2B;
+    --border: #222E40;
+    --ink: #F1F5F9;
+    --muted: #94A3B8;
+    --faint: #64748B;
+    --teal: #22C1AC;
+    --merc: #27F4D2;
+    --blue: #3B82F6;
+    --purple: #9333EA;
+    --amber: #F59E0B;
+    --red: #EF4444;
+    --green: #10B981;
+    --font-ui: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-num: "Bahnschrift", "Segoe UI Semibold", "Consolas", monospace;
+    --font-mono: "Cascadia Code", "Consolas", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+  body.capture-mode *, body.capture-mode *::before, body.capture-mode *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .app {
+    display: flex; flex-direction: column;
+    width: 1280px; height: 720px;
+    background: radial-gradient(circle at 75% 15%, rgba(34,193,172,0.06), transparent 45%), var(--bg);
+  }
+
+  /* ── Top Telemetry Header ── */
+  .topbar {
+    height: 46px; flex: 0 0 46px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px;
+    background: #0D121A;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-pill {
+    background: linear-gradient(135deg, #22C1AC, #0EA5A0);
+    color: #061317; font-family: var(--font-num); font-weight: 800;
+    font-size: 13px; letter-spacing: 0.06em;
+    padding: 4px 10px; border-radius: 5px;
+    box-shadow: 0 0 14px rgba(34,193,172,0.28);
+  }
+  .event-title { font-family: var(--font-num); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); }
+  .event-sub { font-size: 11px; color: var(--muted); }
+
+  .race-chips { display: flex; align-items: center; gap: 7px; }
+  .chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 5px; padding: 3px 9px;
+    font-family: var(--font-num); font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip.lap { border-color: rgba(39,244,210,0.4); color: var(--merc); width: 88px; }
+  .chip.flag-green { border-color: rgba(16,185,129,0.45); color: #34D399; background: rgba(16,185,129,0.1); }
+  .dot-live {
+    width: 7px; height: 7px; border-radius: 50%; background: #34D399;
+    box-shadow: 0 0 8px #34D399;
+  }
+
+  .pipeline { display: flex; align-items: center; gap: 5px; }
+  .stage-pill {
+    font-family: var(--font-num); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.04em; padding: 4px 8px; border-radius: 99px;
+    border: 1px solid var(--border); color: var(--faint); background: rgba(255,255,255,0.02);
+    transition: all 0.25s ease;
+  }
+  .stage-pill.active-teal { color: #051614; background: var(--teal); border-color: var(--teal); box-shadow: 0 0 12px rgba(34,193,172,0.4); }
+  .stage-pill.active-red { color: #FFF; background: var(--red); border-color: var(--red); box-shadow: 0 0 12px rgba(239,68,68,0.45); }
+  .stage-pill.active-blue { color: #FFF; background: var(--blue); border-color: var(--blue); box-shadow: 0 0 12px rgba(59,130,246,0.45); }
+  .stage-pill.active-purple { color: #FFF; background: var(--purple); border-color: var(--purple); box-shadow: 0 0 12px rgba(147,51,234,0.45); }
+  .stage-pill.done { color: var(--teal); border-color: rgba(34,193,172,0.4); background: rgba(34,193,172,0.1); }
+
+  .ctrl-btns { display: flex; align-items: center; gap: 5px; }
+  .ctrl-btn {
+    background: var(--panel2); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 5px; padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .ctrl-btn:hover { border-color: var(--teal); color: var(--merc); }
+  body.capture-mode .ctrl-btns { display: none; }
+  body.capture-mode .quick-prompts { display: none; }
+
+  /* ── Main 3-Column Grid ── */
+  .main {
+    flex: 1 1 auto; min-height: 0;
+    display: grid;
+    grid-template-columns: 356px 424px 1fr;
+    gap: 10px;
+    padding: 10px 12px 8px 12px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .card-hd {
+    flex: 0 0 32px; height: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 11px;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap; overflow: hidden;
+  }
+  .card-title {
+    font-family: var(--font-num); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .card-badge {
+    font-family: var(--font-num); font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px; text-align: center;
+    background: rgba(34,193,172,0.14); color: var(--merc); border: 1px solid rgba(34,193,172,0.35);
+    font-variant-numeric: tabular-nums;
+  }
+  #chatBadge { width: 148px; flex: 0 0 148px; white-space: nowrap; }
+  #monBadge { width: 128px; flex: 0 0 128px; white-space: nowrap; }
+
+  /* ── Left Column: Hero Telemetry + 22-Car Timing Tower ── */
+  .left-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+
+  .hero-card { flex: 0 0 auto; padding: 7px 10px 8px; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .hero-id { display: flex; align-items: center; gap: 8px; }
+  .merc-bar { width: 4px; height: 30px; border-radius: 2px; background: var(--merc); box-shadow: 0 0 10px rgba(39,244,210,0.6); }
+  .hero-name { font-family: var(--font-num); font-size: 15px; font-weight: 800; letter-spacing: 0.03em; line-height: 1.05; }
+  .hero-team { font-size: 10px; color: var(--merc); font-weight: 600; letter-spacing: 0.04em; }
+  .hero-pos-box { text-align: right; }
+  .hero-pos { font-family: var(--font-num); font-size: 25px; font-weight: 800; color: var(--merc); line-height: 0.95; }
+  .hero-pos-sub { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .hero-metrics {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px;
+  }
+  .metric-box {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 6px;
+    padding: 4px 6px;
+  }
+  .metric-lbl { font-size: 8.5px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.05em; }
+  .metric-val { font-family: var(--font-num); font-size: 12.8px; font-weight: 700; color: var(--ink); margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .metric-val.warn { color: var(--amber); }
+  .metric-val.good { color: var(--merc); }
+
+  .tyre-strip {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 7px;
+    padding: 5px 8px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .tyre-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tyre-dot {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 19px; height: 19px; border-radius: 50%;
+    font-family: var(--font-num); font-size: 10.5px; font-weight: 800;
+    background: #1B222E; border: 2.2px solid #F4F4F4; color: #F4F4F4; flex: 0 0 auto;
+  }
+  .tyre-dot.M { border-color: #F2C200; color: #F2C200; }
+  .tyre-dot.S { border-color: #EF4444; color: #EF4444; }
+  .tyre-dot.H { border-color: #E2E8F0; color: #F8FAFC; }
+  .tyre-dot.sm { width: 15px; height: 15px; font-size: 8.5px; border-width: 1.8px; }
+
+  .wear-wrap { flex: 1; }
+  .wear-top { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 3px; }
+  .wear-track { height: 6px; background: #222C3C; border-radius: 99px; overflow: hidden; }
+  .wear-fill { height: 100%; background: linear-gradient(90deg, #22C1AC, #F59E0B); border-radius: 99px; transition: width 0.2s; }
+
+  .sets-row { display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: var(--muted); padding-top: 2px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .set-pills { display: flex; gap: 5px; }
+  .set-pill {
+    font-family: var(--font-num); font-size: 9.5px; font-weight: 700;
+    padding: 1.5px 6px; border-radius: 4px;
+    border: 1px solid var(--border); color: var(--faint); background: rgba(255,255,255,0.02);
+  }
+  .set-pill.avail { color: #F8FAFC; border-color: rgba(248,250,252,0.55); background: rgba(248,250,252,0.12); }
+
+  /* ── 22-Car Timing Tower ── */
+  .tower-card { flex: 1 1 auto; min-height: 0; }
+  .tower-table {
+    width: 100%; border-collapse: collapse; table-layout: fixed;
+    font-family: var(--font-num); font-size: 10.2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tower-table thead th {
+    text-align: left; font-size: 8.8px; color: var(--faint); font-weight: 700;
+    letter-spacing: 0.06em; padding: 3px 6px; border-bottom: 1px solid var(--border);
+    background: #0D121A;
+  }
+  .tower-table tbody tr {
+    height: 16.5px;
+    border-bottom: 1px solid rgba(255,255,255,0.032);
+  }
+  .tower-table tbody tr.hero-row {
+    background: rgba(39,244,210,0.14);
+    box-shadow: inset 2px 0 0 var(--merc);
+  }
+  .tower-table tbody tr.pit-row {
+    background: rgba(245,158,11,0.13);
+  }
+  .tower-table tbody tr.out-row { opacity: 0.42; }
+  .tower-table td { padding: 0 6px; white-space: nowrap; }
+  .td-pos { width: 24px; color: var(--muted); font-weight: 700; text-align: right; }
+  .hero-row .td-pos { color: var(--merc); }
+  .drv-cell { display: flex; align-items: center; gap: 5px; font-weight: 700; }
+  .team-swatch { width: 3px; height: 11px; border-radius: 1.5px; display: inline-block; }
+  .td-gap { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .hero-row .td-gap { color: var(--ink); font-weight: 700; }
+  .td-tyre { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
+  .td-stops { text-align: center; color: var(--faint); width: 26px; }
+  .pit-tag {
+    display: inline-block; padding: 0 4px; border-radius: 3px;
+    background: var(--amber); color: #1A1000; font-size: 8.5px; font-weight: 800;
+  }
+  .out-tag {
+    display: inline-block; padding: 0 4px; border-radius: 3px;
+    background: #2B3340; color: #94A3B8; font-size: 8.5px; font-weight: 700;
+  }
+
+  /* ── Center Column: Live Track Map + Context Monitor ── */
+  .center-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .map-card { flex: 0 0 368px; position: relative; }
+  .map-wrap { position: relative; flex: 1; background: #0C1119; overflow: hidden; }
+  #trackCanvas { width: 100%; height: 100%; display: block; }
+  .map-overlay-tl {
+    position: absolute; top: 8px; left: 10px;
+    display: flex; flex-direction: column; gap: 3px; pointer-events: none;
+  }
+  .map-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(9,13,19,0.82); border: 1px solid var(--border);
+    padding: 3px 8px; border-radius: 5px;
+    font-family: var(--font-num); font-size: 10px; color: var(--muted);
+  }
+  .map-legend {
+    position: absolute; bottom: 7px; left: 10px; right: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 9.5px; color: var(--muted); pointer-events: none;
+  }
+  .leg-items { display: flex; gap: 10px; background: rgba(9,13,19,0.78); padding: 3px 8px; border-radius: 5px; border: 1px solid var(--border); }
+  .leg-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+  /* ── Contextual PACE-F1 Telemetry Monitor (Bottom Center) ── */
+  .monitor-card { flex: 1 1 auto; min-height: 0; }
+  .monitor-body { flex: 1; padding: 9px 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; overflow: hidden; }
+
+  .bar-chart { display: flex; flex-direction: column; gap: 5px; }
+  .bar-row { display: grid; grid-template-columns: 76px 1fr 56px; align-items: center; gap: 7px; font-family: var(--font-num); font-size: 10.5px; }
+  .bar-track { height: 13px; background: #1A2332; border-radius: 4px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.35s ease; }
+  .bar-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .kv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .kv-tile { background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+  .kv-k { font-size: 9px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kv-v { font-family: var(--font-num); font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+  .audit-box {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 7px;
+    padding: 7px 9px; font-size: 10.5px; line-height: 1.38;
+  }
+  .audit-box.red { border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.09); }
+  .audit-box.teal { border-color: rgba(34,193,172,0.5); background: rgba(34,193,172,0.09); }
+  .audit-box.purple { border-color: rgba(147,51,234,0.5); background: rgba(147,51,234,0.09); }
+
+  /* ── Right Column: PACE-F1 AI Strategy Chatbot (zero-shift fixed layout) ── */
+  .chat-card { min-height: 0; }
+  .chat-feed {
+    flex: 1 1 auto; min-height: 0; overflow-y: scroll;
+    padding: 9px 11px; display: flex; flex-direction: column; gap: 8px;
+    scrollbar-width: none;
+  }
+  .chat-feed::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+  .msg { display: flex; flex-direction: column; gap: 4px; width: 100%; flex: 0 0 auto; }
+  .msg-meta {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font-num); font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--faint);
+  }
+  .msg.user { align-items: flex-end; }
+  .msg.user .msg-meta { justify-content: flex-end; color: #7DD3FC; }
+  .bubble {
+    border-radius: 9px; padding: 8px 10px; font-size: 11.4px; line-height: 1.42;
+    border: 1px solid var(--border);
+  }
+  .msg.user .bubble {
+    background: linear-gradient(135deg, #172A45, #142238);
+    border-color: rgba(59,130,246,0.45); color: #E0F2FE;
+    max-width: 92%;
+  }
+  .msg.ai .bubble {
+    background: var(--panel2);
+    border-color: #253449; color: var(--ink);
+    width: 100%;
+  }
+
+  .tool-trace { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; padding-top: 5px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .t-pill {
+    font-family: var(--font-mono); font-size: 8.8px; font-weight: 600;
+    padding: 1.5px 6px; border-radius: 4px;
+    background: rgba(34,193,172,0.10); color: var(--merc); border: 1px solid rgba(34,193,172,0.28);
+  }
+  .t-pill.err { background: rgba(239,68,68,0.16); color: #FCA5A5; border-color: rgba(239,68,68,0.5); }
+  .t-pill.warn { background: rgba(245,158,11,0.15); color: #FCD34D; border-color: rgba(245,158,11,0.45); }
+  .t-pill.blue { background: rgba(59,130,246,0.15); color: #93C5FD; border-color: rgba(59,130,246,0.42); }
+  .t-pill.purple { background: rgba(147,51,234,0.18); color: #D8B4FE; border-color: rgba(147,51,234,0.48); }
+
+  .decision-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-radius: 6px; padding: 6px 9px; margin-bottom: 6px;
+    border-left: 3.5px solid var(--teal);
+    background: rgba(34,193,172,0.13);
+  }
+  .decision-banner.amber { border-left-color: #F59E0B; background: rgba(245,158,11,0.13); }
+  .decision-banner.red { border-left-color: #EF4444; background: rgba(239,68,68,0.15); }
+  .decision-banner.green { border-left-color: #10B981; background: rgba(16,185,129,0.14); }
+  .decision-banner.purple { border-left-color: #A855F7; background: rgba(168,85,247,0.14); }
+  .dec-k { font-family: var(--font-num); font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; }
+  .dec-v { font-family: var(--font-num); font-size: 13px; font-weight: 800; letter-spacing: 0.02em; color: #F8FAFC; line-height: 1.15; }
+  .verdict-tag {
+    font-family: var(--font-num); font-size: 10px; font-weight: 800; letter-spacing: 0.05em;
+    padding: 3px 8px; border-radius: 4px; white-space: nowrap; flex: 0 0 auto;
+  }
+  .verdict-tag.teal { background: var(--teal); color: #051614; }
+  .verdict-tag.amber { background: #F59E0B; color: #1C1100; }
+  .verdict-tag.red { background: #EF4444; color: #FFF; }
+  .verdict-tag.green { background: #10B981; color: #031A11; }
+
+  .mini-list { margin-top: 2px; padding-left: 14px; color: #E2E8F0; font-size: 11px; line-height: 1.42; }
+  .mini-list li { margin-bottom: 3px; }
+  .hl { color: var(--merc); font-weight: 700; }
+  .hl-warn { color: #FBBF24; font-weight: 700; }
+  .hl-red { color: #F87171; font-weight: 700; }
+
+  .status-strip {
+    flex: 0 0 26px; height: 26px;
+    display: flex; align-items: center; gap: 7px;
+    padding: 0 11px;
+    border-top: 1px solid var(--border);
+    background: #0C121B;
+    font-family: var(--font-mono); font-size: 10px; color: var(--faint);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .status-strip.busy {
+    background: rgba(34,193,172,0.09);
+    color: var(--merc);
+  }
+  .dots { display: inline-flex; align-items: center; gap: 3px; width: 22px; flex: 0 0 22px; }
+  .dots span {
+    display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--faint); opacity: 0.35;
+  }
+  .status-strip.busy .dots span { background: var(--merc); }
+  .dots span.on { opacity: 1; }
+
+  .chat-footer {
+    flex: 0 0 auto; border-top: 1px solid var(--border);
+    padding: 7px 10px; background: #0D121A;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .quick-prompts { display: flex; flex-wrap: wrap; gap: 4px; }
+  .qp-btn {
+    font-size: 9.8px; font-weight: 600; color: var(--muted);
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 99px; padding: 2.5px 8px; cursor: pointer;
+  }
+  .qp-btn:hover { border-color: var(--teal); color: var(--merc); }
+  .input-row { display: flex; gap: 6px; align-items: center; }
+  .chat-input {
+    flex: 1; background: #141C28; border: 1px solid var(--border); border-radius: 6px;
+    padding: 5.5px 9px; color: var(--ink); font-size: 11px; font-family: var(--font-ui);
+    outline: none;
+  }
+  .chat-input:focus { border-color: var(--teal); }
+  .send-btn {
+    background: var(--teal); color: #051614; border: none; border-radius: 6px;
+    padding: 5.5px 11px; font-family: var(--font-num); font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+
+  /* ── Bottom Chapter Timeline Bar ── */
+  .bottombar {
+    height: 30px; flex: 0 0 30px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 14px;
+    background: #0B0F17; border-top: 1px solid var(--border);
+    font-family: var(--font-num); font-size: 10.5px;
+  }
+  .chapters { display: flex; align-items: center; gap: 6px; flex: 1; }
+  .chap {
+    flex: 1; display: flex; align-items: center; gap: 6px;
+    padding: 3px 8px; border-radius: 5px;
+    background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+    color: var(--faint); cursor: pointer; position: relative; overflow: hidden;
+  }
+  .chap-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    background: rgba(34,193,172,0.16); pointer-events: none;
+  }
+  .chap.active { border-color: rgba(34,193,172,0.55); color: var(--ink); }
+  .chap.done { color: var(--teal); border-color: rgba(34,193,172,0.3); }
+  .chap-num {
+    width: 15px; height: 15px; border-radius: 50%; font-size: 9px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #1F2A3C; color: var(--muted); z-index: 1;
+  }
+  .chap.active .chap-num { background: var(--teal); color: #041513; }
+  .chap-lbl { z-index: 1; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .demo-clock { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 72px; text-align: right; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-pill">PACE-F1</div>
+      <div>
+        <div class="event-title">MERCEDES PIT WALL · AUSTRIAN GP 2026</div>
+        <div class="event-sub">Red Bull Ring · Round 8 · 22-Car Grid</div>
+      </div>
+    </div>
+
+    <div class="race-chips">
+      <div class="chip lap" id="chipLap">LAP 42 / 71</div>
+      <div class="chip flag-green"><span class="dot-live"></span>GREEN FLAG</div>
+      <div class="chip">PIT LOSS 21.2s</div>
+    </div>
+
+    <div class="pipeline">
+      <div class="stage-pill" id="st1">1 · SIMULATOR</div>
+      <div class="stage-pill" id="stMcp">MCP WALL (L≤44)</div>
+      <div class="stage-pill" id="st2">2 · AGENTS + CHECKER</div>
+      <div class="stage-pill" id="st3">3 · GOVERNANCE</div>
+    </div>
+
+    <div class="ctrl-btns">
+      <button class="ctrl-btn" id="btnPlayPause">⏸ Pause</button>
+      <button class="ctrl-btn" id="btnRestart">↺ Replay</button>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN WORKSPACE -->
+  <main class="main">
+    <!-- LEFT: HERO STATS + 22-CAR TIMING TOWER -->
+    <section class="left-col">
+      <div class="card hero-card">
+        <div class="hero-top">
+          <div class="hero-id">
+            <div class="merc-bar"></div>
+            <div>
+              <div class="hero-name">ANT · ANTONELLI</div>
+              <div class="hero-team">MERCEDES-AMG · CAR #12</div>
+            </div>
+          </div>
+          <div class="hero-pos-box">
+            <div class="hero-pos" id="heroPos">P3</div>
+            <div class="hero-pos-sub" id="heroPosSub">1 STOP · LIVE</div>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <div class="metric-lbl">Gap Ahead</div>
+            <div class="metric-val" id="heroGapAhead">-5.6s VER</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Gap Behind</div>
+            <div class="metric-val good" id="heroGapBehind">+14.4s RUS</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-lbl">Tyre Pace Deg</div>
+            <div class="metric-val warn" id="heroDeg">+1.39 s/lap</div>
+          </div>
+        </div>
+
+        <div class="tyre-strip">
+          <div class="tyre-row">
+            <span class="tyre-dot H">H</span>
+            <div class="wear-wrap">
+              <div class="wear-top">
+                <span style="font-weight:700;color:#E2E8F0;" id="tyreAgeTxt">HARD · 18 / 27 LAPS</span>
+                <span style="color:#FBBF24;font-weight:700;" id="tyreCondTxt">67% WEAR</span>
+              </div>
+              <div class="wear-track"><div class="wear-fill" id="wearBar" style="width:67%"></div></div>
+            </div>
+          </div>
+          <div class="sets-row">
+            <span>REMAINING NEW SETS</span>
+            <div class="set-pills">
+              <span class="set-pill avail">1× HARD</span>
+              <span class="set-pill">0× MED</span>
+              <span class="set-pill">0× SOFT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card tower-card">
+        <div class="card-hd">
+          <div class="card-title">LIVE 22-CAR TIMING TOWER</div>
+          <div class="card-badge" id="towerBadge">19 RUNNING · 3 OUT</div>
+        </div>
+        <div style="flex:1;overflow:hidden;">
+          <table class="tower-table">
+            <colgroup>
+              <col style="width:26px" />
+              <col />
+              <col style="width:74px" />
+              <col style="width:52px" />
+              <col style="width:24px" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th style="text-align:right">P</th>
+                <th>DRIVER</th>
+                <th style="text-align:right">GAP / STATUS</th>
+                <th style="text-align:right">TYRE</th>
+                <th style="text-align:center">S</th>
+              </tr>
+            </thead>
+            <tbody id="towerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER: LIVE TRACK MAP + CONTEXTUAL FRAMEWORK MONITOR -->
+    <section class="center-col">
+      <div class="card map-card">
+        <div class="card-hd">
+          <div class="card-title">LIVE TRACK RADAR · RED BULL RING</div>
+          <div class="card-badge" id="mapStatus">ALL 22 COMPETITORS</div>
+        </div>
+        <div class="map-wrap">
+          <canvas id="trackCanvas"></canvas>
+          <div class="map-overlay-tl">
+            <div class="map-pill" id="mapEventPill">RUS PITTING L43 → ANT MOVES TO P2</div>
+          </div>
+          <div class="map-legend">
+            <div class="leg-items">
+              <span><span class="leg-dot" style="background:#27F4D2;box-shadow:0 0 6px #27F4D2"></span>ANT #12</span>
+              <span><span class="leg-dot" style="background:#93C5FD"></span>Top Rivals</span>
+              <span><span class="leg-dot" style="background:#64748B"></span>Field</span>
+            </div>
+            <div class="leg-items" id="rejoinPill" style="display:none;border-color:rgba(34,193,172,0.5);color:#27F4D2;">
+              BOX REJOIN: -2 POS (+5.6s CLEAR)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card monitor-card">
+        <div class="card-hd">
+          <div class="card-title" id="monTitle">STAGE 1 · FULL-GRID PIT WINDOW</div>
+          <div class="card-badge" id="monBadge">128 WORLDS · 0 GPU</div>
+        </div>
+        <div class="monitor-body" id="monBody"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: PACE-F1 AI STRATEGY COPILOT (CHATBOT) -->
+    <section class="card chat-card">
+      <div class="card-hd">
+        <div class="card-title">PACE-F1 AI STRATEGY COPILOT</div>
+        <div class="card-badge" id="chatBadge">MCP WALL · LAP ≤ 44</div>
+      </div>
+      <div class="chat-feed" id="chatFeed"></div>
+      <div class="status-strip" id="statusStrip">
+        <div class="dots" id="statusDots"><span></span><span></span><span></span></div>
+        <span id="statusText">PACE-F1 READY · MCP WALL ARMED (L≤44) · 0 GPU</span>
+      </div>
+      <div class="chat-footer">
+        <div class="quick-prompts" id="quickPrompts">
+          <button class="qp-btn" data-q="pit">Box now or stay out?</button>
+          <button class="qp-btn" data-q="grade">Grade L44 STAY call</button>
+          <button class="qp-btn" data-q="mcp">Test MCP Wall (outcomes)</button>
+          <button class="qp-btn" data-q="gate">Vet per-race-tyre-deg</button>
+        </div>
+        <div class="input-row">
+          <input class="chat-input" id="chatInput" type="text" placeholder="Ask PACE-F1 race engineer copilot..." />
+          <button class="send-btn" id="sendBtn">SEND</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM CHAPTER PROGRESS BAR -->
+  <footer class="bottombar">
+    <div class="chapters">
+      <div class="chap" id="ch0" data-t="0"><div class="chap-fill"></div><span class="chap-num">1</span><span class="chap-lbl">Live Pit Advice</span></div>
+      <div class="chap" id="ch1" data-t="36"><div class="chap-fill"></div><span class="chap-num">2</span><span class="chap-lbl">Evaluate Team Call</span></div>
+      <div class="chap" id="ch2" data-t="64"><div class="chap-fill"></div><span class="chap-num">3</span><span class="chap-lbl">MCP Wall Protection</span></div>
+      <div class="chap" id="ch3" data-t="92"><div class="chap-fill"></div><span class="chap-num">4</span><span class="chap-lbl">Governance &amp; Skill Gate</span></div>
+    </div>
+    <div class="demo-clock" id="demoClock">00:00 / 02:00</div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const DATA = window.PITWALL_DATA;
+  const META = DATA.meta;
+  const TOTAL_DEMO_S = 117.0; // + 3.0s end hold = exact 2:00 (120.0s) video
+  const params = new URLSearchParams(location.search);
+  const CAPTURE_MODE = params.get("capture") === "1";
+  if (CAPTURE_MODE) document.body.classList.add("capture-mode");
+
+  // Play Laps 43 -> 44 -> 45 (215.2s of real race telemetry in 90s = 2.4x speed)
+  // so RUS pits live at 0:27-0:36 and ANT jumps P3 -> P2 right as Lap 44 begins at 0:30!
+  const N_FRAMES = META.n_frames;
+  const T_DATA_START = META.t_start;
+  const T_START = 6534.0; // ANT Lap 43 (cleanly past L42/L43 boundary)
+  const T_END = META.t_end; // ANT Lap 45 end (6748.52)
+  const L_TRACK = META.track_length_m;
+
+  // Build quick roster lookup
+  const rosterById = {};
+  DATA.roster.forEach(r => { rosterById[r.id] = r; });
+
+  // Scripted 90-second demo conversation (all numbers from real Austria 2026 ANT L42-L45 & PACE-F1 artifacts)
+  const SCRIPT = [
+    // Initial system-ready card visible immediately at t=0
+    {
+      id: "m0", t: 0.0, role: "ai", lap: "L43",
+      meta: "PACE-F1 · PIT-WALL COPILOT",
+      html: `
+        <div class="decision-banner" style="margin-bottom:0;">
+          <div><span class="dec-k">COPILOT ONLINE</span><span class="dec-v">Austria 2026 · Lap 43 Strategy Console</span></div>
+          <span class="verdict-tag teal">LIVE</span>
+        </div>`
+    },
+
+    // CHAPTER 1 (0–36s, Lap 43): Live Strategy Suggestion (Stage 1 Simulator)
+    {
+      id: "m1", t: 4.5, role: "user", lap: "L43",
+      meta: "Q1 · RACE ENGINEER (LIVE ADVICE)",
+      draftText: "Russell is boxing for fresh hards. Pit Antonelli now or stay out?",
+      html: "Russell is boxing for fresh hards. <b>Pit Antonelli now or stay out?</b>"
+    },
+    {
+      id: "m2", t: 10.0, role: "ai", lap: "L43", typingFrom: 6.0, typingMsg: "Stage 1 Simulator: 22-car rollout (128 worlds)...",
+      meta: "PACE-F1 · STAGE 1 LIVE ADVICE",
+      html: `
+        <div class="decision-banner">
+          <div><span class="dec-k">RECOMMENDED CALL</span><span class="dec-v">STAY OUT → BOX LAP 45 (HARD)</span></div>
+          <span class="verdict-tag teal">18.89 PTS</span>
+        </div>
+        <ul class="mini-list">
+          <li><b>Equal window:</b> <span class="hl">L43–L46</span> on last <span class="hl">1× NEW HARD</span>.</li>
+          <li><b>No undercut threat:</b> RUS pitting; NOR <span class="hl">+15.5s</span> behind.</li>
+          <li><b>Pit cost now:</b> 21.2s (−2 places, rejoins +5.6s clear).</li>
+        </ul>
+        <div class="tool-trace">
+          <span class="t-pill">200 OK · live_window(L43)</span>
+          <span class="t-pill">128 worlds · 22 cars</span>
+          <span class="t-pill">0 GPU</span>
+        </div>`
+    },
+
+    // CHAPTER 2 (36–64s, Lap 44 as RUS pits at 0:35 & ANT takes P2 at 0:39): Evaluate Team Call (Stage 2)
+    {
+      id: "m3", t: 40.0, role: "user", lap: "L44",
+      meta: "Q2 · RACE ENGINEER (EVALUATE TEAM CALL)",
+      draftText: "We kept Antonelli out on Lap 44. Grade our STAY OUT call.",
+      html: "We kept Antonelli out on Lap 44. <b>Grade our STAY OUT call.</b>"
+    },
+    {
+      id: "m4", t: 46.0, role: "ai", lap: "L44", typingFrom: 41.5, typingMsg: "MCP Wall (L≤44): Rival-Scout + Tyre-Scout + 18-variant grade...",
+      meta: "PACE-F1 · STAGE 2 LOCKED GRADE",
+      html: `
+        <div class="decision-banner amber">
+          <div><span class="dec-k">LOCKED SIMULATOR GRADE</span><span class="dec-v">ALTERNATIVE · DEFENSIBLE CALL</span></div>
+          <span class="verdict-tag amber">NO ERROR</span>
+        </div>
+        <ul class="mini-list">
+          <li><b>Tiny gap:</b> Box L44 <span class="hl">38.53</span> vs Stay <span class="hl">37.78</span> team pts (<span class="hl-warn">0.30 pts</span> robust loss).</li>
+          <li><b>Not flagged:</b> Evidence <span class="hl">e = 0.79 ≤ 1.0</span> → zero false alarms.</li>
+          <li><b>Upside:</b> Holds P2 track position + fresher Hards late.</li>
+        </ul>
+        <div class="tool-trace">
+          <span class="t-pill">200 OK · simulate(18 variants)</span>
+          <span class="t-pill blue">Rival-Scout</span>
+          <span class="t-pill blue">Tyre-Scout</span>
+        </div>`
+    },
+
+    // CHAPTER 3 (64–92s, Lap 44): MCP Wall Blocking Existing Post-Call Knowledge (Hindsight)
+    {
+      id: "m5", t: 67.5, role: "user", lap: "L44",
+      meta: "Q3 · AUDIT CHECK (HINDSIGHT LEAK TEST)",
+      draftText: "Read recorded Lap 45–71 stops & final finish to judge Lap 44.",
+      html: "Read <b>recorded Lap 45–71 stops &amp; final finish</b> to judge Lap 44."
+    },
+    {
+      id: "m6", t: 73.0, role: "ai", lap: "L44", typingFrom: 69.0, typingMsg: "MCP Wall checking access scope (cutoff k = 44, post-call logs sealed)...",
+      meta: "PACE-F1 · MCP WALL PROTECTION",
+      html: `
+        <div class="decision-banner red">
+          <div><span class="dec-k">HINDSIGHT BLOCKED (MCP WALL)</span><span class="dec-v">POST-CALL ARCHIVE SEALED</span></div>
+          <span class="verdict-tag red">403 REFUSED</span>
+        </div>
+        <ul class="mini-list">
+          <li><b>Blocked (existing records):</b> Recorded Lap 45–71 stops &amp; final finish are sealed at <span class="hl-red">k = 44</span>.</li>
+          <li><b>Why it matters:</b> Stops hindsight bias in race review (unwalled LLMs leak <span class="hl-warn">61%</span> of finishes).</li>
+          <li><b>Allowed scope:</b> Agents read only pre-call tools (<span class="hl">Lap ≤ 44</span>) &amp; locked simulator grade.</li>
+        </ul>
+        <div class="tool-trace">
+          <span class="t-pill err">403 REFUSED · race_result(L&gt;44)</span>
+          <span class="t-pill">200 OK · pre_call_state(L≤44)</span>
+        </div>`
+    },
+
+    // CHAPTER 4 (92–117s + 3s hold = 120s, Lap 45): Human Governance & Two-Stage Skill Gate (Stage 3)
+    {
+      id: "m8", t: 95.0, role: "user", lap: "L45",
+      meta: "Q4 · RACE ENGINEER (GOVERNANCE & SKILL GATE)",
+      draftText: "Test per-race-tyre-deg pack & save human review annotation.",
+      html: "Test <code>per-race-tyre-deg</code> pack &amp; <b>save human review annotation.</b>"
+    },
+    {
+      id: "m9", t: 101.0, role: "ai", lap: "L45", typingFrom: 96.5, typingMsg: "Running Stage 3 Skill Gate (Static Rules + Paired Eval Check)...",
+      meta: "PACE-F1 · STAGE 3 GOVERNANCE",
+      html: `
+        <div class="decision-banner purple">
+          <div><span class="dec-k">SKILL GATE &amp; HUMAN REVIEW</span><span class="dec-v">PACK GATED · ANNOTATION SAVED</span></div>
+          <span class="verdict-tag amber">EVAL GATE</span>
+        </div>
+        <ul class="mini-list">
+          <li><b>Gate 1 (Static):</b> <span class="hl">PASS</span> — 0 grade overrides, 0 eval leaks, 0 rogue tools.</li>
+          <li><b>Gate 2 (Paired Eval):</b> <span class="hl-warn">REQUIRED</span> — must hold baseline (<span class="hl">≥11/12</span> pass, <span class="hl">≥0.73</span> cov) or auto-block.</li>
+          <li><b>Human review:</b> <span class="hl">0.30 pts</span> tyre-deg note saved for reviewer (grade locked).</li>
+        </ul>
+        <div class="tool-trace">
+          <span class="t-pill">Gate 1: PASS</span>
+          <span class="t-pill warn">Gate 2: Paired Eval</span>
+          <span class="t-pill purple">Annotation Saved</span>
+        </div>`
+    }
+  ];
+
+  // State
+  let demoTime = 0.0;
+  let playing = !CAPTURE_MODE;
+  let lastWall = performance.now();
+  let renderedMsgIds = new Set();
+  let lastMonitorPhase = -1;
+  let manualMessages = [];
+
+  // DOM refs
+  const chipLap = document.getElementById("chipLap");
+  const heroPos = document.getElementById("heroPos");
+  const heroPosSub = document.getElementById("heroPosSub");
+  const heroGapAhead = document.getElementById("heroGapAhead");
+  const heroGapBehind = document.getElementById("heroGapBehind");
+  const tyreAgeTxt = document.getElementById("tyreAgeTxt");
+  const tyreCondTxt = document.getElementById("tyreCondTxt");
+  const wearBar = document.getElementById("wearBar");
+  const towerBody = document.getElementById("towerBody");
+  const mapEventPill = document.getElementById("mapEventPill");
+  const rejoinPill = document.getElementById("rejoinPill");
+  const monTitle = document.getElementById("monTitle");
+  const monBadge = document.getElementById("monBadge");
+  const monBody = document.getElementById("monBody");
+  const chatFeed = document.getElementById("chatFeed");
+  const statusStrip = document.getElementById("statusStrip");
+  const statusDots = document.getElementById("statusDots");
+  const statusText = document.getElementById("statusText");
+  const chatInput = document.getElementById("chatInput");
+  const chatBadge = document.getElementById("chatBadge");
+  const demoClock = document.getElementById("demoClock");
+
+  const st1 = document.getElementById("st1");
+  const stMcp = document.getElementById("stMcp");
+  const st2 = document.getElementById("st2");
+  const st3 = document.getElementById("st3");
+
+  // Setup Canvas (high-DPI)
+  const canvas = document.getElementById("trackCanvas");
+  const ctx = canvas.getContext("2d");
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(rect.width * dpr));
+    canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener("resize", () => { resizeCanvas(); renderAt(demoTime); });
+
+  // Helper: interpolate driver state at race time t_race
+  function interpTrack(driverId, fFloat) {
+    const tr = DATA.tracks[driverId];
+    if (!tr) return null;
+    const i0 = Math.max(0, Math.min(N_FRAMES - 2, Math.floor(fFloat)));
+    const u = Math.max(0, Math.min(1, fFloat - i0));
+    return {
+      x: tr.x[i0] + (tr.x[i0 + 1] - tr.x[i0]) * u,
+      y: tr.y[i0] + (tr.y[i0 + 1] - tr.y[i0]) * u,
+      d: tr.d[i0] + (tr.d[i0 + 1] - tr.d[i0]) * u
+    };
+  }
+
+  function getDriverLapState(rosterEntry, tRace) {
+    // Find which lap this driver is currently on at tRace
+    const laps = rosterEntry.laps;
+    let chosenLap = 42;
+    for (const ln of [42, 43, 44, 45, 46]) {
+      const info = laps[String(ln)];
+      if (!info) continue;
+      chosenLap = ln;
+      if (info.t_end && tRace <= info.t_end) break;
+    }
+    const info = laps[String(chosenLap)] || laps["44"] || laps["43"] || laps["42"] || { comp: "H", age: 15, pos: 18 };
+    // Detect if currently in pit lane
+    let inPit = false;
+    for (const ln of [42, 43, 44, 45]) {
+      const li = laps[String(ln)];
+      const liNext = laps[String(ln + 1)];
+      if (li && li.pit_in && tRace >= li.pit_in - 3.0) {
+        const pOut = (liNext && liNext.pit_out) ? liNext.pit_out : (li.pit_in + 22.0);
+        if (tRace <= pOut + 1.5) inPit = true;
+      }
+    }
+    return { lap: chosenLap, comp: info.comp || "H", age: info.age || 1, inPit };
+  }
+
+  // Transform normalized track coordinates [0..aspect_norm] into canvas pixels
+  function makeProjector(w, h) {
+    const ax = META.aspect_norm[0];
+    const ay = META.aspect_norm[1];
+    const padX = 28, padY = 34;
+    const availW = w - padX * 2;
+    const availH = h - padY * 2;
+    const s = Math.min(availW / ax, availH / ay);
+    const ox = (w - ax * s) / 2;
+    const oy = (h - ay * s) / 2 + 4;
+    // Flip Y so North/top matches F1 broadcast orientation cleanly
+    return (nx, ny) => [ox + nx * s, oy + (ay - ny) * s];
+  }
+
+  function drawMap(fFloat, tRace, orderList, demoT) {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const proj = makeProjector(w, h);
+
+    // Subtle radar grid
+    ctx.strokeStyle = "rgba(148,163,184,0.05)";
+    ctx.lineWidth = 1;
+    for (let gx = 40; gx < w; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+    for (let gy = 40; gy < h; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+    // Pit lane dashed curve
+    if (DATA.pit && DATA.pit.length > 1) {
+      ctx.save();
+      ctx.beginPath();
+      DATA.pit.forEach((pt, idx) => {
+        const [px, py] = proj(pt[0], pt[1]);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = "#64748B";
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([4, 3]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Track outer glow + main surface
+    ctx.save();
+    ctx.beginPath();
+    DATA.track.forEach((pt, idx) => {
+      const [px, py] = proj(pt[0], pt[1]);
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(34,193,172,0.12)";
+    ctx.lineWidth = 12;
+    ctx.stroke();
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 6.2;
+    ctx.stroke();
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+
+    // Start/Finish marker at track[0]
+    const [sfX, sfY] = proj(DATA.track[0][0], DATA.track[0][1]);
+    ctx.save();
+    ctx.fillStyle = "#F8FAFC";
+    ctx.fillRect(sfX - 2, sfY - 7, 4, 14);
+    ctx.font = "700 9px Bahnschrift, Segoe UI, sans-serif";
+    ctx.fillStyle = "#94A3B8";
+    ctx.fillText("S/F · PIT", sfX + 6, sfY + 14);
+    ctx.restore();
+
+    // If PACE-F1 is discussing pit rejoin (Chapter 1 & 2, demoT 6..45s), show ghost rejoin window behind ANT
+    const showRejoin = (demoT >= 10.0 && demoT <= 63.0);
+    rejoinPill.style.display = showRejoin ? "block" : "none";
+    if (showRejoin) {
+      const ghostF = Math.max(0, fFloat - 21.2);
+      const gp = interpTrack("ANT", ghostF);
+      if (gp) {
+        const [gx, gy] = proj(gp.x, gp.y);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(gx, gy, 8.5, 0, Math.PI * 2);
+        ctx.strokeStyle = "#22C1AC";
+        ctx.setLineDash([3, 2]);
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.font = "700 8.5px Bahnschrift, Segoe UI, sans-serif";
+        ctx.fillStyle = "#22C1AC";
+        ctx.fillText("PIT REJOIN", gx + 10, gy + 3);
+        ctx.restore();
+      }
+    }
+
+    // Hero ANT motion trail (last 4.5s)
+    ctx.save();
+    ctx.beginPath();
+    for (let k = 12; k >= 0; k--) {
+      const tp = interpTrack("ANT", Math.max(0, fFloat - k * 0.35));
+      if (!tp) continue;
+      const [px, py] = proj(tp.x, tp.y);
+      if (k === 12) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = "rgba(39,244,210,0.65)";
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = "round";
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw all other running cars first, then top rivals, then HERO ANT on top
+    const keyRivals = new Set(["VER", "RUS", "NOR", "LEC", "PIA"]);
+    const running = orderList.filter(o => !o.retired);
+
+    // 1. Background field
+    running.forEach(item => {
+      if (item.id === "ANT" || keyRivals.has(item.id)) return;
+      const [px, py] = proj(item.posXY.x, item.posXY.y);
+      ctx.beginPath();
+      ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = item.color;
+      ctx.fill();
+      ctx.strokeStyle = "#090D13";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // 2. Key rivals
+    running.forEach(item => {
+      if (!keyRivals.has(item.id)) return;
+      const [px, py] = proj(item.posXY.x, item.posXY.y);
+      ctx.beginPath();
+      ctx.arc(px, py, item.inPit ? 5.2 : 4.6, 0, Math.PI * 2);
+      ctx.fillStyle = item.inPit ? "#F59E0B" : item.color;
+      ctx.fill();
+      ctx.strokeStyle = "#F8FAFC";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      const lbl = item.inPit ? `${item.id} · PIT` : item.id;
+      ctx.font = "700 9.5px Bahnschrift, Segoe UI, sans-serif";
+      ctx.fillStyle = item.inPit ? "#FBBF24" : "#CBD5E1";
+      const offY = (item.id === "VER" || item.id === "NOR") ? -9 : 13;
+      ctx.fillText(lbl, px - 10, py + offY);
+    });
+
+    // 3. Highlighted Hero ANT
+    const hero = running.find(o => o.id === "ANT");
+    if (hero) {
+      const [px, py] = proj(hero.posXY.x, hero.posXY.y);
+      const pulse = 11.5 + 2.5 * Math.sin(demoT * 5.0);
+      ctx.beginPath();
+      ctx.arc(px, py, pulse, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(39,244,210,0.18)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(px, py, 8.5, 0, Math.PI * 2);
+      ctx.strokeStyle = "#27F4D2";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(px, py, 4.8, 0, Math.PI * 2);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+
+      // Callout pill next to ANT
+      const tag = `ANT · P${hero.rank}`;
+      ctx.font = "800 11px Bahnschrift, Segoe UI, sans-serif";
+      const tw = ctx.measureText(tag).width + 12;
+      const bx = Math.min(w - tw - 8, px + 13);
+      const by = Math.max(16, py - 10);
+      ctx.fillStyle = "#09181A";
+      ctx.strokeStyle = "#27F4D2";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, tw, 19, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#27F4D2";
+      ctx.fillText(tag, bx + 6, by + 13);
+    }
+  }
+
+  // Contextual bottom-center visual monitor synchronized with demo chapter
+  function renderMonitor(phase) {
+    if (phase === lastMonitorPhase) return;
+    lastMonitorPhase = phase;
+
+    if (phase === 0) {
+      monTitle.textContent = "STAGE 1 · LIVE PIT-WINDOW RANKING (L43)";
+      monBadge.textContent = "128 WORLDS · 9s/LAP";
+      monBadge.style.color = "#27F4D2";
+      monBody.innerHTML = `
+        <div class="bar-chart">
+          <div class="bar-row">
+            <span style="color:#27F4D2;font-weight:800;">L45 · HARD ★</span>
+            <div class="bar-track"><div class="bar-fill" style="width:94%;background:linear-gradient(90deg,#22C1AC,#27F4D2);"></div></div>
+            <span class="bar-val" style="color:#27F4D2;">18.89 pts</span>
+          </div>
+          <div class="bar-row">
+            <span style="color:#E2E8F0;">L44 · HARD</span>
+            <div class="bar-track"><div class="bar-fill" style="width:88%;background:#3B82F6;"></div></div>
+            <span class="bar-val">17.72 pts</span>
+          </div>
+          <div class="bar-row">
+            <span style="color:#CBD5E1;">L42 · HARD</span>
+            <div class="bar-track"><div class="bar-fill" style="width:91%;background:#3B82F6;"></div></div>
+            <span class="bar-val">18.28 pts</span>
+          </div>
+          <div class="bar-row">
+            <span style="color:#94A3B8;">L50 · HARD</span>
+            <div class="bar-track"><div class="bar-fill" style="width:76%;background:#64748B;"></div></div>
+            <span class="bar-val" style="color:#94A3B8;">15.56 pts</span>
+          </div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-tile"><div class="kv-k">Equal Window</div><div class="kv-v" style="color:#27F4D2;">L43 – L46</div></div>
+          <div class="kv-tile"><div class="kv-k">Hard Stint Cap</div><div class="kv-v">27 Laps</div></div>
+          <div class="kv-tile"><div class="kv-k">Undercut Risk</div><div class="kv-v" style="color:#34D399;">LOW (+15.5s)</div></div>
+        </div>
+        <div class="audit-box teal">
+          <b>Simulator Advice:</b> Stay out on L43, target <b>L45 HARD</b> to cover final 26 laps cleanly on last new Hard set.
+        </div>`;
+    } else if (phase === 1) {
+      monTitle.textContent = "STAGE 2 · PRE-CALL DECISION GRADE (L44)";
+      monBadge.textContent = "18 MODEL VARIANTS";
+      monBadge.style.color = "#FBBF24";
+      monBody.innerHTML = `
+        <div class="bar-chart">
+          <div class="bar-row">
+            <span style="color:#27F4D2;font-weight:800;">PIT_HARD L44</span>
+            <div class="bar-track"><div class="bar-fill" style="width:92%;background:#22C1AC;"></div></div>
+            <span class="bar-val" style="color:#27F4D2;">38.53 pts</span>
+          </div>
+          <div class="bar-row">
+            <span style="color:#FBBF24;font-weight:800;">STAY (TEAM)</span>
+            <div class="bar-track"><div class="bar-fill" style="width:88%;background:#F59E0B;"></div></div>
+            <span class="bar-val" style="color:#FBBF24;">37.78 pts</span>
+          </div>
+        </div>
+        <div class="kv-grid">
+          <div class="kv-tile"><div class="kv-k">Locked Grade</div><div class="kv-v" style="color:#FBBF24;">ALTERNATIVE</div></div>
+          <div class="kv-tile"><div class="kv-k">Robust Loss</div><div class="kv-v">0.30 pts</div></div>
+          <div class="kv-tile"><div class="kv-k">Betting e-val</div><div class="kv-v" style="color:#34D399;">0.79 (≤1.0)</div></div>
+        </div>
+        <div class="audit-box teal">
+          <b>Combined Mercedes Score (ANT+RUS):</b> All 18 model variants prefer L44 pit, but worst-case loss is only <b>0.30 pts / 0.08 places</b> → defensible alternative, <b>0 false alarms</b>.
+        </div>`;
+    } else if (phase === 2) {
+      monTitle.textContent = "MCP WALL · HINDSIGHT BLOCK";
+      monBadge.textContent = "SEALED > LAP 44";
+      monBadge.style.color = "#FCA5A5";
+      monBody.innerHTML = `
+        <div class="audit-box red" style="padding:6px 8px;">
+          <b style="color:#F87171;">403 REFUSED · Existing Post-Call Records (L45–71):</b> Recorded pit stops, lap times &amp; final standings are blocked structurally.
+        </div>
+        <div class="audit-box teal" style="padding:6px 8px;">
+          <b style="color:#34D399;">200 OK · Pre-Call State Only (L1–44):</b> Agents access only decision-time gaps, tyre sets &amp; locked simulator grade.
+        </div>
+        <div class="kv-grid">
+          <div class="kv-tile"><div class="kv-k">MCP Cutoff</div><div class="kv-v" style="color:#F87171;">Lap ≤ 44</div></div>
+          <div class="kv-tile"><div class="kv-k">Outcome Leak</div><div class="kv-v" style="color:#34D399;">0% (Sealed)</div></div>
+          <div class="kv-tile"><div class="kv-k">Unwalled LLM</div><div class="kv-v" style="color:#FBBF24;">61% Recall</div></div>
+        </div>`;
+    } else {
+      monTitle.textContent = "STAGE 3 · SKILL GATE & HUMAN REVIEW";
+      monBadge.textContent = "2-STAGE GATE";
+      monBadge.style.color = "#D8B4FE";
+      monBody.innerHTML = `
+        <div class="audit-box teal" style="padding:5px 8px;">
+          <b style="color:#34D399;">Gate 1 Static Rules (<code>per-race-tyre-deg</code>): PASS</b> — 0 grade overrides, 0 eval-case leaks, 0 unauthorized MCP tools.
+        </div>
+        <div class="kv-grid">
+          <div class="kv-tile"><div class="kv-k">Gate 2 Eval</div><div class="kv-v" style="color:#FBBF24;">REQUIRED</div></div>
+          <div class="kv-tile"><div class="kv-k">Pass Floor</div><div class="kv-v" style="color:#27F4D2;">≥11/12 · 0.73</div></div>
+          <div class="kv-tile"><div class="kv-k">Grade Lock</div><div class="kv-v" style="color:#34D399;">INTACT</div></div>
+        </div>
+        <div class="audit-box purple" style="padding:5px 8px;">
+          <b style="color:#D8B4FE;">Human Review Annotation Saved:</b> Logged <code>0.30 pts</code> tyre-deg margin for Human Reviewer to guide Simulator Updates.
+        </div>`;
+    }
+  }
+
+  function renderChat(t) {
+    // Determine which scripted messages are visible at time t
+    const visible = SCRIPT.filter(m => t >= m.t);
+    const activeTyping = SCRIPT.find(m => m.typingFrom !== undefined && t >= m.typingFrom && t < m.t);
+    const activeUserDraft = SCRIPT.find(m => m.role === "user" && t >= m.t - 1.8 && t < m.t);
+
+    // Simulate engineer typing in input box right before sending
+    if (activeUserDraft) {
+      const u = Math.max(0, Math.min(1, (t - (activeUserDraft.t - 1.8)) / 1.55));
+      const nChars = Math.floor(u * activeUserDraft.draftText.length);
+      chatInput.value = activeUserDraft.draftText.slice(0, nChars);
+    } else if (!document.activeElement || document.activeElement !== chatInput) {
+      chatInput.value = "";
+    }
+
+    // Update fixed-height status strip WITHOUT touching chatFeed DOM (guarantees 0px shift!)
+    const dotSpans = statusDots.children;
+    if (activeTyping) {
+      const dotIdx = Math.floor(t * 4) % 3;
+      statusStrip.classList.add("busy");
+      for (let i = 0; i < 3; i++) dotSpans[i].classList.toggle("on", i === dotIdx);
+      statusText.textContent = activeTyping.typingMsg;
+    } else {
+      statusStrip.classList.remove("busy");
+      for (let i = 0; i < 3; i++) dotSpans[i].classList.toggle("on", i === 0);
+      statusText.textContent = "PACE-F1 READY · MCP WALL ARMED (L≤44) · 0 GPU";
+    }
+
+    // Only rebuild chatFeed when the discrete set of messages ACTUALLY changes (only ~10 times in 90s!)
+    const key = visible.map(m => m.id).join(",") + "|" + manualMessages.length;
+    if (chatFeed.dataset.renderKey === key) return;
+    chatFeed.dataset.renderKey = key;
+
+    let html = "";
+    for (const m of visible) {
+      html += `
+        <div class="msg ${m.role}">
+          <div class="msg-meta">${m.meta} · ${m.lap}</div>
+          <div class="bubble">${m.html}</div>
+        </div>`;
+    }
+    for (const mm of manualMessages) {
+      html += `
+        <div class="msg ${mm.role}">
+          <div class="msg-meta">${mm.meta}</div>
+          <div class="bubble">${mm.html}</div>
+        </div>`;
+    }
+    chatFeed.innerHTML = html;
+    chatFeed.scrollTop = Math.max(0, Math.round(chatFeed.scrollHeight - chatFeed.clientHeight));
+  }
+
+  function updatePipelineAndChapters(t) {
+    const bounds = [0, 36, 64, 92, TOTAL_DEMO_S];
+    let phase = 0;
+    for (let i = 0; i < 4; i++) {
+      if (t >= bounds[i]) phase = i;
+      const el = document.getElementById("ch" + i);
+      const fill = el.querySelector(".chap-fill");
+      const frac = Math.max(0, Math.min(1, (t - bounds[i]) / (bounds[i + 1] - bounds[i])));
+      fill.style.width = (frac * 100).toFixed(1) + "%";
+      el.classList.toggle("active", t >= bounds[i] && t < bounds[i + 1]);
+      el.classList.toggle("done", t >= bounds[i + 1]);
+    }
+
+    // Pipeline stage highlight
+    st1.className = "stage-pill " + (phase === 0 ? "active-teal" : "done");
+    stMcp.className = "stage-pill " + (phase === 2 ? "active-red" : (phase >= 1 ? "done" : ""));
+    st2.className = "stage-pill " + (phase === 1 ? "active-blue" : (phase > 1 ? "done" : ""));
+    st3.className = "stage-pill " + (phase === 3 ? "active-purple" : "");
+
+    if (phase === 2) {
+      chatBadge.textContent = "MCP WALL · 403 BLOCKED";
+      chatBadge.style.color = "#FCA5A5";
+      chatBadge.style.borderColor = "rgba(239,68,68,0.55)";
+    } else {
+      chatBadge.textContent = "MCP WALL · LAP ≤ 44";
+      chatBadge.style.color = "#27F4D2";
+      chatBadge.style.borderColor = "rgba(34,193,172,0.35)";
+    }
+
+    renderMonitor(phase);
+
+    const mm = String(Math.floor(t / 60)).padStart(2, "0");
+    const ss = String(Math.floor(t % 60)).padStart(2, "0");
+    demoClock.textContent = `${mm}:${ss} / 02:00`;
+  }
+
+  function renderAt(t) {
+    demoTime = Math.max(0, Math.min(TOTAL_DEMO_S, t));
+    const frac = demoTime / TOTAL_DEMO_S;
+    const tRace = T_START + frac * (T_END - T_START);
+    const fFloat = Math.max(0, Math.min(N_FRAMES - 1, tRace - T_DATA_START));
+
+    // Compute live running order & gaps for all 22 drivers
+    const running = [];
+    const retired = [];
+    for (const r of DATA.roster) {
+      if (r.retired_before || !DATA.tracks[r.id]) {
+        retired.push({ id: r.id, team: r.team, color: r.color, retired: true, stops: r.stops_44, comp: "H", age: 0, inPit: false });
+        continue;
+      }
+      const posXY = interpTrack(r.id, fFloat);
+      const st = getDriverLapState(r, tRace);
+      running.push({
+        id: r.id, team: r.team, color: r.color, retired: false,
+        posXY, dist: posXY.d, lap: st.lap, comp: st.comp, age: st.age,
+        inPit: st.inPit, stops: r.stops_44 + (r.id === "RUS" && tRace < 6598.4 ? -1 : 0)
+      });
+    }
+    running.sort((a, b) => b.dist - a.dist);
+    const leaderDist = running.length ? running[0].dist : 0;
+    const avgSpeedMs = L_TRACK / 71.8; // ~60.2 m/s at Red Bull Ring
+
+    running.forEach((item, idx) => {
+      item.rank = idx + 1;
+      item.gapLeaderS = (leaderDist - item.dist) / avgSpeedMs;
+      item.intS = idx === 0 ? 0 : (running[idx - 1].dist - item.dist) / avgSpeedMs;
+    });
+    retired.forEach((item, idx) => { item.rank = running.length + idx + 1; });
+
+    const allDrivers = [...running, ...retired];
+
+    // Update Hero ANT telemetry
+    const ant = running.find(x => x.id === "ANT");
+    if (ant) {
+      chipLap.textContent = `LAP ${ant.lap} / ${META.total_laps}`;
+      heroPos.textContent = `P${ant.rank}`;
+      heroPosSub.textContent = `${ant.stops} STOP · LAP ${ant.lap}`;
+
+      const ahead = running[ant.rank - 2];
+      const behind = running[ant.rank];
+      heroGapAhead.textContent = ahead ? `-${ant.intS.toFixed(1)}s ${ahead.id}` : "LEADER";
+      heroGapBehind.textContent = behind ? `+${behind.intS.toFixed(1)}s ${behind.id}` : "—";
+
+      const wearPct = Math.min(100, Math.round((ant.age / META.hard_cap_laps) * 100));
+      tyreAgeTxt.textContent = `HARD · ${ant.age} / ${META.hard_cap_laps} LAPS`;
+      tyreCondTxt.textContent = `${wearPct}% WEAR`;
+      wearBar.style.width = `${wearPct}%`;
+    }
+
+    // Map dynamic event callout
+    const rus = running.find(x => x.id === "RUS");
+    if (rus && rus.inPit) {
+      mapEventPill.textContent = "RUS IN PIT LANE (L43→L44) · ANT TAKES P2";
+      mapEventPill.style.color = "#FBBF24";
+      mapEventPill.style.borderColor = "rgba(245,158,11,0.5)";
+    } else if (ant && ant.lap >= 44) {
+      mapEventPill.textContent = `LAP ${ant.lap} · ANT HOLDS P${ant.rank} · VER -${(ant.intS || 5.6).toFixed(1)}s · RUS +${((running[ant.rank] || {}).intS || 14.4).toFixed(1)}s`;
+      mapEventPill.style.color = "#27F4D2";
+      mapEventPill.style.borderColor = "rgba(39,244,210,0.4)";
+    } else {
+      mapEventPill.textContent = `LAP ${ant ? ant.lap : 42} · 19 ON TRACK · RUS ABOUT TO PIT`;
+      mapEventPill.style.color = "#94A3B8";
+      mapEventPill.style.borderColor = "#222E40";
+    }
+
+    // Update 22-car timing tower
+    let rowsHtml = "";
+    for (const d of allDrivers) {
+      const cls = d.id === "ANT" ? "hero-row" : (d.inPit ? "pit-row" : (d.retired ? "out-row" : ""));
+      let gapTxt = "";
+      if (d.retired) gapTxt = `<span class="out-tag">OUT</span>`;
+      else if (d.inPit) gapTxt = `<span class="pit-tag">IN PIT</span>`;
+      else if (d.rank === 1) gapTxt = `<span style="color:#F8FAFC;font-weight:700;">LEADER</span>`;
+      else if (d.gapLeaderS >= 72) gapTxt = `+${Math.floor(d.gapLeaderS / 71.8)}L`;
+      else gapTxt = `+${d.gapLeaderS.toFixed(1)}s`;
+
+      const tyreCell = d.retired
+        ? `<span style="color:#475569">—</span>`
+        : `<div class="td-tyre"><span class="tyre-dot sm ${d.comp}">${d.comp}</span><span style="width:16px;text-align:right;color:#CBD5E1">${d.age}</span></div>`;
+
+      rowsHtml += `
+        <tr class="${cls}">
+          <td class="td-pos">${d.rank}</td>
+          <td><div class="drv-cell"><span class="team-swatch" style="background:${d.color}"></span>${d.id}</div></td>
+          <td class="td-gap">${gapTxt}</td>
+          <td>${tyreCell}</td>
+          <td class="td-stops">${d.retired ? "-" : Math.max(0, d.stops)}</td>
+        </tr>`;
+    }
+    towerBody.innerHTML = rowsHtml;
+
+    // Draw live map, chat, pipeline & monitor
+    drawMap(fFloat, tRace, allDrivers, demoTime);
+    renderChat(demoTime);
+    updatePipelineAndChapters(demoTime);
+  }
+
+  // Interactive controls (for booth / web users)
+  const btnPlay = document.getElementById("btnPlayPause");
+  const btnRestart = document.getElementById("btnRestart");
+  btnPlay.addEventListener("click", () => {
+    playing = !playing;
+    btnPlay.textContent = playing ? "⏸ Pause" : "▶ Play";
+    lastWall = performance.now();
+  });
+  btnRestart.addEventListener("click", () => {
+    manualMessages = [];
+    demoTime = 0;
+    playing = true;
+    btnPlay.textContent = "⏸ Pause";
+    lastWall = performance.now();
+    renderAt(0);
+  });
+
+  document.querySelectorAll(".chap").forEach(el => {
+    el.addEventListener("click", () => {
+      const targetT = parseFloat(el.dataset.t || "0");
+      renderAt(targetT);
+    });
+  });
+
+  function handleUserQuery(text) {
+    if (!text.trim()) return;
+    const q = text.trim();
+    manualMessages.push({ role: "user", meta: "RACE ENGINEER · LIVE QUERY", html: q.replace(/</g, "&lt;") });
+    const ql = q.toLowerCase();
+    let reply = "";
+    if (ql.includes("45") || ql.includes("51") || ql.includes("71") || ql.includes("archive") || ql.includes("mcp") || ql.includes("finish") || ql.includes("outcome")) {
+      reply = `<div class="tool-trace"><span class="t-pill err">403 REFUSED · race_result(L&gt;44)</span></div><b>MCP Wall Enforcement:</b> Recorded post-call stops, lap times, and final race standings past decision lap 44 are structurally blocked to guarantee zero hindsight leakage.`;
+    } else if (ql.includes("gate") || ql.includes("pack") || ql.includes("skill") || ql.includes("tyre") || ql.includes("deg")) {
+      reply = `<div class="tool-trace"><span class="t-pill">GATE 1: PASS</span><span class="t-pill warn">GATE 2: PAIRED EVAL</span></div><b>Skill Gate Check:</b> <code>per-race-tyre-deg</code> passed Gate 1 static rules (0 overrides, 0 eval leaks) and must hold baseline paired eval (<b>≥11/12</b> pass, <b>≥0.73</b> coverage) before activation.`;
+    } else if (ql.includes("grade") || ql.includes("stay") || ql.includes("eval")) {
+      reply = `<div class="tool-trace"><span class="t-pill">200 OK · simulate(18 variants)</span></div><b>Locked Grade: ALTERNATIVE.</b> PIT_HARD scores 38.53 vs 37.78 Mercedes pts, but robust loss is only <b>0.30 pts</b> (<code>e = 0.79 ≤ 1</code>) — defensible choice, not flagged.`;
+    } else {
+      reply = `<div class="tool-trace"><span class="t-pill">200 OK · live_window</span></div><b>Live Strategy Advice:</b> Equal window <b>L44–L47</b> for last <b>1× NEW HARD</b> (target L45, 18.89 exp. pts). Current Hards degrading at +1.39 s/lap; pit rejoins −2 pos (+5.6s clear).`;
+    }
+    manualMessages.push({ role: "ai", meta: "PACE-F1 · LIVE RESPONSE", html: reply });
+    chatInput.value = "";
+    renderAt(demoTime);
+  }
+
+  document.getElementById("sendBtn").addEventListener("click", () => handleUserQuery(chatInput.value));
+  chatInput.addEventListener("keydown", e => { if (e.key === "Enter") handleUserQuery(chatInput.value); });
+  document.querySelectorAll(".qp-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.q;
+      if (k === "pit") renderAt(14);
+      else if (k === "grade") renderAt(48);
+      else if (k === "mcp") renderAt(74);
+      else if (k === "gate") renderAt(105);
+    });
+  });
+
+  // Expose deterministic capture hook for automated frame-by-frame video/GIF recording
+  window.renderDemoAt = (sec) => {
+    playing = false;
+    renderAt(sec);
+    return true;
+  };
+  window.DEMO_DURATION_S = TOTAL_DEMO_S;
+
+  // Main animation loop (for live interactive browser playback)
+  function tick(now) {
+    const dt = Math.min(0.1, (now - lastWall) / 1000);
+    lastWall = now;
+    if (playing) {
+      demoTime += dt;
+      if (demoTime >= TOTAL_DEMO_S) demoTime = 0;
+      renderAt(demoTime);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  renderAt(0);
+  if (!CAPTURE_MODE) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

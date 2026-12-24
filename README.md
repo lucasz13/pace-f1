@@ -4,20 +4,32 @@
 
 > *"Box, box." / "No, stay out, stay out…"*
 
-PACE-F1 is an open-source, decision-time **Formula 1 race strategy harness and research testbed** built on a strict separation of authority: **verified quantitative tools decide, while bounded language-model agents explain, verify, and escalate—never making or altering a call.**
+PACE-F1 is an open-source, decision-time **Formula 1 race strategy harness and research testbed** built on a strict separation of authority: **verified quantitative tools decide, while bounded language-model agents explain and audit—never making or altering a call.**
 
 ![PACE-F1 three-stage multi-agent workflow](assets/harness.png)
 
 ---
 
-## Live Demo Highlights (2026 Season)
+## Live Demo Highlights (2025–2026 Seasons)
 
-Try the full offline interactive booth demo directly in your browser ([`site/demo/index.html`](site/demo/index.html)) or inspect all 6,533 graded 2024–2025 calls in the static Decision Explorer ([`site/index.html`](site/index.html)).
+Try the full offline interactive demos directly in your browser—no install or API key required:
+- **Interactive 22-Car Pit-Wall Strategy Copilot:** [`site/pitwall_demo/index.html`](site/pitwall_demo/index.html) ([live GitHub Pages](https://lucasz13.github.io/pace-f1/pitwall_demo/))
+- **Interactive *Box or Stay Out?* Booth Challenge:** [`site/demo/index.html`](site/demo/index.html) ([live GitHub Pages](https://lucasz13.github.io/pace-f1/demo/))
+- **6,533-Call Decision Explorer (2024–2025):** [`site/index.html`](site/index.html) ([live GitHub Pages](https://lucasz13.github.io/pace-f1/))
+- **AAMAS 2027 Interactive Video Slideshow & Visual Walkthrough:** [`site/video_deck/index.html`](site/video_deck/index.html) ([live GitHub Pages](https://lucasz13.github.io/pace-f1/video_deck/))
 
-| Madrid 2026, Lap 14 — Instant Incident Call (Norris) | Austria 2026, Lap 12 — Over-Early Green Stop (Hamilton) |
-|---|---|
-| ![Madrid 2026 lap 14 call](assets/madrid_call.gif) | ![Austria 2026 lap 12 call](assets/austria_call.gif) |
-| Reconstructed case study: Stroll slows on track 42 s before VSC; PACE detects it in 1.5 s and calls **BOX** 5.8 s before Norris's pit-entry commit point (<30 ms online lookup over a pre-computed per-lap table, 0 LLM calls). | PACE keeps Hamilton out from P2 (optimal stops L18 / L44, +6.2 pts across all 11 model versions) while reality boxes early on L12. |
+### 1. Interactive 22-Car F1 Pit-Wall Copilot (Austria 2026, Antonelli L43–L45)
+
+![PACE-F1 Interactive 22-Car Pit-Wall Copilot Demo](assets/pitwall_demo.gif)
+
+End-to-end replay on real 2026 Austrian Grand Prix 22-car telemetry covering all four framework tasks: **(1) Live Pit Advice** (full-grid CPU simulator advises staying out on Lap 43 and targeting Lap 45 Hards), **(2) Evaluate Team Call** (locked pre-call audit grades Lap 44 Stay Out as a valid `ALTERNATIVE` with zero false alarms), **(3) MCP Wall Protection** (blocks recorded post-call results with `403 REFUSED` so agents read only Lap ≤ 44 data), and **(4) Governance & Skill Gate** (logs a human-review annotation while the two-stage Skill Gate validates a new `per-race-tyre-deg` pack).
+
+### 2. Side-by-Side Race Call Replays (PACE vs. Reality)
+
+| Norris — Madrid 2026, Lap 14 (Instant VSC Call) | Piastri — Qatar 2025, Lap 7 (Exact SC Lap) | Hamilton — Austria 2026, Lap 12 (Green-Flag Stay Out) |
+|---|---|---|
+| ![Madrid 2026 lap 14 Norris call](assets/madrid_call.gif) | ![Qatar 2025 lap 7 Piastri call](assets/qatar_piastri_call.gif) | ![Austria 2026 lap 12 Hamilton call](assets/austria_call.gif) |
+| Stroll slows on track 42 s before VSC; PACE detects it in 1.5 s and calls **BOX** 5.8 s before Norris's pit commit (<30 ms online lookup, ~15 s VSC gain, 0 LLM calls). | PACE calls **BOX** on the exact Safety Car lap (+3.1 pts, free stop ahead of VER) while McLaren stays out and loses the win (P1 → P2). | PACE keeps Hamilton out in P2 (+5.88 pts across all 11 model variants) while Ferrari boxes early on L12 into P11 traffic. |
 
 ---
 
@@ -60,9 +72,11 @@ pip install -e ".[bayes-cpu,agent,rl,dev]"
 
 ## Quick Start
 
-### 1. Try the Interactive Demo & Decision Explorer (No Install / No API Key)
-- **Interactive Pit-Wall Demo (*Box or Stay Out?*):** Open [`site/demo/index.html`](site/demo/index.html) directly in your browser (works offline over `file://`) to play the 10-second challenge, probe the MCP Wall (`403 REFUSED` for future laps $> k$), inspect real Checker catches, and test the Skill Gate validator.
+### 1. Try the Interactive Demos & Decision Explorer (No Install / No API Key)
+- **Interactive 22-Car Pit-Wall Strategy Copilot:** Open [`site/pitwall_demo/index.html`](site/pitwall_demo/index.html) directly in your browser to watch and query the live 22-car Austria 2026 pit-wall console across all three stages.
+- **Interactive Booth Demo (*Box or Stay Out?*):** Open [`site/demo/index.html`](site/demo/index.html) directly in your browser (works offline over `file://`) to play the 10-second challenge, probe the MCP Wall (`403 REFUSED` for post-call laps $> k$), inspect real Checker catches, and test the Skill Gate validator.
 - **Decision Explorer (6,533 graded calls):** Open [`site/index.html`](site/index.html) (or serve locally with `python -m http.server -d site 8000`).
+- **AAMAS 2027 Video Slideshow & Visual Module Walkthrough:** Open [`site/video_deck/index.html`](site/video_deck/index.html) to preview the timed 15-slide presentation and 4 pure-visual module animations.
 
 ### 2. Verify Locked Verdicts Offline (No API Key)
 ```bash
@@ -157,7 +171,7 @@ If you use PACE-F1, its locked 2024–2025 verdicts, or the interactive benchmar
 
 ```bibtex
 @misc{liu2026pacef1,
-  author       = {Liu, Zelong},
+  author       = {Liu, Zelong and Zhang, Peng and Lin, Ruofan and Liu, Chao},
   title        = {{PACE-F1}: Simulator-Grounded Multi-Agent Framework for In-Race {Formula 1} Strategy},
   year         = {2026},
   eprint       = {2611.XXXXX},

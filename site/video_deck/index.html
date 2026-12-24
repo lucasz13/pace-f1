@@ -103,25 +103,30 @@
     background: var(--slide-bg); color: var(--ink);
     border: 1px solid #cbd5e1; border-radius: 12px;
     box-shadow: 0 16px 44px rgba(15, 23, 42, .14);
-    padding: 26px 34px 20px 34px; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 18px 26px 14px 26px; display: flex; flex-direction: column; justify-content: space-between;
     position: relative; overflow: hidden;
   }
+  .slide-frame.full-bleed { padding: 0; background: #f8fafc; }
+  .slide-frame.anim-fade { animation: sfFade 0.42s ease; }
+  .slide-frame.anim-push { animation: sfPush 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes sfFade { from { opacity: 0.25; } to { opacity: 1; } }
+  @keyframes sfPush { from { opacity: 0.4; transform: translateX(48px); } to { opacity: 1; transform: translateX(0); } }
   .slide-top-accent {
     position: absolute; top: 0; left: 0; right: 0; height: 5px;
     background: linear-gradient(90deg, var(--teal) 0%, var(--blue) 60%, var(--purple) 100%);
   }
-  .slide-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .slide-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; flex: 0 0 auto; }
   .slide-kicker {
-    font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase;
     color: var(--teal);
   }
-  .slide-num { font-size: 11.5px; color: var(--muted); font-weight: 700; }
-  .slide-title { margin: 0 0 4px 0; font-size: clamp(20px, 2.25vw, 28px); font-weight: 800; line-height: 1.16; color: var(--ink); }
-  .slide-sub { margin: 0 0 10px 0; font-size: clamp(12px, 1.1vw, 14.5px); color: var(--ink-2); line-height: 1.4; }
-  .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; gap: 12px; }
+  .slide-num { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .slide-title { margin: 0 0 3px 0; font-size: clamp(17px, 1.75vw, 25px); font-weight: 800; line-height: 1.15; color: var(--ink); }
+  .slide-sub { margin: 0 0 6px 0; font-size: clamp(10.5px, 0.92vw, 13.5px); color: var(--ink-2); line-height: 1.3; }
+  .slide-body { flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; min-height: 0; overflow: hidden; gap: 8px; }
   .slide-footer {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-top: 7px; border-top: 1px solid #e2e8f0; font-size: 10.5px; color: var(--muted); font-weight: 600;
+    flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+    padding-top: 6px; border-top: 1px solid #e2e8f0; font-size: 10px; color: var(--muted); font-weight: 600;
   }
 
   /* Visual Elements on White Slides */
@@ -168,11 +173,52 @@
   .nav-bar span { font-size: 12px; color: var(--ink-2); font-weight: 700; }
 
   /* Mini interactive MCP slider on white Slide 9 */
-  .mini-mcp { background: #f8fafc; border: 1.5px solid var(--red-bd); border-radius: 10px; padding: 10px 12px; }
-  .mini-mcp input[type="range"] { width: 100%; accent-color: var(--teal); margin: 4px 0; }
-  .mini-out { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; padding: 6px 8px; border-radius: 6px; margin-top: 4px; font-weight: 700; }
+  .mini-mcp { background: #ffffff; border: 1.5px solid var(--red-bd); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .mini-mcp input[type="range"] { width: 100%; accent-color: var(--teal); margin: 2px 0; }
+  .mini-out { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; padding: 6px 8px; border-radius: 6px; font-weight: 700; }
   .mini-out.ok { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-bd); }
   .mini-out.deny { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bd); }
+
+  /* PPTX-matched visual components */
+  .num-badge {
+    width: 30px; height: 30px; border-radius: 50%; flex: 0 0 30px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15,23,42,.15);
+  }
+  .num-badge.sm { width: 22px; height: 22px; flex: 0 0 22px; font-size: 11px; }
+  .roadmap-row {
+    display: flex; align-items: center; gap: 10px;
+    background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 9px;
+    padding: 6px 11px; font-size: clamp(10.5px, 0.9vw, 13px); line-height: 1.28; color: var(--ink-2);
+    box-shadow: 0 2px 5px rgba(15,23,42,.04);
+  }
+  .roadmap-row strong { color: var(--ink); }
+  .s8-pill {
+    width: 100%; text-align: center; padding: 3px 5px; flex: 0 0 auto;
+    border-radius: 999px; background: #152235; border: 1px solid #1e3a52;
+    font-size: clamp(6.6px, 0.54vw, 9.2px); font-weight: 800; letter-spacing: .02em; color: #22c1ac;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .s10-card {
+    position: relative; border-radius: 8px; padding: 3px 8px 3px 11px;
+    border: 1.5px solid #e2e8f0; display: flex; flex-direction: column; justify-content: center; gap: 1px;
+    min-height: 0; overflow: hidden;
+  }
+  .s10-card::before {
+    content: ""; position: absolute; left: 4px; top: 5px; bottom: 5px; width: 3px; border-radius: 99px;
+  }
+  .s10-card.teal { background: #ecfdf5; border-color: #6ee7b7; }
+  .s10-card.teal::before { background: var(--teal); }
+  .s10-card.blue { background: #eff6ff; border-color: #93c5fd; }
+  .s10-card.blue::before { background: var(--blue); }
+  .s10-card.red { background: #fef2f2; border-color: #fca5a5; }
+  .s10-card.red::before { background: var(--red); }
+  .s10-card.purple { background: #f5f3ff; border-color: #c4b5fd; }
+  .s10-card.purple::before { background: var(--purple); }
+  .s10-card h3 { margin: 0; font-size: clamp(9.5px, 0.82vw, 11.8px); font-weight: 800; line-height: 1.12; }
+  .s10-card .s10-sub { font-size: clamp(7.8px, 0.66vw, 9.4px); font-weight: 700; color: var(--ink-2); line-height: 1.12; }
+  .s10-card p { margin: 1px 0 0 0; font-size: clamp(8px, 0.68vw, 10.2px); line-height: 1.18; color: var(--ink); }
 
   /* Right Collaboration & Speaker Notes Panel */
   .notes-panel {
@@ -251,7 +297,8 @@
       </div>
     </div>
     <div class="controls">
-      <span class="pill ok" id="totalRuntimePill">Est. Runtime: 4:30 / 5:00</span>
+      <span class="pill ok" id="totalRuntimePill">Pre-Demo: 3:00 · Total: 5:00</span>
+      <button class="primary" id="btnAutoPlay">&#9654; Play Video Flow</button>
       <a class="demo-link" href="../demo/index.html" target="_blank" rel="noopener">Open Live Pit-Call Demo &rarr;</a>
       <button class="purple" id="btnShareLink">Share Edits Link</button>
       <button id="btnExportMd">Export .md</button>
@@ -316,30 +363,21 @@ const DEFAULT_SLIDES = [
     kicker: "AAMAS 2027 · Demonstration Track",
     title: "PACE-F1: Simulator-Grounded Multi-Agent Framework for In-Race Formula 1 Strategy",
     subtitle: "",
-    targetSec: 12,
-    cues: "Clean academic title slide (CraftUtopia style). Keep intro crisp (~12 s) and move straight into Motivation.",
-    notes: "Hello everyone. Today we present PACE-F1, a simulator-grounded multi-agent framework for in-race Formula 1 strategy. We will walk through our motivation, our three-stage framework, key empirical results, and our interactive pit-wall demonstration.",
+    targetSec: 10,
+    transition: "fade",
+    cues: "Clean academic cover slide (10 s). Crisp intro straight into Motivation.",
+    notes: "Hello everyone. Today we present PACE-F1, a simulator-grounded multi-agent framework for in-race Formula 1 strategy.",
     render: () => `
-      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:10px;">
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:14px;">
         <div style="width:68px; height:4px; border-radius:2px; background:var(--teal);"></div>
-        <div style="font-size:18px; font-weight:800; color:var(--ink);">
-          Zelong Liu<sup>1*</sup>, Peng Zhang<sup>2*</sup>, Ruofan Lin<sup>3&dagger;</sup>, Chao Liu<sup>4&ddagger;</sup>
+        <div style="font-size:20px; font-weight:800; color:var(--ink);">
+          Zelong Liu<sup>1</sup>, &nbsp;Peng Zhang<sup>2</sup>, &nbsp;Ruofan Lin<sup>3</sup>, &nbsp;Chao Liu<sup>4</sup>
         </div>
-        <div style="font-size:13px; color:var(--ink-2); line-height:1.5;">
+        <div style="font-size:14px; color:var(--ink-2); line-height:1.6;">
           <sup>1</sup>Icahn School of Medicine at Mount Sinai, USA &nbsp;&middot;&nbsp;
           <sup>2</sup>Independent Researcher, USA<br/>
           <sup>3</sup>Independent Researcher, China &nbsp;&middot;&nbsp;
           <sup>4</sup>Queen Mary University of London, UK
-        </div>
-        <div style="font-size:11.5px; color:var(--muted); line-height:1.4;">
-          <sup>*</sup>Equal contribution &nbsp;&middot;&nbsp;
-          <sup>&dagger;</sup>Experiments &amp; manuscript writing &nbsp;&middot;&nbsp;
-          <sup>&ddagger;</sup>Contributed to &amp; supervised all aspects of this work
-        </div>
-        <div class="chip-row" style="justify-content:center; margin-top:8px;">
-          <span class="chip" style="background:var(--teal-bg); border-color:var(--teal-bd); color:var(--teal);">AAMAS 2027 Demonstration Track</span>
-          <span class="chip">github.com/lucasz13/pace-f1</span>
-          <span class="chip">6,533 Decisions (2024–2025) + 2026 Replays</span>
         </div>
       </div>
     `
@@ -347,109 +385,179 @@ const DEFAULT_SLIDES = [
   {
     id: "s2",
     kicker: "Motivation",
-    title: "Why In-Race Formula 1 Strategy Breaks Standalone LLM Agents",
-    subtitle: "Four core challenges in time-critical sequential decision support:",
-    targetSec: 26,
-    cues: "Point to the 4 short bullets on the left and the 3 measured failure cards on the right (~26 s).",
-    notes: "Formula 1 strategists have only seconds to make pit calls across rival gaps, tyre wear, safety cars, team orders, and weather. Outcome reviews often mistake luck for strategy. In our 2024 baseline test, even given only pre-call facts, a standalone LLM recalled real race finishes on 61 percent of calls, matched simulator grades on only 46 percent, and averaged 5.0 factual errors.",
+    title: "Why LLM Agents Fail in In-Race Formula 1 Strategy",
+    subtitle: "",
+    targetSec: 14,
+    transition: "fade",
+    cues: "Sweep the 4 motivation cards (14 s) while citing the 61% hindsight leak and 5.0 factual errors of standalone LLMs.",
+    notes: "Formula 1 strategists have seconds to call pit stops across rival gaps, tyre wear, safety cars, and weather. Outcome reviews mistake luck for skill, while standalone LLMs leak 61 percent of past finishes and average 5.0 factual errors.",
     render: () => `
-      <div class="grid-2" style="grid-template-columns: 1.35fr 0.85fr; align-items:center;">
-        <ul class="bullets">
-          <li><strong>Seconds to decide:</strong> Pit calls combine rival gaps, tyre wear, safety cars, team orders, and weather.</li>
-          <li><strong>Outcome bias:</strong> Crashes, penalties, and late flags hide true decision quality in finish-based reviews.</li>
-          <li><strong>Hindsight leakage:</strong> Pretrained LLMs recall past race finishes even from pre-call facts alone.</li>
-          <li><strong>Factual errors:</strong> Ungrounded agents hallucinate numbers, and new prompt rules can silently hurt accuracy.</li>
-        </ul>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <div class="card red">
-            <div class="big-num" style="color:var(--red);">~92%</div>
-            <p><strong>Finish variance</strong> from pace, grid &amp; random events</p>
-          </div>
-          <div class="card amber">
-            <div class="big-num" style="color:var(--amber);">61% recall</div>
-            <p><strong>Standalone LLM</strong> hindsight leak (46% agreement)</p>
-          </div>
-          <div class="card purple">
-            <div class="big-num" style="color:var(--purple);">5.0 errors</div>
-            <p><strong>Unsupported facts</strong> per ungrounded LLM review</p>
-          </div>
+      <div class="grid-2" style="flex:1; gap:14px; padding:6px 10px; align-content:center; height:100%;">
+        <div class="card red" style="padding:14px 16px; gap:6px; justify-content:flex-start;">
+          <h3 style="font-size:clamp(15px, 1.45vw, 20px); color:var(--red);">Seconds to decide</h3>
+          <p style="font-size:clamp(11px, 0.92vw, 13.5px); font-weight:600; color:var(--ink);">Pit calls combine rival gaps, tyre wear, safety cars, team orders, and weather</p>
+        </div>
+        <div class="card amber" style="padding:14px 16px; gap:6px; justify-content:flex-start;">
+          <h3 style="font-size:clamp(15px, 1.45vw, 20px); color:var(--amber);">Outcome bias</h3>
+          <p style="font-size:clamp(11px, 0.92vw, 13.5px); font-weight:600; color:var(--ink);">Crashes, penalties, and late flags hide true decision quality in finish-based reviews</p>
+        </div>
+        <div class="card purple" style="padding:14px 16px; gap:6px; justify-content:flex-start;">
+          <h3 style="font-size:clamp(15px, 1.45vw, 20px); color:var(--purple);">Hindsight leakage</h3>
+          <p style="font-size:clamp(11px, 0.92vw, 13.5px); font-weight:600; color:var(--ink);">Pretrained LLMs recall past race finishes even from pre-call facts alone</p>
+        </div>
+        <div class="card teal" style="padding:14px 16px; gap:6px; justify-content:flex-start;">
+          <h3 style="font-size:clamp(15px, 1.45vw, 20px); color:var(--teal);">Factual errors</h3>
+          <p style="font-size:clamp(11px, 0.92vw, 13.5px); font-weight:600; color:var(--ink);">Ungrounded agents hallucinate numbers, and new prompt rules can silently hurt accuracy</p>
         </div>
       </div>
     `
   },
   {
     id: "s3",
-    kicker: "Overview · What Is PACE-F1?",
-    title: "PACE-F1: Verified Tools Decide; Bounded Agents Explain & Audit",
-    subtitle: "A three-stage framework separating statistical grading from multi-agent reasoning.",
-    targetSec: 28,
-    cues: "Trace left-to-right across the finalized Figure 1: (1) Simulator -> MCP Wall -> (2) Multi-Agent Analysis -> (3) Human-in-the-Loop Governance (~28 s).",
-    notes: "PACE-F1 enforces one rule: verified tools decide while bounded agents explain, audit, and escalate. Stage 1 uses a full-grid simulator to grade pre-call decisions and give live pit advice. Stage 2 runs six agents—Claude Opus 5.5 as Master and Claude Sonnet 5.5 for helpers and Checker—behind a current-lap MCP Wall with a locked Simulator Grade. Stage 3 routes uncertain cases to a Human Reviewer and gates new skill packs.",
-    render: () => `
-      <div class="media-box tall" style="flex:1; border:none; padding:2px;">
-        <img src="../demo/media/harness.png" alt="PACE-F1 three-stage workflow diagram" style="max-height:345px;" />
-      </div>
-    `
-  },
-  {
-    id: "s4",
     kicker: "Specific Aims",
     title: "Three Specific Aims of the PACE-F1 Framework",
-    subtitle: "Each aim maps to one stage and runs locally on a standard laptop CPU (<1 GB RAM, no GPU):",
-    targetSec: 24,
-    cues: "Briefly sweep the 3 pillars left-to-right (~24 s), highlighting zero GPU requirement and fast CPU inference.",
-    notes: "PACE-F1 targets three aims. First, leak-free full-grid simulation covering 20 cars in 2024–2025 and 22 from 2026: running offline on a laptop CPU under 1 gigabyte of RAM, it ranks pit windows in 9 seconds per green lap and updates flag alerts in under 30 milliseconds. Second, fact-audited multi-agent explanation behind a current-lap MCP Wall. Third, safe human governance and empirical skill gating.",
+    subtitle: "",
+    targetSec: 14,
+    transition: "fade",
+    cues: "Moved right after Motivation (14 s). Sweep the 3 numbered pillars before revealing the full architecture.",
+    notes: "PACE-F1 pursues three aims: leak-free full-grid simulation on a laptop CPU with no GPU, fact-audited multi-agent reasoning behind a current-lap MCP Wall, and human-in-the-loop governance with empirical skill gating.",
     render: () => `
       <div class="grid-3" style="flex:1; align-items:stretch;">
-        <div class="card teal" style="justify-content:flex-start; gap:10px; padding:18px;">
-          <svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="21" r="13" fill="#fff" stroke="#0f766e" stroke-width="2.5"/><rect x="14" y="4" width="10" height="3.5" rx="1.5" fill="#0f766e"/><line x1="19" y1="21" x2="19" y2="12" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/><line x1="19" y1="21" x2="26" y2="21" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <h3>Aim 1 · Full-Grid Simulator</h3>
-          <p><strong>Grade &amp; advise without hindsight.</strong></p>
+        <div class="card teal" style="justify-content:flex-start; gap:12px; padding:20px 18px;">
+          <span class="num-badge" style="background:var(--teal);">1</span>
+          <h3 style="font-size:15.5px;">Aim 1 &middot; Full-Grid Simulator</h3>
+          <p style="font-weight:800; color:var(--teal);">Grade &amp; advise without hindsight.</p>
           <p>Pre-call data (&lt; k), Monte Carlo + e-value control, live windows (9 s/lap), &lt;30 ms flag alerts, zero GPU.</p>
         </div>
-        <div class="card blue" style="justify-content:flex-start; gap:10px; padding:18px;">
-          <svg width="38" height="38" viewBox="0 0 38 38"><path d="M19 4 L32 10 V20 C32 28 26 33 19 36 C12 33 6 28 6 20 V10 Z" fill="#1d4ed8"/><path d="M13 20 L17 24 L26 15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>Aim 2 · Audited Multi-Agent Analysis</h3>
-          <p><strong>Explain &amp; verify through an MCP Wall.</strong></p>
+        <div class="card blue" style="justify-content:flex-start; gap:12px; padding:20px 18px;">
+          <span class="num-badge" style="background:var(--blue);">2</span>
+          <h3 style="font-size:15.5px;">Aim 2 &middot; Audited Multi-Agent Analysis</h3>
+          <p style="font-weight:800; color:var(--blue);">Explain &amp; verify through an MCP Wall.</p>
           <p>Current-lap cutoff, locked read-only Simulator Grade, Opus 5.5 Master + Sonnet 5.5 helpers &amp; Checker.</p>
         </div>
-        <div class="card purple" style="justify-content:flex-start; gap:10px; padding:18px;">
-          <svg width="38" height="38" viewBox="0 0 38 38"><polygon points="6,7 32,7 22,20 22,32 16,29 16,20" fill="#6d28d9"/></svg>
-          <h3>Aim 3 · Human Governance &amp; Gate</h3>
-          <p><strong>Highlight uncertainty &amp; gate new skills.</strong></p>
+        <div class="card purple" style="justify-content:flex-start; gap:12px; padding:20px 18px;">
+          <span class="num-badge" style="background:var(--purple);">3</span>
+          <h3 style="font-size:15.5px;">Aim 3 &middot; Human Governance &amp; Gate</h3>
+          <p style="font-weight:800; color:var(--purple);">Highlight uncertainty &amp; gate new skills.</p>
           <p>Structured Annotations for Human Reviewer, Simulator Updates, and static + empirical Skill Gate.</p>
         </div>
       </div>
     `
   },
   {
-    id: "s5",
-    kicker: "Major Results · Roadmap",
-    title: "Five Key Empirical Results (6,533 Calls, 2024–2025 + 2026 Cases)",
-    subtitle: "Overview of the five visual results shown next:",
-    targetSec: 18,
-    cues: "Fast ~18 s roadmap before the visual result slides 6–10.",
-    notes: "Next, we walk through five empirical results across 6,533 calls from 2024 and 2025 plus 2026 replays: zero false alarms on valid calls, lower preliminary live loss with sub-30 millisecond alerts, exact-lap safety-car calls, sixfold fewer factual errors behind the MCP Wall, and automatic blocking of a regression-inducing skill pack.",
+    id: "s4",
+    kicker: "Overview · What Is PACE-F1?",
+    title: "PACE-F1: Verified Tools Decide While Bounded Agents Explain & Audit",
+    subtitle: "",
+    targetSec: 20,
+    transition: "fade",
+    cues: "Full 20 s hold on Figure 1 so viewers absorb the 3-stage layout before sliding into the 4 pure-visual module animations.",
+    notes: "Here is the complete PACE-F1 three-stage architecture. Verified tools decide while bounded agents explain and audit: Stage 1 simulates and locks the grade, the red MCP Wall seals post-call data, Stage 2 runs six specialized agents with a fact-checking Checker, and Stage 3 handles human annotations and skill gating.",
     render: () => `
-      <div style="display:flex; flex-direction:column; gap:12px; justify-content:center; flex:1;">
-        <ul class="bullets">
-          <li><strong>Result 1 (Pre-Call Grading):</strong> <strong>0/24</strong> false alarms on valid calls (vs. 8/24 outcome review, <em>p</em> = 0.008) with transparent public-feed abstention.</li>
-          <li><strong>Result 2 (Live Advice &amp; Madrid L14):</strong> Lowest point-estimate loss (<strong>0.18</strong> vs. 0.30 / 0.35 pts/call, preliminary) + <strong>&lt;30 ms</strong> mid-lap flag alerts.</li>
-          <li><strong>Result 3 (Lap-by-Lap Replays):</strong> Exact-lap adopted SC calls (Qatar 2025 L7) and avoiding over-early green stops (Austria 2026 L12).</li>
-          <li><strong>Result 4 (Checker &amp; MCP Wall):</strong> Cuts factual errors <strong>6&times;</strong> (1.2 &rarr; 0.2 on 2024 dev; 0.8 on 2025 held-out) while blocking future laps.</li>
-          <li><strong>Result 5 (Skill Gate):</strong> Blocks a rule-compliant <em>pit-exit traffic</em> pack that drops approval from <strong>11/12 &rarr; 8/12</strong>.</li>
-        </ul>
+      <div class="media-box tall" style="flex:1; border:none; padding:2px;">
+        <img src="../demo/media/harness.png" alt="PACE-F1 three-stage workflow diagram" style="max-height:360px;" />
       </div>
     `
   },
   {
+    id: "s5",
+    kicker: "Visual Walkthrough · Module 1",
+    title: "Visual: Stage 1 Full-Grid Monte Carlo Simulator",
+    subtitle: "",
+    targetSec: 16,
+    transition: "push",
+    fullBleed: true,
+    cues: "[PURE VISUAL VIDEO · NO SLIDE TEXT · 16 s] Push transition from Overview into 22-car track radar -> 128 Monte Carlo world trajectories -> expected-points distributions & locked Simulator Grade.",
+    notes: "In Stage 1, our full-grid simulator reads pre-call gaps, tyre wear, and safety-car odds at Lap k, then branches pit options across 128 Monte Carlo worlds. Expected-points curves and e-value control lock a read-only Simulator Grade on a laptop CPU.",
+    render: () => `
+      <video src="../demo/media/mod1_simulator.mp4" poster="../demo/media/mod1_simulator_poster.png" autoplay muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+    `
+  },
+  {
     id: "s6",
+    kicker: "Visual Walkthrough · Module 2",
+    title: "Visual: Current-Lap MCP Wall",
+    subtitle: "",
+    targetSec: 12,
+    transition: "push",
+    fullBleed: true,
+    cues: "[PURE VISUAL VIDEO · NO SLIDE TEXT · 12 s] Push transition showing timeline split at Lap 44: 5 pre-call tools streaming 200 OK while recorded L45-71 archive probes bounce off the red MCP shield with 403.",
+    notes: "Next, the current-lap MCP Wall splits the race at Lap k. Pre-call tools and the locked grade flow to agents with 200 OK, while any query for recorded post-call stops, lap times, or final standings is blocked with 403 Refused.",
+    render: () => `
+      <video src="../demo/media/mod2_mcp_wall.mp4" poster="../demo/media/mod2_mcp_wall_poster.png" autoplay muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+    `
+  },
+  {
+    id: "s7",
+    kicker: "Visual Walkthrough · Module 3",
+    title: "Visual: Stage 2 Multi-Agent Analysis & Fact Audit",
+    subtitle: "",
+    targetSec: 14,
+    transition: "push",
+    fullBleed: true,
+    cues: "[PURE VISUAL VIDEO · NO SLIDE TEXT · 14 s] Push transition showing Rival Gaps & Tyre State helpers -> Opus 5.5 Master + modular skills -> Sonnet 5.5 Checker Pass 1 Revise loop -> Pass 2 Verified Report.",
+    notes: "Behind the wall, Stage 2 coordinates six agents. Rival Gaps and Tyre State helpers feed our Opus 5.5 Master, which combines modular skills to draft a report. The Sonnet 5.5 Checker audits claims—triggering one revision pass before stamping a Verified Report.",
+    render: () => `
+      <video src="../demo/media/mod3_multi_agent.mp4" poster="../demo/media/mod3_multi_agent_poster.png" autoplay muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+    `
+  },
+  {
+    id: "s8",
+    kicker: "Visual Walkthrough · Module 4",
+    title: "Visual: Stage 3 Human Governance & Two-Stage Skill Gate",
+    subtitle: "",
+    targetSec: 14,
+    transition: "push",
+    fullBleed: true,
+    cues: "[PURE VISUAL VIDEO · NO SLIDE TEXT · 14 s] Push transition showing Annotation -> Human Reviewer -> Simulator Update loop on top, and per-race-tyre-deg passing Gate 1 Static Rules into Gate 2 Paired Eval below.",
+    notes: "Finally, Stage 3 adds human governance and skill gating. Verified reports attach annotations for a human reviewer to guide simulator updates without altering the locked grade, while new packs like per-race-tyre-deg must pass static rules and paired empirical checks.",
+    render: () => `
+      <video src="../demo/media/mod4_governance.mp4" poster="../demo/media/mod4_governance_poster.png" autoplay muted playsinline style="width:100%; height:100%; object-fit:cover; display:block;"></video>
+    `
+  },
+  {
+    id: "s9",
+    kicker: "Major Results · Roadmap",
+    title: "Five Key Empirical Results (6,533 Calls, 2024–2025 + 2026 Cases)",
+    subtitle: "",
+    targetSec: 12,
+    transition: "fade",
+    cues: "Fast 12 s roadmap bridging from the visual module walkthrough into Slides 10–13 empirical results.",
+    notes: "Across 6,533 calls from 2024 and 2025 plus 2026 replays, we highlight four empirical results before stepping into our live interactive pit-wall copilot.",
+    render: () => `
+      <div style="display:flex; flex-direction:column; gap:6px; justify-content:center; flex:1; min-height:0;">
+        <div class="roadmap-row">
+          <span class="num-badge sm" style="background:var(--teal);">1</span>
+          <div><strong>Result 1 (Pre-Call Grading):</strong> <strong style="color:var(--teal);">0/24</strong> false alarms on valid calls (vs. 8/24 outcome review, <em>p</em> = 0.008) with transparent public-feed abstention.</div>
+        </div>
+        <div class="roadmap-row">
+          <span class="num-badge sm" style="background:var(--blue);">2</span>
+          <div><strong>Result 2 (Live Advice &amp; Madrid L14):</strong> Lowest point-estimate loss (<strong style="color:var(--blue);">0.18</strong> vs. 0.30 / 0.35 pts/call, preliminary) + <strong style="color:var(--blue);">&lt;30 ms</strong> mid-lap flag alerts.</div>
+        </div>
+        <div class="roadmap-row">
+          <span class="num-badge sm" style="background:var(--teal);">3</span>
+          <div><strong>Result 3 (Lap-by-Lap Replays):</strong> Exact-lap adopted SC calls (Qatar 2025 L7) and avoiding over-early green stops (Austria 2026 L12).</div>
+        </div>
+        <div class="roadmap-row">
+          <span class="num-badge sm" style="background:var(--amber);">4</span>
+          <div><strong>Result 4 (Checker &amp; MCP Wall):</strong> Cuts factual errors <strong style="color:var(--amber);">6&times;</strong> (1.2 &rarr; 0.2 on 2024 dev; 0.8 on 2025 held-out) while sealing post-call records.</div>
+        </div>
+        <div class="roadmap-row">
+          <span class="num-badge sm" style="background:var(--purple);">5</span>
+          <div><strong>Result 5 (Pit-Wall Demo &amp; Skill Gate):</strong> Live 22-car strategy copilot + empirical Skill Gate blocking a regression pack (<strong style="color:var(--purple);">11/12 &rarr; 8/12</strong>).</div>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "s10",
     kicker: "Result 1 · Pre-Call Grading & Selective Abstention",
     title: "Zero False Alarms on Valid Calls & Pit-Wall Potential of Abstention",
-    subtitle: "6,533 candidate calls (2024–2025) & 43 blind human-annotated labels:",
-    targetSec: 27,
-    cues: "Lead with the left chart (0/24 vs 8/24 false alarms, p = 0.008), then explain the right chart (>92% of public-feed abstentions are solvable by real F1 teams).",
-    notes: "First, across 3,029 supported calls, PACE-F1 flags only two clear mistakes—both McLarens at Qatar 2025—with zero false alarms on 24 valid calls versus 8 of 24 under outcome review. On the remaining 53.6 percent of points, PACE-F1 abstains rather than guessing missing public tyre bounds; over 92 percent stem from team-private inputs that real pit walls can supply directly.",
+    subtitle: "",
+    targetSec: 14,
+    transition: "fade",
+    cues: "14 s: Left chart (0/24 vs 8/24 false alarms, p = 0.008) and right chart (>92% of public-feed abstentions solvable by real F1 teams).",
+    notes: "First, on 3,029 supported calls, PACE-F1 flags only both McLarens at Qatar 2025 with zero false alarms on 24 valid calls versus 8 of 24 under outcome review. Over 92 percent of public-feed abstentions stem from team-private inputs.",
     render: () => `
       <div class="grid-2" style="flex:1;">
         <div class="card" style="background:#ffffff; justify-content:space-between;">
@@ -508,13 +616,14 @@ const DEFAULT_SLIDES = [
     `
   },
   {
-    id: "s7",
+    id: "s11",
     kicker: "Result 2 · Live Strategy Advice & Instant Precursor Alert",
     title: "Live Benchmark & Madrid 2026 Lap 14 Instant Flag Call",
-    subtitle: "Left: Points lost per call (15 cases, 64 free calls) · Right: Madrid L14 animated PACE vs. Reality",
-    targetSec: 28,
-    cues: "Let the 24.5 s animated madrid_call.gif play a full cycle on the right while narrating (~28 s)!",
-    notes: "Second, across 15 live replay cases spanning 64 free calls, PACE-F1 reaches the lowest preliminary loss at 0.18 race points per call versus 0.30 for F1 StratLab and 0.35 for real teams. On the right, on Madrid 2026 lap 14, when Stroll stops on track, our sub-30 millisecond alert calls BOX for Norris 5.8 seconds before pit entry to capture roughly a 15-second VSC gain.",
+    subtitle: "",
+    targetSec: 14,
+    transition: "fade",
+    cues: "14 s: Left benchmark (0.18 vs 0.30 / 0.35 pts/call) + right Madrid L14 <30 ms flag alert replay.",
+    notes: "Second, across 15 live replay cases, PACE-F1 achieves the lowest preliminary loss at 0.18 points per call versus 0.30 for F1 StratLab and 0.35 for teams. On Madrid 2026 Lap 14, our sub-30 millisecond alert calls BOX 5.8 seconds before commit.",
     render: () => `
       <div class="grid-2" style="flex:1;">
         <div class="media-box">
@@ -529,34 +638,38 @@ const DEFAULT_SLIDES = [
     `
   },
   {
-    id: "s8",
+    id: "s12",
     kicker: "Result 3 · Lap-by-Lap Race Comparisons",
     title: "Exact-Lap Safety Car Calls & Avoiding Early Green Stops",
-    subtitle: "Left: Qatar 2025 Lap 7 (Safety Car) · Right: Austria 2026 Lap 12 (Green-Flag Early Stop)",
-    targetSec: 27,
-    cues: "Let the 26.8 s austria_call.gif play a full cycle on the right showing P2 STAY OUT vs. P11 BOX into traffic (~27 s)!",
-    notes: "Third, we compare lap-by-lap behavior on two contrasting races. On the left, at Qatar 2025, PACE-F1 calls BOX on Lap 7—the exact Safety Car lap—whereas StratLab waits until Lap 9 and McLaren stays out. On the right, on Lap 12 of Austria 2026, our 22-car simulator keeps Hamilton out in P2 for a +5.88-point two-stop advantage across all 11 model variants, while reality boxes early into traffic.",
+    subtitle: "Left: Qatar 2025 Lap 7 (PACE: BOX vs. Reality: STAY OUT) · Right: Austria 2026 Lap 12 (PACE: STAY OUT vs. Reality: BOX)",
+    targetSec: 14,
+    transition: "fade",
+    cues: "14 s: Side-by-side animated BOX vs. STAY OUT symmetry (Qatar L7 Piastri +3.1 pts vs. Austria L12 Hamilton +5.88 pts).",
+    notes: "Third, side-by-side replays show exact-lap precision: at Qatar 2025 Lap 7, PACE boxes leader Piastri under Safety Car for plus 3.1 points, while at Austria 2026 Lap 12 it keeps Hamilton out in P2 for plus 5.88 points across all 11 variants.",
     render: () => `
-      <div class="grid-2" style="flex:1;">
-        <div class="media-box">
-          <img src="../demo/media/live_qatar.png" alt="Qatar 2025 Lap 7 live pit window comparison" />
-          <div class="media-cap">Qatar 2025 L7: PACE live calls BOX on exact SC lap (McLaren stayed out; StratLab waited to L9)</div>
+      <div class="grid-2" style="flex:1; height:100%; min-height:0;">
+        <div class="media-box dark" style="padding:7px 8px; gap:5px; justify-content:space-between; height:100%;">
+          <div class="s8-pill">QATAR 2025 L7 &middot; SAFETY CAR | PACE: BOX vs. REALITY: STAY OUT</div>
+          <img src="../demo/media/qatar_piastri_call.gif" alt="Qatar 2025 Lap 7 Piastri PACE BOX vs Reality STAY OUT replay" style="flex:1 1 0; min-height:0; width:100%; max-height:none; object-fit:contain;" />
+          <div class="media-cap" style="margin-top:0; font-size:clamp(8.5px, 0.72vw, 10.5px); line-height:1.25;">Qatar 2025 L7 (Piastri, P1): PACE calls BOX on exact SC lap (+3.1 pts, free stop ahead of VER) vs. McLaren STAY OUT (lost win P1 &rarr; P2).</div>
         </div>
-        <div class="media-box dark">
-          <img src="../demo/media/austria_call.gif" alt="Austria 2026 Lap 12 Hamilton animated comparison" />
-          <div class="media-cap">Austria 2026 L12: PACE stays out (+5.88 pts across all 11 variants) vs. early green stop into P11 traffic</div>
+        <div class="media-box dark" style="padding:7px 8px; gap:5px; justify-content:space-between; height:100%;">
+          <div class="s8-pill">AUSTRIA 2026 L12 &middot; GREEN FLAG | PACE: STAY OUT vs. REALITY: BOX</div>
+          <img src="../demo/media/austria_call.gif" alt="Austria 2026 Lap 12 Hamilton animated comparison" style="flex:1 1 0; min-height:0; width:100%; max-height:none; object-fit:contain;" />
+          <div class="media-cap" style="margin-top:0; font-size:clamp(8.5px, 0.72vw, 10.5px); line-height:1.25;">Austria 2026 L12 (Hamilton, P2): PACE calls STAY OUT (+5.88 pts across all 11 variants) vs. Ferrari early green BOX into P11 traffic.</div>
         </div>
       </div>
     `
   },
   {
-    id: "s9",
+    id: "s13",
     kicker: "Result 4 · Checker Fact Audit & Current-Lap MCP Wall",
     title: "6× Reduction in Factual Errors Behind a Live MCP Wall",
-    subtitle: "Left: Factual errors per report · Right: Live MCP Wall probe & Austria L44 Checker audit",
-    targetSec: 28,
-    cues: "[INTERACTIVE DEMO] Point to 5.0 -> 1.2 -> 0.2 (0.8 on 2025), then drag the MCP slider past Lap 44 to show live 403 REFUSED (~28 s)!",
-    notes: "Fourth, standalone LLMs average 5.0 factual errors per review and Master-only drafts average 1.2. Adding helpers and Checker auditing with one revision cuts errors sixfold to 0.2 on 2024 calls, rising to 0.8 on held-out 2025 races. On the right, dragging the MCP Wall slider past Lap 44 triggers a live 403 REFUSED block, while Austria L44 shows a clean Pass 2 Checker revision.",
+    subtitle: "",
+    targetSec: 12,
+    transition: "fade",
+    cues: "12 s (marks exact 3:00 / 180 s pre-demo budget!): Point to 5.0 -> 1.2 -> 0.2 (0.8 on 2025) and live 403 REFUSED cutoff.",
+    notes: "Fourth, adding helpers and Checker auditing cuts factual errors sixfold from 1.2 to 0.2 on 2024 calls and 0.8 on held-out 2025 races, while any query past Lap 44 triggers a live 403 Refused block at the MCP Wall.",
     render: () => `
       <div class="grid-2" style="flex:1;">
         <div class="card" style="background:#ffffff; justify-content:space-between;">
@@ -591,81 +704,71 @@ const DEFAULT_SLIDES = [
         <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
           <div class="mini-mcp">
             <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800; color:var(--red);">
-              <span>LIVE MCP WALL PROBE</span>
-              <span style="color:var(--ink);">k = 44 · Query = <strong id="s9LapVal" style="color:var(--teal);">44</strong></span>
+              <span>LIVE MCP WALL CUTOFF</span>
+              <span style="color:var(--ink);">Decision Lap k = 44 &middot; Query = <strong id="s9LapVal" style="color:var(--teal);">44</strong></span>
             </div>
             <input type="range" id="s9Slider" min="36" max="54" value="44" />
-            <div class="mini-out ok" id="s9Out">200 OK · Current Lap (&le; 44)</div>
+            <div class="mini-out ok" id="s9Out">200 OK &middot; race_timeline(until_lap=44)</div>
           </div>
           <div class="card red" style="padding:10px 12px;">
-            <p style="font-size:11.5px;"><strong style="color:var(--red);">Austria L44 Pass 1 &rarr; REVISE:</strong> Checker flagged an unsupported claim in the initial draft.</p>
+            <p style="font-size:11.5px;"><strong style="color:var(--red);">Austria L44 Pass 1 &rarr; REVISE:</strong> Checker flagged an unsupported claim in the initial draft against raw MCP outputs.</p>
           </div>
           <div class="card teal" style="padding:10px 12px;">
-            <p style="font-size:11.5px;"><strong style="color:var(--teal);">Pass 2 &rarr; PASS:</strong> Locked grade (<code>ALTERNATIVE</code>) preserved + Annotation highlighted for Human Reviewer.</p>
+            <p style="font-size:11.5px;"><strong style="color:var(--teal);">Pass 2 &rarr; PASS:</strong> Locked grade (ALTERNATIVE) preserved + structured Annotation highlighted for Human Reviewer.</p>
           </div>
         </div>
       </div>
     `
   },
   {
-    id: "s10",
-    kicker: "Result 5 · Two-Stage Skill Gate",
-    title: "Empirical Gating Catches Silent Regressions from New Skill Packs",
-    subtitle: "Left: Two-stage Skill Gate (Rules + Eval) · Right: Rule-compliant pit-exit traffic pack (n = 12)",
-    targetSec: 24,
-    cues: "Point to the static+empirical funnel on the left and the blocked regression bars on the right (~24 s).",
-    notes: "Fifth, modular skill packs must clear our two-stage Skill Gate before deployment. Gate 1 runs static checks blocking grade overrides, benchmark leaks, and unauthorized tools or scripts. Gate 2 tests before-and-after performance: when a rule-compliant pit-exit traffic pack dropped Checker approval from 11 to 8 of 12 and coverage from 0.73 to 0.68, the gate automatically blocked it.",
+    id: "s14",
+    kicker: "Live Pit-Wall Simulator",
+    title: "Interactive PACE-F1 Pit-Wall Copilot",
+    subtitle: "Austria 2026 (Antonelli L43–L45)",
+    targetSec: 110,
+    transition: "fade",
+    cues: "Final Demo Video (starts at 3:00, runs ~1:50 to 4:50): Play embedded pitwall_demo.mp4 while walking through the 4 stages on the right.",
+    notes: "Now let us see all three stages working together in our interactive PACE-F1 Pit-Wall Copilot on Austria 2026 for Antonelli across Laps 43 to 45. First, in Live Pit Advice, the full-grid CPU simulator advises staying out on Lap 43 and targeting Lap 45 Hards as Russell pits. Second, in Evaluate Team Call, the locked pre-call audit grades Lap 44 Stay Out as a valid alternative with zero false alarms. Third, under MCP Wall Protection, querying recorded post-call results hits 403 Refused, restricting agents strictly to Lap 44 and earlier data. Finally, Governance and Skill Gate logs a human-review annotation while validating a new per-race tyre-deg pack—using the same empirical gate that blocked a regression pack dropping approval from 11 to 8 of 12.",
     render: () => `
-      <div class="grid-2" style="flex:1;">
-        <div class="card purple" style="justify-content:space-between; padding:14px 16px;">
-          <h3 style="text-align:center; color:var(--purple);">Two-Stage Skill Gate Pipeline</h3>
-          <svg viewBox="0 0 340 195" style="width:100%; height:auto;">
-            <rect x="85" y="6" width="170" height="30" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="4,3"/>
-            <text x="170" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#6d28d9">+ Modular Skill Pack</text>
-            <line x1="170" y1="36" x2="170" y2="52" stroke="#6d28d9" stroke-width="2"/>
-            <rect x="20" y="54" width="300" height="54" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
-            <text x="170" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">Gate 1 · Static Rule Checks (Instant)</text>
-            <text x="170" y="92" text-anchor="middle" font-size="9.5" fill="#334155">&#10005; Grade override &nbsp;&middot;&nbsp; &#10005; 43 eval leaks &nbsp;&middot;&nbsp; &#10005; External tools / scripts</text>
-            <line x1="170" y1="108" x2="170" y2="124" stroke="#6d28d9" stroke-width="2"/>
-            <rect x="20" y="126" width="300" height="54" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
-            <text x="170" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">Gate 2 · Paired Empirical Evaluation</text>
-            <text x="170" y="164" text-anchor="middle" font-size="10" fill="#334155">Verifies Checker approval &amp; explanation coverage do not drop</text>
-          </svg>
+      <div class="grid-2" style="grid-template-columns: 1.68fr 0.76fr; flex:1; height:100%; min-height:0; gap:10px;">
+        <div class="media-box dark" style="padding:5px; gap:4px; justify-content:space-between; height:100%;">
+          <video src="../demo/media/pitwall_demo.mp4" poster="../demo/media/pitwall_demo_poster.png" autoplay loop muted playsinline controls style="flex:1 1 0; min-height:0; width:100%; height:0; border-radius:6px; object-fit:contain; background:#090d13;"></video>
+          <div class="media-cap" style="margin-top:0; font-size:clamp(8.5px, 0.72vw, 10.5px);">Real 2026 Austrian GP telemetry</div>
         </div>
-        <div class="card" style="background:#ffffff; justify-content:space-between;">
-          <h3 style="text-align:center; color:var(--ink);">Skill Gate Test: Pit-Exit Traffic Pack (n = 12)</h3>
-          <svg viewBox="0 0 360 195" style="width:100%; height:auto;">
-            <line x1="45" y1="28" x2="340" y2="28" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-            <line x1="45" y1="90" x2="340" y2="90" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-            <line x1="45" y1="152" x2="340" y2="152" stroke="#334155" stroke-width="1.5"/>
-            <text x="38" y="32" text-anchor="end" font-size="10" fill="#64748b">100%</text>
-            <text x="38" y="94" text-anchor="end" font-size="10" fill="#64748b">50%</text>
-            <text x="38" y="156" text-anchor="end" font-size="10" fill="#64748b">0%</text>
-            <rect x="70" y="38" width="44" height="114" rx="5" fill="#0f766e"/>
-            <text x="92" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">11/12</text>
-            <rect x="122" y="69" width="44" height="83" rx="5" fill="#dc2626"/>
-            <text x="144" y="61" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">8/12</text>
-            <text x="118" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#111827">Checker Approval</text>
-            <rect x="215" y="61" width="44" height="91" rx="5" fill="#0f766e"/>
-            <text x="237" y="53" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">0.73</text>
-            <rect x="267" y="68" width="44" height="84" rx="5" fill="#dc2626"/>
-            <text x="289" y="60" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">0.68</text>
-            <text x="263" y="170" text-anchor="middle" font-size="11" font-weight="800" fill="#111827">Explanation Coverage</text>
-            <rect x="115" y="178" width="130" height="17" rx="4" fill="#fef2f2" stroke="#dc2626"/>
-            <text x="180" y="190" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">GATE RESULT: BLOCKED</text>
-          </svg>
+        <div style="display:grid; grid-template-rows:repeat(4, minmax(0, 1fr)); gap:5px; min-height:0; height:100%;">
+          <div class="s10-card teal">
+            <h3 style="color:var(--teal);">1 &middot; Live Pit Advice</h3>
+            <div class="s10-sub">Stage 1 Full-Grid Simulator</div>
+            <p>Full-grid CPU simulator advises staying out on Lap 43 and targeting Lap 45 Hards.</p>
+          </div>
+          <div class="s10-card blue">
+            <h3 style="color:var(--blue);">2 &middot; Evaluate Team Call</h3>
+            <div class="s10-sub">Stage 2 Locked Grade</div>
+            <p>Pre-call audit grades Lap 44 Stay Out as a valid alternative with zero false alarms.</p>
+          </div>
+          <div class="s10-card red">
+            <h3 style="color:var(--red);">3 &middot; MCP Wall Protection</h3>
+            <div class="s10-sub">Zero Hindsight</div>
+            <p>Blocks recorded post-call results (403 Refused) so agents see only Lap &le; 44 data.</p>
+          </div>
+          <div class="s10-card purple">
+            <h3 style="color:var(--purple);">4 &middot; Governance &amp; Skill Gate</h3>
+            <div class="s10-sub">Stage 3 Oversight</div>
+            <p>Logs a human-review annotation while the Skill Gate validates a new per-race tyre-deg pack.</p>
+          </div>
         </div>
       </div>
     `
   },
   {
-    id: "s11",
+    id: "s15",
     kicker: "Live Booth Experience & Open Release",
     title: "Visit Our Booth: Step Into the F1 Race Engineer's Seat",
     subtitle: "Offline interactive pit-wall simulator + open-source code, locked grades & browser explorer.",
-    targetSec: 20,
-    cues: "End clearly on the interactive pit-wall booth invite and GitHub link (~20 s). Total recording finishes cleanly around 4:25–4:35 (safely under 5:00)!",
-    notes: "At AAMAS 2027, visitors can step into the F1 race engineer's seat on our offline pit-wall simulator, make live strategy calls on real 2025 and 2026 races, probe the MCP Wall, and browse all 6,533 graded calls. Everything is open source on GitHub—thank you for watching, and come make the call at our booth!",
+    targetSec: 10,
+    transition: "fade",
+    cues: "Closing 10 s booth invite & GitHub URL (finishes cleanly at 5:00 exact).",
+    notes: "Visit our AAMAS 2027 booth to step into the race engineer's seat on our offline laptop demo and explore all 6,533 graded calls. Everything is open source on GitHub—thank you for watching!",
     render: () => `
       <div class="grid-2" style="flex:1;">
         <div class="card teal" style="justify-content:space-between; padding:18px;">
@@ -674,7 +777,7 @@ const DEFAULT_SLIDES = [
             <p style="margin-top:6px;">Step into the race engineer's seat on Qatar 2025, Madrid 2026 &amp; Austria 2026, make live pit calls, and compare against PACE-F1, real teams &amp; F1 StratLab.</p>
           </div>
           <div style="margin-top:12px;">
-            <a class="demo-link" href="../demo/index.html" target="_blank" rel="noopener">Launch Interactive Pit-Call Demo &rarr;</a>
+            <a class="demo-link" href="../demo/index.html" target="_blank" rel="noopener">Interactive Pit-Call Demo &rarr;</a>
           </div>
         </div>
         <div class="card blue" style="justify-content:space-between; padding:18px;">
@@ -683,7 +786,7 @@ const DEFAULT_SLIDES = [
             <p style="margin-top:6px;">Probe the MCP Wall (<code>403 REFUSED</code>), inspect Checker diffs &amp; Human Annotations, test the Skill Gate, and browse all 6,533 graded decisions.</p>
           </div>
           <div style="margin-top:12px;">
-            <a class="demo-link" style="background:var(--blue);" href="../index.html" target="_blank" rel="noopener">Open 6,533-Call Decision Explorer &rarr;</a>
+            <a class="demo-link" style="background:var(--blue);" href="../index.html" target="_blank" rel="noopener">6,533-Call Decision Explorer &rarr;</a>
           </div>
         </div>
       </div>
@@ -695,12 +798,13 @@ const DEFAULT_SLIDES = [
   }
 ];
 
-const STORAGE_KEY = "pace_f1_video_deck_v3_aamas";
+const STORAGE_KEY = "pace_f1_video_deck_v5_aamas";
 const WPM = 145;
 let state = { notes: {}, comments: {}, reviewer: "" };
 let cur = 0;
 let timerInt = null;
 let timerSec = 0;
+let autoPlayTimer = null;
 
 function escapeHtml(str) {
   return String(str ?? "").replace(/[&<>"']/g, ch => (
@@ -777,19 +881,21 @@ function fmtTime(sec) {
 }
 
 function updateTotalRuntime() {
-  let tot = 0;
-  DEFAULT_SLIDES.forEach(sl => { tot += estSeconds(getNote(sl)); });
+  let preDemo = 0, total = 0;
+  DEFAULT_SLIDES.forEach((sl, idx) => {
+    total += sl.targetSec;
+    if (idx < 13) preDemo += sl.targetSec;
+  });
   const pill = document.getElementById("totalRuntimePill");
-  pill.textContent = `Est. Runtime: ${fmtTime(tot)} / 5:00`;
-  pill.className = tot <= 300 ? "pill ok" : "pill over";
+  pill.textContent = `Pre-Demo: ${fmtTime(preDemo)} · Total: ${fmtTime(total)} / 5:00`;
+  pill.className = total <= 300 ? "pill ok" : "pill over";
 }
 
 function renderRail() {
   const rail = document.getElementById("slideRail");
   let cum = 0;
   rail.innerHTML = DEFAULT_SLIDES.map((sl, i) => {
-    const note = getNote(sl);
-    const dur = estSeconds(note);
+    const dur = sl.targetSec;
     const start = cum;
     cum += dur;
     const edited = state.notes[sl.id] !== undefined && state.notes[sl.id] !== sl.notes;
@@ -797,12 +903,12 @@ function renderRail() {
     return `
       <div class="thumb ${i === cur ? "active" : ""}" data-idx="${i}">
         <div class="thumb-top">
-          <span>Slide ${i + 1}</span>
+          <span>Slide ${i + 1}${sl.fullBleed ? " · Visual" : ""}</span>
           <span>${fmtTime(start)}–${fmtTime(cum)}</span>
         </div>
         <div class="thumb-title">${sl.title}</div>
         <div class="thumb-meta">
-          <span>~${dur}s</span>
+          <span>${dur}s${sl.transition === "push" ? " · push" : ""}</span>
           ${edited ? `<span class="dot-edited" title="Edited"></span>` : ""}
           ${nCom ? `<span class="dot-comment">&#128172; ${nCom}</span>` : ""}
         </div>
@@ -810,29 +916,35 @@ function renderRail() {
     `;
   }).join("");
   rail.querySelectorAll(".thumb").forEach(el => {
-    el.onclick = () => { cur = Number(el.dataset.idx); renderAll(); };
+    el.onclick = () => { stopAutoPlay(); cur = Number(el.dataset.idx); renderAll(); };
   });
 }
 
 function renderSlide() {
   const sl = DEFAULT_SLIDES[cur];
   const frame = document.getElementById("slideFrame");
-  frame.innerHTML = `
-    <div class="slide-top-accent"></div>
-    <div class="slide-header">
-      <div class="slide-kicker">${sl.kicker}</div>
-      <div class="slide-num">Slide ${cur + 1} / ${DEFAULT_SLIDES.length}</div>
-    </div>
-    <div>
-      <h2 class="slide-title">${sl.title}</h2>
-      ${sl.subtitle ? `<p class="slide-sub">${sl.subtitle}</p>` : ""}
-    </div>
-    <div class="slide-body">${sl.render()}</div>
-    <div class="slide-footer">
-      <span>PACE-F1 &middot; AAMAS 2027 Demonstration Track</span>
-      <span>Target: ~${estSeconds(getNote(sl))}s</span>
-    </div>
-  `;
+  frame.classList.remove("full-bleed", "anim-fade", "anim-push");
+  void frame.offsetWidth;
+  if (sl.fullBleed) {
+    frame.classList.add("full-bleed");
+    frame.innerHTML = sl.render();
+  } else {
+    frame.innerHTML = `
+      <div class="slide-top-accent"></div>
+      <div class="slide-header">
+        <div class="slide-kicker">${sl.kicker}</div>
+      </div>
+      <div>
+        <h2 class="slide-title">${sl.title}</h2>
+        ${sl.subtitle ? `<p class="slide-sub">${sl.subtitle}</p>` : ""}
+      </div>
+      <div class="slide-body">${sl.render()}</div>
+      <div class="slide-footer">
+        <span>PACE-F1 &middot; AAMAS 2027 Demonstration Track</span>
+      </div>
+    `;
+  }
+  frame.classList.add(sl.transition === "push" ? "anim-push" : "anim-fade");
 
   const s9 = document.getElementById("s9Slider");
   if (s9) {
@@ -845,7 +957,7 @@ function renderSlide() {
         out.textContent = `200 OK · race_timeline(until_lap=${lap}) → Ex-ante state (< lap ${lap}; lap <= 44).`;
       } else {
         out.className = "mini-out deny";
-        out.textContent = `403 REFUSED · Lap ${lap} > decision lap 44. Future data blocked.`;
+        out.textContent = `403 REFUSED · Lap ${lap} > decision lap 44. Recorded post-call data blocked.`;
       }
     };
     s9.oninput = updateS9;
@@ -928,8 +1040,43 @@ document.getElementById("btnAddComment").onclick = () => {
   renderAll();
 };
 
-document.getElementById("btnPrev").onclick = () => { if (cur > 0) { cur--; renderAll(); } };
-document.getElementById("btnNext").onclick = () => { if (cur < DEFAULT_SLIDES.length - 1) { cur++; renderAll(); } };
+function stopAutoPlay() {
+  if (autoPlayTimer) {
+    clearTimeout(autoPlayTimer);
+    autoPlayTimer = null;
+  }
+  const btn = document.getElementById("btnAutoPlay");
+  if (btn) btn.innerHTML = "&#9654; Play Video Flow";
+}
+
+function stepAutoPlay() {
+  const sl = DEFAULT_SLIDES[cur];
+  autoPlayTimer = setTimeout(() => {
+    if (cur < DEFAULT_SLIDES.length - 1) {
+      cur++;
+      renderAll();
+      stepAutoPlay();
+    } else {
+      stopAutoPlay();
+      toast("Finished full 5:00 presentation video flow!");
+    }
+  }, sl.targetSec * 1000);
+}
+
+document.getElementById("btnAutoPlay").onclick = () => {
+  if (autoPlayTimer) {
+    stopAutoPlay();
+    toast("Paused video flow preview.");
+  } else {
+    document.getElementById("btnAutoPlay").innerHTML = "&#9208; Stop Flow";
+    renderAll();
+    stepAutoPlay();
+    toast("Playing timed slide & visual video flow...");
+  }
+};
+
+document.getElementById("btnPrev").onclick = () => { stopAutoPlay(); if (cur > 0) { cur--; renderAll(); } };
+document.getElementById("btnNext").onclick = () => { stopAutoPlay(); if (cur < DEFAULT_SLIDES.length - 1) { cur++; renderAll(); } };
 
 document.getElementById("btnCopyNote").onclick = () => {
   navigator.clipboard.writeText(getNote(DEFAULT_SLIDES[cur])).then(() => toast("Copied slide speaker note!"));
