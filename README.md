@@ -13,10 +13,10 @@ PACE-F1 is an open-source, decision-time **Formula 1 race strategy harness and r
 ## Live Demo Highlights (2025–2026 Seasons)
 
 Try the full offline interactive demos directly in your browser—no install or API key required:
-- **Interactive 22-Car Pit-Wall Strategy Copilot:** [`site/pitwall_demo/index.html`](site/pitwall_demo/index.html) ([live GitHub Pages](https://lucasz13.github.io/pace-f1/pitwall_demo/))
-- **Interactive *Box or Stay Out?* Booth Challenge:** [`site/demo/index.html`](site/demo/index.html) ([live GitHub Pages](https://lucasz13.github.io/pace-f1/demo/))
-- **6,533-Call Decision Explorer (2024–2025):** [`site/index.html`](site/index.html) ([live GitHub Pages](https://lucasz13.github.io/pace-f1/))
-- **AAMAS 2027 Interactive Video Slideshow & Visual Walkthrough:** [`site/video_deck/index.html`](site/video_deck/index.html) ([live GitHub Pages](https://lucasz13.github.io/pace-f1/video_deck/))
+- **Interactive 22-Car Pit-Wall Strategy Copilot:** [`site/pitwall_demo/index.html`](site/pitwall_demo/index.html)
+- **Interactive *Box or Stay Out?* Booth Challenge:** [`site/demo/index.html`](site/demo/index.html)
+- **6,533-Call Decision Explorer (2024–2025):** [`site/index.html`](site/index.html)
+- **AAMAS 2027 Interactive Video Slideshow & Visual Walkthrough:** [`site/video_deck/index.html`](site/video_deck/index.html)
 
 ### 1. Interactive 22-Car F1 Pit-Wall Copilot (Austria 2026, Antonelli L43–L45)
 
