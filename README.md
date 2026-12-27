@@ -14,7 +14,7 @@ PACE-F1 is an open-source, decision-time **Formula 1 race strategy harness and r
 
 Try the full offline interactive demos directly in your browser—no install or API key required:
 - **Interactive 22-Car Pit-Wall Strategy Copilot:** [`site/pitwall_demo/index.html`](site/pitwall_demo/index.html)
-- **Interactive *Box or Stay Out?* Booth Challenge:** [`site/demo/index.html`](site/demo/index.html)
+- **Interactive *Box or Stay Out?* Challenge:** [`site/demo/index.html`](site/demo/index.html)
 - **6,533-Call Decision Explorer (2024–2025):** [`site/index.html`](site/index.html)
 
 ### 1. Interactive 22-Car F1 Pit-Wall Copilot (Austria 2026, Antonelli L43–L45)
@@ -65,7 +65,7 @@ pip install -e ".[bayes-cpu,agent,rl,dev]"
 - **Full-Grid Decision-Time Simulator & Statistical Grading Engine (`src/pace_f1/sim/`, `src/pace_f1/review/`):** At each candidate pit lap $k$, refits driver pace and monotone compound wear on laps $<k$ only (with prior-season hyperparameters), models stochastic rival undercut-cover and safety-car pit behaviour, per-circuit passing odds (learned from 31,286 close-following pairs), tyre allocations, and stint limits across the full grid (20 cars in 2024–2025; 22 cars from 2026). Grades use common random numbers (CRN), select-then-score estimation across a model-version ambiguity set, betting e-values, and season-wide e-value Benjamini–Hochberg (e-BH) false discovery rate control ($q=0.1$), fixed with SHA-256 fingerprints before any agent runs.
 - **Model Context Protocol (MCP) Wall & Multi-Agent Analysis (`src/pace_f1/agent/`, `plugin/pace-f1/`):** Agents access race state exclusively through five race-pinned MCP tools (`get_decision`, `simulate`, `tyre_inventory`, `circuit_card`, `race_timeline`) scoped to the current lap (`--max-lap <k>`), programmatically refusing queries for future laps (`> k`). Two parallel pre-lock agents (Rival Gaps & Tyre State, Claude Sonnet) summarize current-lap state; the Master Agent (Claude Opus) reads primary simulator outputs directly and drafts the report using seven core skills (four workflow skills + three domain-defined F1 skills); two post-lock agents (Race Result & Hidden Info, Claude Sonnet) add quarantined hindsight context on contested calls; and a **Checker** (separate model tier, Claude Sonnet) audits every claim against the same MCP tool results with one revision round. Agents can never alter a fixed grade—their only escalation channel is a structured annotation (`expert_note`) sent to a human reviewer.
 - **Human-in-the-Loop Governance & Skill Gate (`pace_f1.agent.packs`, `packs/`):** External skill packs in Claude Code's plugin format must pass a static validator (blocking grade overrides, eval-case leakage, core name clashes, and external `.mcp.json` servers) and a paired empirical regression test before shipping.
-- **Decision Explorer & Interactive Booth UI (`site/`):** Zero-setup static web interfaces for inspecting every graded race (`site/index.html`) and playing the live *Box or Stay Out?* pit-wall challenge (`site/demo/index.html`).
+- **Decision Explorer & Interactive Web UI (`site/`):** Zero-setup static web interfaces for inspecting every graded race (`site/index.html`) and playing the live *Box or Stay Out?* pit-wall challenge (`site/demo/index.html`).
 
 ---
 
@@ -73,7 +73,7 @@ pip install -e ".[bayes-cpu,agent,rl,dev]"
 
 ### 1. Try the Interactive Demos & Decision Explorer (No Install / No API Key)
 - **Interactive 22-Car Pit-Wall Strategy Copilot:** Open [`site/pitwall_demo/index.html`](site/pitwall_demo/index.html) directly in your browser to watch and query the live 22-car Austria 2026 pit-wall console across all three stages.
-- **Interactive Booth Demo (*Box or Stay Out?*):** Open [`site/demo/index.html`](site/demo/index.html) directly in your browser (works offline over `file://`) to play the 10-second challenge, probe the MCP Wall (`403 REFUSED` for post-call laps $> k$), inspect real Checker catches, and test the Skill Gate validator.
+- **Interactive Pit-Wall Challenge (*Box or Stay Out?*):** Open [`site/demo/index.html`](site/demo/index.html) directly in your browser (works offline over `file://`) to play the 10-second challenge, probe the MCP Wall (`403 REFUSED` for post-call laps $> k$), inspect real Checker catches, and test the Skill Gate validator.
 - **Decision Explorer (6,533 graded calls):** Open [`site/index.html`](site/index.html) (or serve locally with `python -m http.server -d site 8000`).
 
 ### 2. Verify Locked Verdicts Offline (No API Key)

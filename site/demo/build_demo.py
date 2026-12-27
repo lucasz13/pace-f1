@@ -1,4 +1,4 @@
-"""Build real data bundle (`demo_data.js`) and media assets for the AAMAS 2027 interactive demo.
+"""Build real data bundle (`demo_data.js`) and media assets for the PACE-F1 interactive demo.
 
 Reads verified outputs from `artifacts/` and `paper/figures/` (zero mock numbers):
   - Qatar 2025 NOR L7 live replay (`artifacts/bench/live/2025_R23_NOR.jsonl`)

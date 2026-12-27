@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PACE-F1 · Box or Stay Out? (AAMAS 2027 Interactive Demo)</title>
+  <title>PACE-F1 · Box or Stay Out? (Interactive Demo)</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -489,7 +489,7 @@
       <div class="brand-mark">P1</div>
       <div>
         <h1>PACE-F1 · Box or Stay Out?</h1>
-        <small>AAMAS 2027 Interactive Demo · Agents Explain &amp; Audit, Verified Tools Decide</small>
+        <small>Interactive Demo · Agents Explain &amp; Audit, Verified Tools Decide</small>
       </div>
     </div>
     <nav class="tabs">
@@ -583,11 +583,11 @@
         <div>
           <div class="card">
             <h2>
-              <span>🏆 Booth Leaderboard</span>
+              <span>🏆 Session Leaderboard</span>
               <span style="font-size:11px; color:var(--muted);">Lower pts lost = better</span>
             </h2>
             <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-              <input class="input-inline" id="visitorName" placeholder="Visitor name..." value="Booth Visitor" />
+              <input class="input-inline" id="visitorName" placeholder="Your name..." value="Guest Strategist" />
               <button class="btn-sm" id="btnSaveScore">Log My Score</button>
               <button class="btn-sm" id="btnResetBoard">Reset</button>
             </div>
@@ -776,7 +776,7 @@
   <script src="demo_data.js"></script>
   <script>
     const DATA = window.PACE_DEMO_DATA;
-    const STORAGE_KEY = "pace_aamas_leaderboard_v1";
+    const STORAGE_KEY = "pace_f1_leaderboard_v1";
 
     let currentScenIdx = 0;
     let timerHandle = null;

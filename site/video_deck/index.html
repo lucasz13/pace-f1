@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PACE-F1 · AAMAS 2027 Demo Video Slideshow &amp; Collaborative Speaker Notes</title>
+<title>PACE-F1 · Demo Video Slideshow &amp; Collaborative Speaker Notes</title>
 <style>
   :root {
     --chrome-bg: #f1f5f9;
@@ -292,7 +292,7 @@
     <div class="brand">
       <span class="brand-badge">PACE-F1</span>
       <div>
-        <h1>AAMAS 2027 Demo Video Slideshow &amp; Speaker Notes</h1>
+        <h1>PACE-F1 Demo Video Slideshow &amp; Speaker Notes</h1>
         <span>White academic theme · Visual-first CraftUtopia flow · Target &le; 5:00 min</span>
       </div>
     </div>
@@ -360,7 +360,7 @@
 const DEFAULT_SLIDES = [
   {
     id: "s1",
-    kicker: "AAMAS 2027 · Demonstration Track",
+    kicker: "",
     title: "PACE-F1: Simulator-Grounded Multi-Agent Framework for In-Race Formula 1 Strategy",
     subtitle: "",
     targetSec: 10,
@@ -725,9 +725,9 @@ const DEFAULT_SLIDES = [
     kicker: "Live Pit-Wall Simulator",
     title: "Interactive PACE-F1 Pit-Wall Copilot",
     subtitle: "Austria 2026 (Antonelli L43–L45)",
-    targetSec: 110,
+    targetSec: 120,
     transition: "fade",
-    cues: "Final Demo Video (starts at 3:00, runs ~1:50 to 4:50): Play embedded pitwall_demo.mp4 while walking through the 4 stages on the right.",
+    cues: "Final Demo Video (starts at 3:00, runs 2:00 to 5:00): Play embedded pitwall_demo.mp4 while walking through the 4 stages on the right.",
     notes: "Now let us see all three stages working together in our interactive PACE-F1 Pit-Wall Copilot on Austria 2026 for Antonelli across Laps 43 to 45. First, in Live Pit Advice, the full-grid CPU simulator advises staying out on Lap 43 and targeting Lap 45 Hards as Russell pits. Second, in Evaluate Team Call, the locked pre-call audit grades Lap 44 Stay Out as a valid alternative with zero false alarms. Third, under MCP Wall Protection, querying recorded post-call results hits 403 Refused, restricting agents strictly to Lap 44 and earlier data. Finally, Governance and Skill Gate logs a human-review annotation while validating a new per-race tyre-deg pack—using the same empirical gate that blocked a regression pack dropping approval from 11 to 8 of 12.",
     render: () => `
       <div class="grid-2" style="grid-template-columns: 1.68fr 0.76fr; flex:1; height:100%; min-height:0; gap:10px;">
@@ -759,46 +759,10 @@ const DEFAULT_SLIDES = [
         </div>
       </div>
     `
-  },
-  {
-    id: "s15",
-    kicker: "Live Booth Experience & Open Release",
-    title: "Visit Our Booth: Step Into the F1 Race Engineer's Seat",
-    subtitle: "Offline interactive pit-wall simulator + open-source code, locked grades & browser explorer.",
-    targetSec: 10,
-    transition: "fade",
-    cues: "Closing 10 s booth invite & GitHub URL (finishes cleanly at 5:00 exact).",
-    notes: "Visit our AAMAS 2027 booth to step into the race engineer's seat on our offline laptop demo and explore all 6,533 graded calls. Everything is open source on GitHub—thank you for watching!",
-    render: () => `
-      <div class="grid-2" style="flex:1;">
-        <div class="card teal" style="justify-content:space-between; padding:18px;">
-          <div>
-            <h3>Interactive Pit-Wall Simulator</h3>
-            <p style="margin-top:6px;">Step into the race engineer's seat on Qatar 2025, Madrid 2026 &amp; Austria 2026, make live pit calls, and compare against PACE-F1, real teams &amp; F1 StratLab.</p>
-          </div>
-          <div style="margin-top:12px;">
-            <a class="demo-link" href="../demo/index.html" target="_blank" rel="noopener">Interactive Pit-Call Demo &rarr;</a>
-          </div>
-        </div>
-        <div class="card blue" style="justify-content:space-between; padding:18px;">
-          <div>
-            <h3>Agent Audit &amp; 6,533-Call Explorer</h3>
-            <p style="margin-top:6px;">Probe the MCP Wall (<code>403 REFUSED</code>), inspect Checker diffs &amp; Human Annotations, test the Skill Gate, and browse all 6,533 graded decisions.</p>
-          </div>
-          <div style="margin-top:12px;">
-            <a class="demo-link" style="background:var(--blue);" href="../index.html" target="_blank" rel="noopener">6,533-Call Decision Explorer &rarr;</a>
-          </div>
-        </div>
-      </div>
-      <div class="chip-row" style="justify-content:center; margin-top:4px;">
-        <span class="chip" style="background:var(--teal-bg); border-color:var(--teal-bd); color:var(--teal);">github.com/lucasz13/pace-f1</span>
-        <span class="chip">100% Offline Laptop CPU Demo &middot; No GPU Required</span>
-      </div>
-    `
   }
 ];
 
-const STORAGE_KEY = "pace_f1_video_deck_v5_aamas";
+const STORAGE_KEY = "pace_f1_video_deck_v6";
 const WPM = 145;
 let state = { notes: {}, comments: {}, reviewer: "" };
 let cur = 0;
@@ -939,9 +903,6 @@ function renderSlide() {
         ${sl.subtitle ? `<p class="slide-sub">${sl.subtitle}</p>` : ""}
       </div>
       <div class="slide-body">${sl.render()}</div>
-      <div class="slide-footer">
-        <span>PACE-F1 &middot; AAMAS 2027 Demonstration Track</span>
-      </div>
     `;
   }
   frame.classList.add(sl.transition === "push" ? "anim-push" : "anim-fade");
@@ -1096,7 +1057,7 @@ document.getElementById("btnShareLink").onclick = () => {
 
 document.getElementById("btnExportMd").onclick = () => {
   let cum = 0;
-  let md = "# PACE-F1 — AAMAS 2027 Demo Video Script & Speaker Notes\n\n";
+  let md = "# PACE-F1 — Demo Video Script & Speaker Notes\n\n";
   DEFAULT_SLIDES.forEach((sl, i) => {
     const note = getNote(sl);
     const dur = estSeconds(note);
@@ -1114,7 +1075,7 @@ document.getElementById("btnExportMd").onclick = () => {
   const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "PACE-F1_AAMAS2027_demo_video_script.md";
+  a.download = "PACE-F1_demo_video_script.md";
   a.click();
   toast("Downloaded Markdown script!");
 };
