@@ -165,24 +165,6 @@ When the safety car came out on Lap 7 of the 2025 Qatar Grand Prix (frozen test 
 
 ---
 
-## Citation
-
-If you use PACE-F1, its locked 2024–2025 verdicts, or the interactive benchmark in your research, please cite our preprint (and see [`CITATION.cff`](CITATION.cff)):
-
-```bibtex
-@misc{liu2026pacef1,
-  author       = {Liu, Zelong and Zhang, Peng and Lin, Ruofan and Liu, Chao},
-  title        = {{PACE-F1}: Simulator-Grounded Multi-Agent Framework for In-Race {Formula 1} Strategy},
-  year         = {2026},
-  eprint       = {2611.XXXXX},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.AI},
-  note         = {Preprint; code and data at https://github.com/lucasz13/pace-f1}
-}
-```
-*(Update `2611.XXXXX` once the arXiv identifier is assigned.)*
-
----
 
 ## Licences & Disclaimer
 
