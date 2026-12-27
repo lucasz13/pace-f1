@@ -16,7 +16,6 @@ Try the full offline interactive demos directly in your browser—no install or 
 - **Interactive 22-Car Pit-Wall Strategy Copilot:** [`site/pitwall_demo/index.html`](site/pitwall_demo/index.html)
 - **Interactive *Box or Stay Out?* Booth Challenge:** [`site/demo/index.html`](site/demo/index.html)
 - **6,533-Call Decision Explorer (2024–2025):** [`site/index.html`](site/index.html)
-- **AAMAS 2027 Interactive Video Slideshow & Visual Walkthrough:** [`site/video_deck/index.html`](site/video_deck/index.html)
 
 ### 1. Interactive 22-Car F1 Pit-Wall Copilot (Austria 2026, Antonelli L43–L45)
 
@@ -76,7 +75,6 @@ pip install -e ".[bayes-cpu,agent,rl,dev]"
 - **Interactive 22-Car Pit-Wall Strategy Copilot:** Open [`site/pitwall_demo/index.html`](site/pitwall_demo/index.html) directly in your browser to watch and query the live 22-car Austria 2026 pit-wall console across all three stages.
 - **Interactive Booth Demo (*Box or Stay Out?*):** Open [`site/demo/index.html`](site/demo/index.html) directly in your browser (works offline over `file://`) to play the 10-second challenge, probe the MCP Wall (`403 REFUSED` for post-call laps $> k$), inspect real Checker catches, and test the Skill Gate validator.
 - **Decision Explorer (6,533 graded calls):** Open [`site/index.html`](site/index.html) (or serve locally with `python -m http.server -d site 8000`).
-- **AAMAS 2027 Video Slideshow & Visual Module Walkthrough:** Open [`site/video_deck/index.html`](site/video_deck/index.html) to preview the timed 15-slide presentation and 4 pure-visual module animations.
 
 ### 2. Verify Locked Verdicts Offline (No API Key)
 ```bash
